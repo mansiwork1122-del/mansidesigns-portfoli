@@ -80,7 +80,7 @@ window.SITE = {
                ["assets/beyond/bakery.jpg", "A bakery counter worth the detour"], ["assets/beyond/gallery.jpg", "At the gallery"],
                ["assets/beyond/painting.webp", "A painted wall that stared back"], ["assets/beyond/mapping-wall.jpg", "Mapping day, sticky notes everywhere"]] },
     { id: "mundane", title: "Recommendations for mundane life", greet: "Small things, lately", bg: "#f3e8d1", rot: -2.5,
-      front: ["assets/beyond/coffee.webp"], postage: "assets/beyond/coffee.webp",
+      front: ["assets/beyond/coffee.webp", "assets/beyond/buns.webp", "assets/beyond/curry.webp"], postage: "assets/beyond/coffee.webp",
       heading: "Try these",
       items: [["A slow cappuccino before research calls", "", true], ["Long walks with no map", "", true], ["A good 0.38 gel pen", "", true], ["Sketching floor plans of cafés", "", true]] }
   ]

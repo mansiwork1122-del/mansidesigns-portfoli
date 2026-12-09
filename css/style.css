@@ -144,9 +144,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .pc.places:hover .front .pic img:nth-child(1){transform:rotate(-16deg) translate(-72%,4%)}
 .pc.places:hover .front .pic img:nth-child(2){transform:rotate(0) translate(0,-8%) scale(1.06)}
 .pc.places:hover .front .pic img:nth-child(3){transform:rotate(17deg) translate(74%,6%)}
-.pc.mundane .front .pic img{transform:rotate(-4deg)}
-.pc.mundane:hover .front .pic img{transform:rotate(6deg) scale(1.04)}
-.steam{position:absolute;left:46%;top:-8%;width:60px;height:70px;opacity:0;transition:opacity .4s}
+.pc.mundane .front .pic img{max-width:31%;max-height:90%}
+.pc.mundane .front .pic img:nth-child(1){right:auto;transform:rotate(-4deg)}
+.pc.mundane .front .pic img:nth-child(2){max-height:78%;transform:translate(2%,6%) rotate(3deg)}
+.pc.mundane .front .pic img:nth-child(3){left:auto;transform:rotate(6deg)}
+.pc.mundane:hover .front .pic img:nth-child(1){transform:rotate(6deg) scale(1.04)}
+.pc.mundane:hover .front .pic img:nth-child(2){transform:translate(2%,0) rotate(-2deg) scale(1.04)}
+.pc.mundane:hover .front .pic img:nth-child(3){transform:rotate(-3deg) scale(1.04)}
+.steam{position:absolute;left:11%;top:-8%;width:60px;height:70px;opacity:0;transition:opacity .4s}
 .steam path{fill:none;stroke:#8a7b62;stroke-width:2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
 .pc.mundane:hover .steam{opacity:.7}
 .pc.mundane:hover .steam path{animation:steam 1.8s ease-in-out infinite}
@@ -214,7 +219,7 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
   .band{padding:calc(var(--g)*2) var(--g)}.nav,.hero .copy,footer{padding-left:var(--g);padding-right:var(--g)}.hint{left:var(--g)}
   .hero{height:calc(var(--g)*24)}.hero p{font-size:16px;line-height:24px;margin-top:0}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
   .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*10)}
-  .frame{width:100%;height:calc(var(--g)*16)}.pc{height:calc(var(--g)*13)}.front .pmark .waves{display:none}.pback .msg li{white-space:normal}.front .cap{right:84px}
+  .frame{width:100%;height:calc(var(--g)*16)}.pc{height:calc(var(--g)*13)}.front .pmark .waves{display:none}.pc.mundane .front .pic img{max-width:47%;max-height:52%}.pc.mundane .front .pic img:nth-child(1),.pc.mundane .front .pic img:nth-child(3){bottom:auto}.pc.mundane .front .pic img:nth-child(2){top:auto;max-height:46%}.pback .msg li{white-space:normal}.front .cap{right:84px}
   .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
