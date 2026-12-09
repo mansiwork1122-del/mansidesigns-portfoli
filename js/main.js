@@ -128,7 +128,7 @@
       const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(), g = G();
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
       const cols = Math.floor(W / g), rows = Math.floor(H / g), used = new Set(), n = W < 600 ? 14 : 28;
-      const top = Math.ceil(rows * (W < 600 ? 0.66 : 0.68));
+      const top = Math.ceil(rows * (W < 600 ? 0.6 : 0.62));
       pts = [];
       for (let i = 0; i < n; i++) {
         let c, rr, k, t = 0;
@@ -236,8 +236,7 @@
   const baselineOf = e => {
     const probe = document.createElement("span");
     probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    const t = e.matches(".hl") ? e.firstElementChild : e; // the big headline is measured on its first line
-    t.insertBefore(probe, t.firstChild);
+    e.insertBefore(probe, e.firstChild);
     const y = pageY(probe); probe.remove(); return y;
   };
   const snap = () => {
