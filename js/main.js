@@ -128,7 +128,7 @@
       const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(), g = G();
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
       const cols = Math.floor(W / g), rows = Math.floor(H / g), used = new Set(), n = W < 600 ? 14 : 28;
-      const top = Math.ceil(rows * (W < 600 ? 0.6 : 0.62));
+      const top = Math.ceil(rows * (W < 600 ? 0.66 : 0.68));
       pts = [];
       for (let i = 0; i < n; i++) {
         let c, rr, k, t = 0;
@@ -209,33 +209,6 @@
   if (reduce || !("IntersectionObserver" in window)) rvs.forEach(e => e.classList.add("in"));
   else { const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" }); rvs.forEach(e => ro.observe(e)); }
 
-  /* pixel word in the headline: letters scramble through pixel blocks and settle */
-  const px = $("#px");
-  if (px) {
-    const word = px.textContent, glyphs = "▖▗▘▙▚▛▜▝▞▟█▓▒░#%&@";
-    px.setAttribute("aria-label", word);
-    px.innerHTML = [...word].map(c => `<i aria-hidden="true">${esc(c)}</i>`).join("");
-    const ls = [...px.children];
-    const fix = () => ls.forEach(l => { l.style.width = ""; l.style.width = l.getBoundingClientRect().width + "px"; });
-    if (document.fonts) document.fonts.ready.then(fix); else fix();
-    let busy = false;
-    const play = () => {
-      if (busy || reduce) return; busy = true;
-      let f = 0; const total = 14 + ls.length * 2;
-      const step = () => {
-        ls.forEach((l, i) => {
-          const done = f > 8 + i * 2;
-          l.textContent = done ? word[i] : glyphs[(Math.random() * glyphs.length) | 0];
-          l.classList.toggle("f", !done && Math.random() < 0.45);
-        });
-        if (++f <= total) setTimeout(step, 45); else { ls.forEach(l => l.classList.remove("f")); busy = false; }
-      };
-      step();
-    };
-    px.addEventListener("pointerenter", play);
-    px.addEventListener("click", play);
-  }
-
   /* grid: content width in whole cells, so left and right margins match (within one cell) */
   const setCols = () => {
     const g = G(), W = document.documentElement.clientWidth, side = innerWidth <= 600 ? 1 : 2;
@@ -263,7 +236,8 @@
   const baselineOf = e => {
     const probe = document.createElement("span");
     probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    e.insertBefore(probe, e.firstChild);
+    const t = e.matches(".hl") ? e.firstElementChild : e; // the big headline is measured on its first line
+    t.insertBefore(probe, t.firstChild);
     const y = pageY(probe); probe.remove(); return y;
   };
   const snap = () => {

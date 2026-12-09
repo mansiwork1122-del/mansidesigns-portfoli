@@ -6,7 +6,7 @@
 --bg:#fff;--ink:#161616;--soft:#666660;--line:#dcdcd6;--grid:rgba(0,0,0,.055);--card:#fff;
 --lime:#c6ef5a;--olive:#7c7b22;--paper:#f4efe3;--paper2:#e7ebd6;--paper3:#ece4d4;--veil:rgba(255,255,255,.72);
 --pink:#ffd3e2;--sky:#cfe6ff;--lilac:#e5dcff;--peach:#ffd9bf;
---serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pixel:"Pixelify Sans","Silkscreen",var(--mono);
+--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pixel:"Pixelify Sans","Silkscreen",var(--mono);--wide:"Archivo",var(--sans);
 --ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=dark]{color-scheme:dark;
 --bg:#121311;--ink:#ecebe4;--soft:#a2a197;--line:#34352f;--grid:rgba(255,255,255,.06);--card:#1b1c19;
@@ -52,14 +52,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 :root[data-theme=dark] .card .img,:root[data-theme=dark] .portrait{filter:saturate(.85) brightness(.92)}
 
 /* hero */
-.hero{position:relative;height:calc(var(--g)*16);overflow:hidden}
+.hero{position:relative;height:calc(var(--g)*20);overflow:hidden}
 #dots{position:absolute;inset:0;width:100%;height:100%}
 .hero .copy{position:relative;pointer-events:none;padding:var(--g) calc(var(--g)*2) 0}
-.hero h1{max-width:calc(var(--g)*24)}
 .hero p{max-width:calc(var(--g)*17);color:var(--soft);font-family:var(--serif);font-size:28px;line-height:var(--g);margin-top:var(--g)}
-.px{font-family:var(--pixel);font-style:normal;font-weight:500;font-size:.9em;letter-spacing:-.01em;pointer-events:auto;cursor:crosshair;white-space:nowrap}
-.px i{font-style:normal;display:inline-block;text-align:center;transition:background-color .1s}
-.px i.f{background:var(--lime);color:#161616}
+/* headline, after the "Practice, makes Perfect." poster: heavy wide grotesk, a highlight band, and the key word in a selection box */
+.hl{font-family:var(--wide);font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,84px);line-height:calc(var(--g)*2);letter-spacing:-.035em;max-width:none;isolation:isolate}
+.hl>span{display:block;width:max-content;position:relative;white-space:nowrap}
+.hl .hb::after{content:"";position:absolute;z-index:-1;left:3.1em;right:-100vw;top:calc(var(--g)*.75);height:var(--g);background:var(--lime);opacity:.42}
+.hl .note{position:absolute;left:calc(100% + var(--g));top:calc(var(--g)/2);font:500 14px/20px var(--sans);letter-spacing:0;color:var(--olive);white-space:nowrap}
+.hl .note b{font-weight:800;font-stretch:125%;font-family:var(--wide)}
+.hl .note i{display:block;width:calc(var(--g)*2);height:1px;background:currentColor;margin-top:4px;position:relative}
+.hl .note i::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:6px solid currentColor;border-right:0}
+.hl .selrow{margin:var(--g) 0 0;height:calc(var(--g)*3)}
+.sel{position:relative;display:inline-block;height:calc(var(--g)*3);padding:0 .14em;border:2px solid var(--olive)}
+.sel .tools{position:absolute;left:0;right:0;bottom:calc(100% + 10px);display:flex;justify-content:space-around;font:600 13px/20px var(--sans);letter-spacing:0;font-stretch:125%;color:var(--olive)}
+.sel .hd{position:absolute;width:11px;height:11px;border:2px solid var(--olive);background:var(--lime)}
+.sel .a{left:-7px;top:-7px}.sel .b{right:-7px;top:-7px}.sel .c{left:-7px;bottom:-7px}.sel .d{right:-7px;bottom:-7px}.sel .e{left:calc(50% - 6px);top:-7px}.sel .f{left:calc(50% - 6px);bottom:-7px}
+.px{font-family:var(--pixel);font-weight:600;font-stretch:100%;letter-spacing:0;font-size:1.12em;line-height:calc(var(--g)*3 - 4px);color:var(--olive);pointer-events:auto;cursor:default;display:inline-block;transition:color .3s}
+.px:hover{filter:url(#toner)}
+.hero p.sub{font-style:italic;letter-spacing:.06em;font-size:24px;color:var(--ink);opacity:.8;max-width:calc(var(--g)*20)}
 .hint{position:absolute;left:calc(var(--g)*2);bottom:calc(var(--g)/2);font:13px var(--mono);color:var(--soft)}
 .orb{position:absolute;left:0;top:0;width:calc(var(--g)*5);height:calc(var(--g)*5);border-radius:50%;overflow:hidden;pointer-events:none;z-index:2;
   transform:scale(.04);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .2s;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.14)}
@@ -69,6 +81,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
   font-size:13px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(4px);transition:opacity .2s .15s,transform .3s .15s}
 .orb-label.on{opacity:1;transform:none}
 .orb-label span{font:11px var(--mono);color:var(--olive);text-transform:uppercase;margin-right:6px}
+:root[data-theme=dark] .hl .hb::after{opacity:.22}
+:root[data-theme=dark] .px,:root[data-theme=dark] .sel .tools,:root[data-theme=dark] .hl .note{color:var(--lime)}
 :root[data-theme=dark] .orb{filter:saturate(.85) brightness(.92)}
 
 /* work grid: card width in whole cells, set by main.js so the grid fills to the right margin */
@@ -142,7 +156,7 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
 @media(max-width:600px){:root{--g:24px}
   body{line-height:24px}small,.label,.facts span,.bio p,.pill{line-height:24px}.pill{line-height:24px}
   .band{padding:calc(var(--g)*2) var(--g)}.nav,.hero .copy,footer{padding-left:var(--g);padding-right:var(--g)}.hint{left:var(--g)}
-  .hero{height:calc(var(--g)*24)}.hero p{font-size:20px}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
+  .hero{height:calc(var(--g)*26)}.hero p{font-size:20px}.hero p.sub{font-size:18px}.hl{font-size:clamp(30px,9.6vw,44px)}.hl .note{display:none}.hl .hb::after{left:2.6em;top:calc(var(--g)*.6);height:calc(var(--g)*.9)}.sel .tools{font-size:10px;gap:4px;justify-content:space-between}.sel .hd{width:9px;height:9px}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
   .facts{grid-template-columns:minmax(0,1fr)}.card .img{height:calc(var(--g)*10)}
   .portrait{width:100%;height:calc(var(--g)*16)}.obj{width:calc(var(--g)*7);height:calc(var(--g)*6)}
   .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
