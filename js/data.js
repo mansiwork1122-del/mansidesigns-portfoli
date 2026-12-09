@@ -1,0 +1,97 @@
+// Content for the site. Edit text here; pages read from it.
+// Placeholder art is drawn in SVG until real images go in /assets (set `image` to a path to use one).
+
+window.SITE = {
+  email: "hello@mansiyadav.design", // placeholder: replace with the real address
+  links: [
+    ["LinkedIn", "https://www.linkedin.com/"],
+    ["Behance", "https://www.behance.net/"],
+    ["Resume (PDF)", "assets/resume.pdf"]
+  ],
+
+  projects: [
+    {
+      slug: "imobile",
+      title: "Designing the mutual funds journey for iMobile",
+      short: "Making investing feel less like paperwork inside a banking app.",
+      tags: ["Fintech", "UX design", "Banking app"],
+      year: "2024",
+      colour: "#cfe6ff",
+      art: "phone",
+      image: null
+    },
+    {
+      slug: "teerth-saathi",
+      title: "Teerth Saathi, a public service platform for Kumbh",
+      short: "Wayfinding, lost and found, and help desks for a city that exists for a few weeks.",
+      tags: ["Service design", "Public sector", "Research"],
+      year: "2025",
+      colour: "#c6ef5a",
+      art: "river",
+      image: null
+    },
+    {
+      slug: "gambling-ecosystem",
+      title: "Mapping the gambling ecosystem of India",
+      short: "Who plays, who profits, and how the apps, ads and payments connect.",
+      tags: ["Systems mapping", "Research"],
+      year: "2024",
+      colour: "#e5dcff",
+      art: "network",
+      image: null
+    },
+    {
+      slug: "trinetra",
+      title: "Trinetra, designing for remote sensing satellite imagery",
+      short: "Helping analysts read the ground from orbit, one tile at a time.",
+      tags: ["Geospatial", "Tools", "UX design"],
+      year: "2023",
+      colour: "#e7ebd6",
+      art: "tiles",
+      image: null
+    }
+  ],
+
+  // Named dots on the home screen. kind: Project | Milestone | Image. `project` links the dot.
+  dots: [
+    { word: "people", kind: "Project", text: "Teerth Saathi: wayfinding for millions at Kumbh", project: "teerth-saathi" },
+    { word: "products", kind: "Project", text: "The mutual funds journey for iMobile", project: "imobile" },
+    { word: "systems", kind: "Project", text: "Mapping the gambling ecosystem of India", project: "gambling-ecosystem" },
+    { word: "maps", kind: "Project", text: "Trinetra: reading satellite imagery", project: "trinetra" },
+    { word: "places", kind: "Milestone", text: "Architecture school, where the interest in systems began", colour: "#f4efe3", art: "arch" },
+    { word: "cities", kind: "Image", text: "A sketch from a site visit", colour: "#ffd9bf", art: "arch" },
+    { word: "rituals", kind: "Image", text: "Ghats at dawn, field notes", colour: "#ffd3e2", art: "river" },
+    { word: "research", kind: "Milestone", text: "First field study, notebooks and all", colour: "#f4efe3", art: "network" }
+  ],
+
+  tags: [["PEOPLE", "--pink"], ["PLACES", "--sky"], ["SYSTEMS THINKING", "--lime"], ["FIELD RESEARCH", "--lilac"],
+         ["SERVICE DESIGN", "--peach"], ["MAPPING", "--lime"], ["ARCHITECTURE", "--sky"], ["PROTOTYPING", "--pink"]],
+
+  // Beyond work popups. type: card | passport | binder | polaroid. Entries are samples.
+  journal: [
+    { id: "books", type: "card", title: "Library card", sub: "what I'm reading", rot: -3,
+      rows: [["Invisible Cities", "Italo Calvino"], ["The Death and Life of Great American Cities", "Jane Jacobs"], ["Seeing Like a State", "James C. Scott"]] },
+    { id: "places", type: "passport", title: "Passport", sub: "places I've drawn", rot: 2,
+      stamps: ["Lucknow", "Jaipur", "Delhi", "Varanasi", "Prayagraj", "Ahmedabad"] },
+    { id: "recs", type: "binder", title: "Recommending", sub: "small things, lately", rot: -1,
+      items: ["Long walks with no map", "A good 0.38 gel pen", "Filter coffee before research calls", "Sketching floor plans of cafés"] },
+    { id: "photos", type: "polaroid", title: "Camera roll", sub: "things that caught my eye", rot: 3,
+      items: ["Arches, Lucknow", "Tiffin, Monday", "Gallery wall"] }
+  ]
+};
+
+// Placeholder art, drawn to fill any box.
+window.ART = function (kind, bg, seed) {
+  const ink = "#161616", ol = "#7c7b22", s = seed || 0;
+  const wrap = b => `<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="280" fill="${bg}"/>${b}</svg>`;
+  if (kind === "phone") return wrap(`<rect x="150" y="40" width="100" height="200" rx="16" fill="#fff" stroke="${ink}" stroke-width="1.4"/><polyline points="164,170 184,150 200,160 218,120 236,128" fill="none" stroke="${ol}" stroke-width="2"/><rect x="164" y="190" width="72" height="16" rx="8" fill="${ink}"/><rect x="164" y="60" width="40" height="6" rx="3" fill="${ink}"/><rect x="164" y="74" width="60" height="6" rx="3" fill="#cfd8e3"/>`);
+  if (kind === "river") { let d = ""; for (let i = 0; i < 70; i++) { const x = (i * 53 + s * 17) % 400, y = 60 + ((i * 37) % 180); if (Math.abs(y - (140 + Math.sin(x / 50) * 40)) > 24) d += `<circle cx="${x}" cy="${y}" r="2.2" fill="${ink}"/>`; }
+    return wrap(`<path d="M0,140 ${Array.from({ length: 9 }, (_, i) => `L${i * 50},${140 + Math.sin(i) * 40}`).join(" ")}" fill="none" stroke="${ol}" stroke-width="22" stroke-linecap="round" opacity=".55"/>${d}`); }
+  if (kind === "network") { const n = Array.from({ length: 11 }, (_, i) => [60 + ((i * 97 + s * 31) % 290), 40 + ((i * 61 + s * 13) % 200)]); let l = "";
+    n.forEach((a, i) => n.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 130) l += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ink}" stroke-width=".8"/>`; }));
+    return wrap(l + n.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 4 ? 5 : 10}" fill="${i % 4 ? ink : ol}"/>`).join("")); }
+  if (kind === "tiles") { let t = ""; for (let x = 0; x < 8; x++) for (let y = 0; y < 6; y++) { const v = (x * 7 + y * 11 + s) % 5; t += `<rect x="${40 + x * 40}" y="${20 + y * 40}" width="38" height="38" fill="${["#b9c79a", "#9fb27a", "#d6dcc0", "#8a9a6a", "#c8cfa8"][v]}"/>`; }
+    return wrap(t + `<rect x="160" y="100" width="118" height="78" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="219" cy="139" r="4" fill="${ink}"/>`); }
+  if (kind === "arch") return wrap(`${[0, 1, 2, 3].map(i => `<path d="M${70 + i * 70},230 v-90 a30,30 0 0 1 60,0 v90" fill="none" stroke="${ink}" stroke-width="1.4"/>`).join("")}<line x1="50" y1="230" x2="350" y2="230" stroke="${ink}" stroke-width="1.4"/><line x1="50" y1="90" x2="350" y2="90" stroke="${ol}" stroke-width="1.4"/>`);
+  return wrap("");
+};

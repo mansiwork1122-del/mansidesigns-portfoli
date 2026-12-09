@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mansi Yadav · Product designer and researcher</title>
+<meta name="claude:search" content="Home page of a product designer and researcher's portfolio website. Visitors hover a connect-the-dots grid to preview projects, read an about section with draggable tags, browse four case study cards and open scrapbook-style journal popups, with a light and dark switch. A modular grid layout in white with lime and olive accents.">
+<meta name="description" content="Mansi Yadav is a product designer and researcher, trained as an architect, working on the systems and services that shape everyday life.">
+<meta property="og:title" content="Mansi Yadav · Product designer and researcher">
+<meta property="og:description" content="Case studies in service design, systems mapping and product design.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#about">Skip to work</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="me" href="#top">mansi yadav</a>
+  <span class="links"><a href="#about">About me</a><a href="#work">Work</a><a href="#beyond">Beyond work</a><a href="#contact">Contact</a></span>
+  <a href="#contact" class="round say" aria-label="Contact me"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  <button class="round mode" id="mode" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="dots" aria-label="Connect the dots. Dots near the cursor link up; hovering a named dot shows a project, milestone or photo."></canvas>
+  <div class="snip" id="snip" aria-hidden="true"></div>
+  <div class="copy">
+    <h1>I make sense of the <em>systems</em> we live inside.</h1>
+    <p>Product designer and researcher, trained as an architect. I look at people, places, and the products that quietly shape both.</p>
+  </div>
+  <div class="hint">hover a dot to see where it leads</div>
+</header>
+
+<main>
+<section class="band" id="about" aria-labelledby="about-h">
+  <div class="head"><h2 id="about-h">About <em>me</em></h2></div>
+  <div class="about">
+    <div class="portrait rv" aria-label="Portrait placeholder">
+      <svg viewBox="0 0 280 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="360" fill="#ece4d4"/><circle cx="140" cy="140" r="54" fill="#c6ef5a"/><path d="M50 360c10-80 50-120 90-120s80 40 90 120z" fill="#7c7b22" opacity=".7"/><text x="140" y="340" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#161616">your photo here</text></svg>
+    </div>
+    <div class="bio rv">
+      <p>I started out drawing buildings and slowly realised I was more interested in what happens inside them.</p>
+      <p>Architecture taught me to look at how people move through space, where they hesitate, and what a place asks of them. I now bring that same attention to products and services: a banking app, a pilgrimage the size of a city, a market nobody quite wants to map.</p>
+      <p>My work usually begins with research in the field and ends somewhere between a system map and a screen. I like problems that are tangled, public, and a little uncomfortable.</p>
+      <ul class="facts">
+        <li><span>Background</span>Architecture</li>
+        <li><span>Now</span>Product design and research</li>
+        <li><span>Drawn to</span>Public services, cities, finance, maps</li>
+      </ul>
+      <div class="tagzone" id="tz"><span class="label">drag me</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="head"><h2 id="work-h">Selected <em>work</em></h2><span class="label">four case studies</span></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="band" id="beyond" aria-labelledby="beyond-h">
+  <div class="head"><h2 id="beyond-h">Beyond <em>work</em></h2><span class="label">a small desk drawer, open anything</span></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Let's <em>talk</em>.</h2>
+  <p class="label" style="max-width:calc(var(--g)*12);font-size:16px;margin-top:20px">Open to product design and research roles, and to conversations about cities, services and messy systems.</p>
+  <button class="mail" id="mail" type="button"><span class="round" aria-hidden="true">↗</span><span class="addr"></span><span class="copied" aria-live="polite"></span></button>
+  <ul class="elsewhere" id="elsewhere"></ul>
+</section>
+</main>
+
+<footer><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></footer>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ph"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
