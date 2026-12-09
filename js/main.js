@@ -87,19 +87,20 @@
     const backList = c => c.photos
       ? `<div class="thumbs">${c.photos.map((ph, i) => `<button type="button" data-ph="${i}" aria-label="Open photo: ${esc(ph[1])}">${im(ph[0])}</button>`).join("")}</div>`
       : `<ol>${c.items.map(([t, by]) => `<li>${esc(t)}${by ? ` <span>· ${esc(by)}</span>` : ""}</li>`).join("")}</ol>`;
+    const waves = `<svg class="waves" viewBox="0 0 70 36" preserveAspectRatio="none" aria-hidden="true">${[4, 13, 22, 31].map(y => `<path d="M0 ${y}q4.4-4 8.75 0t8.75 0 8.75 0 8.75 0 8.75 0 8.75 0 8.75 0 8.75 0"/>`).join("")}</svg>`;
     pcs.innerHTML = S.postcards.map(c => `
       <div class="pc ${c.id} rv" style="--r:${c.rot}deg" data-id="${c.id}">
         <div class="pc-in">
-          <div class="face front" style="--pcbg:${c.bg}">
-            <div class="pic">${c.front.map(f => im(f)).join("")}${c.id === "mundane" ? steam : ""}</div>
+          <div class="face front" style="--pcbg:${c.bg}"><div class="sheet">
             <div class="cap"><small>${esc(c.greet)}</small><b>${esc(c.title)}</b></div>
-            <span class="inkstamp" aria-hidden="true"></span>
-          </div>
-          <div class="face pback" aria-hidden="true">
+            <div class="pmark" aria-hidden="true">${waves}<span class="inkstamp"></span></div>
+            <div class="pic">${c.front.map(f => im(f)).join("")}${c.id === "mundane" ? steam : ""}</div>
+          </div></div>
+          <div class="face pback" style="--pcbg:${c.bg}" aria-hidden="true"><div class="sheet">
             <div class="msg"><h4>${esc(c.heading)}</h4>${backList(c)}</div>
             <span class="rule"></span>
-            <div class="addr"><span class="postage">${im(c.postage)}</span><span class="postmark"></span><i>To you,</i><i>from Mansi</i></div>
-          </div>
+            <div class="addr"><span class="postage">${im(c.postage)}</span>${waves}<span class="postmark"></span><i>To you,</i><i>from Mansi</i></div>
+          </div></div>
         </div>
         <button class="turn" type="button" aria-label="Turn over: ${esc(c.title)}">turn over ↻</button>
       </div>`).join("");
