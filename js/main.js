@@ -168,6 +168,21 @@
     seed(); requestAnimationFrame(draw);
   }
 
+
+  /* case study: reading progress + side index */
+  const bar = $(".progress");
+  if (bar) {
+    const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener("scroll", upd, { passive: true }); upd();
+  }
+  const toc = [...document.querySelectorAll(".toc a")];
+  if (toc.length) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) toc.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    toc.forEach(a => { const t = $(a.getAttribute("href")); if (t) io2.observe(t); });
+  }
+
   /* reveal */
   const rvs = document.querySelectorAll(".rv");
   if (reduce || !("IntersectionObserver" in window)) rvs.forEach(e => e.classList.add("in"));
