@@ -225,12 +225,12 @@
 
   /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
      Line-heights are multiples of half a cell, so the lines after it stay in step. */
-  const TEXT = "h1,h2,h3,.hero p,.bio p,.facts li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
+  const TEXT = "h1,h2,h3,.hero p,.bio p,.timeline li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
   const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
   const bands = [...document.querySelectorAll(".band")];
   // blocks whose top edge should sit on a grid line: containers take padding, framed boxes take margin
-  const blocks = [...document.querySelectorAll(".about,.cards,.shelf,.facts,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
-  blocks.forEach(e => { e.dataset.box = 1; e.dataset.prop = e.matches(".tagzone,.fig,.cs-hero") ? "marginTop" : "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e)[e.dataset.prop]) || 0; });
+  const blocks = [...document.querySelectorAll(".about,.cards,.shelf,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
+  blocks.forEach(e => { e.dataset.box = 1; e.dataset.prop = e.matches(".fig,.cs-hero") ? "marginTop" : "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e)[e.dataset.prop]) || 0; });
   texts.forEach(e => { e.dataset.prop = "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e).paddingTop) || 0; });
   const pageY = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
   const baselineOf = e => {
