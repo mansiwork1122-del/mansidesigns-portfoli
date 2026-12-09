@@ -287,6 +287,6 @@
     flushBands(null);
   };
   let lastW = 0;
-  new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; requestAnimationFrame(snap); } }).observe(document.body);
-  if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(snap));
+  new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; snap(); } }).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(snap);
 })();
