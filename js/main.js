@@ -79,24 +79,48 @@
   };
   if (tz) { layTags(); let tw = 0; new ResizeObserver(() => { if (tz.clientWidth !== tw) { tw = tz.clientWidth; layTags(); } }).observe(tz); if (document.fonts) document.fonts.ready.then(layTags); }
 
-  /* beyond work: paper objects and their popups */
-  const shelf = $("#shelf"), pop = $("#pop");
-  if (shelf && pop) {
-    shelf.innerHTML = S.journal.map((j, i) => `<button class="obj p${(i % 3) + 1}" style="--r:${j.rot}deg" data-id="${j.id}"><span><b>${esc(j.title)}</b><small>${esc(j.sub)}</small></span><span class="stamp">open</span></button>`).join("");
-    const body = j => {
-      if (j.type === "card") return `<table><thead><tr><th>Title</th><th>Author</th></tr></thead><tbody>${j.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
-      if (j.type === "passport") return `<div class="stamps">${j.stamps.map((s, i) => `<div style="--r:${(i % 3 - 1) * 5}deg">${esc(s)}</div>`).join("")}</div>`;
-      if (j.type === "binder") return `<ul style="padding-left:18px;margin:0;line-height:2">${j.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-      if (j.type === "polaroid") return `<div class="stamps">${j.items.map((x, i) => `<figure style="margin:0;background:#fff;padding:6px 6px 10px;transform:rotate(${(i - 1) * 3}deg)"><div style="height:90px;overflow:hidden">${ART("arch", ["#ffd9bf", "#e7ebd6", "#cfe6ff"][i % 3], i)}</div><figcaption style="font-size:11px;margin-top:6px">${esc(x)}</figcaption></figure>`).join("")}</div>`;
-      return "";
+  /* beyond work: postcards that turn over, with Mansi's stamp on both sides */
+  const pcs = $("#postcards"), pop = $("#pop");
+  if (pcs && pop) {
+    const im = (src, alt = "") => `<img src="${esc(base + src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    const steam = `<svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M18 66c-8-10 8-16 0-28s6-18 2-30"/><path d="M38 66c-8-10 8-16 0-28s6-18 2-30"/></svg>`;
+    const backList = c => c.photos
+      ? `<div class="thumbs">${c.photos.map((ph, i) => `<button type="button" data-ph="${i}" aria-label="Open photo: ${esc(ph[1])}">${im(ph[0])}</button>`).join("")}</div>`
+      : `<ol>${c.items.map(([t, by]) => `<li>${esc(t)}${by ? ` <span>· ${esc(by)}</span>` : ""}</li>`).join("")}</ol>`;
+    pcs.innerHTML = S.postcards.map(c => `
+      <div class="pc ${c.id} rv" style="--r:${c.rot}deg" data-id="${c.id}">
+        <div class="pc-in">
+          <div class="face front" style="--pcbg:${c.bg}">
+            <div class="pic">${c.front.map(f => im(f)).join("")}${c.id === "mundane" ? steam : ""}</div>
+            <div class="cap"><small>${esc(c.greet)}</small><b>${esc(c.title)}</b></div>
+            <span class="inkstamp" aria-hidden="true"></span>
+          </div>
+          <div class="face pback" aria-hidden="true">
+            <div class="msg"><h4>${esc(c.heading)}</h4>${backList(c)}</div>
+            <span class="rule"></span>
+            <div class="addr"><span class="postage">${im(c.postage)}</span><span class="postmark"></span><i>To you,</i><i>from Mansi</i></div>
+          </div>
+        </div>
+        <button class="turn" type="button" aria-label="Turn over: ${esc(c.title)}">turn over ↻</button>
+      </div>`).join("");
+    const flip = card => {
+      const on = card.classList.toggle("flip");
+      card.querySelector(".pback").setAttribute("aria-hidden", !on);
+      card.querySelector(".front").setAttribute("aria-hidden", on);
+      card.querySelectorAll(".thumbs button").forEach(b => (b.tabIndex = on ? 0 : -1));
     };
+    pcs.querySelectorAll(".thumbs button").forEach(b => (b.tabIndex = -1));
     let last;
     const close = () => { pop.classList.remove("on"); last && last.focus(); };
-    shelf.addEventListener("click", e => {
-      const b = e.target.closest(".obj"); if (!b) return;
-      const j = S.journal.find(x => x.id === b.dataset.id); last = b;
-      pop.innerHTML = `<div class="sheet ${j.type}" role="document"><span class="tape"></span><button class="x" aria-label="Close">×</button><h4 id="ph">${esc(j.title)}</h4><span class="sub">${esc(j.sub)}</span>${body(j)}</div>`;
-      pop.classList.add("on"); pop.querySelector(".x").focus();
+    pcs.addEventListener("click", e => {
+      const card = e.target.closest(".pc"); if (!card) return;
+      const th = e.target.closest(".thumbs button");
+      if (th && card.classList.contains("flip")) {
+        const c = S.postcards.find(x => x.id === card.dataset.id), ph = c.photos[+th.dataset.ph]; last = th;
+        pop.innerHTML = `<figure class="lightbox" role="document">${im(ph[0], ph[1])}<p>${esc(ph[1])}</p><button class="x" aria-label="Close">×</button></figure>`;
+        pop.classList.add("on"); pop.querySelector(".x").focus(); return;
+      }
+      flip(card);
     });
     pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".x")) close(); });
     addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("on")) close(); });
@@ -226,10 +250,10 @@
   /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
      Line-heights are multiples of half a cell, so the lines after it stay in step. */
   const TEXT = "h1,h2,h3,.hero p,.bio p,.timeline li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
-  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
+  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.postcards,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
   const bands = [...document.querySelectorAll(".band")];
   // blocks whose top edge should sit on a grid line: containers take padding, framed boxes take margin
-  const blocks = [...document.querySelectorAll(".about,.cards,.shelf,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
+  const blocks = [...document.querySelectorAll(".about,.cards,.postcards,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
   blocks.forEach(e => { e.dataset.box = 1; e.dataset.prop = e.matches(".fig,.cs-hero") ? "marginTop" : "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e)[e.dataset.prop]) || 0; });
   texts.forEach(e => { e.dataset.prop = "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e).paddingTop) || 0; });
   const pageY = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };

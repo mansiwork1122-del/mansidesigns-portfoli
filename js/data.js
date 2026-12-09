@@ -67,16 +67,22 @@ window.SITE = {
   tags: [["PEOPLE", "--pink"], ["PLACES", "--sky"], ["SYSTEMS THINKING", "--lime"], ["FIELD RESEARCH", "--lilac"],
          ["SERVICE DESIGN", "--peach"], ["MAPPING", "--lime"], ["ARCHITECTURE", "--sky"], ["PROTOTYPING", "--pink"]],
 
-  // Beyond work popups. type: card | passport | binder | polaroid. Entries are samples.
-  journal: [
-    { id: "books", type: "card", title: "Library card", sub: "what I'm reading", rot: -3,
-      rows: [["Invisible Cities", "Italo Calvino"], ["The Death and Life of Great American Cities", "Jane Jacobs"], ["Seeing Like a State", "James C. Scott"]] },
-    { id: "places", type: "passport", title: "Passport", sub: "places I've drawn", rot: 2,
-      stamps: ["Lucknow", "Jaipur", "Delhi", "Varanasi", "Prayagraj", "Ahmedabad"] },
-    { id: "recs", type: "binder", title: "Recommending", sub: "small things, lately", rot: -1,
-      items: ["Long walks with no map", "A good 0.38 gel pen", "Filter coffee before research calls", "Sketching floor plans of cafés"] },
-    { id: "photos", type: "polaroid", title: "Camera roll", sub: "things that caught my eye", rot: 3,
-      items: ["Arches, Lucknow", "Tiffin, Monday", "Gallery wall"] }
+  // Beyond work postcards. Front: picture + title. Back: what's written on it. Items marked sample: true are stand-ins.
+  postcards: [
+    { id: "library", title: "A peek at my personal library", greet: "Greetings from the bookshelf", bg: "#efe2d6", rot: -2,
+      front: ["assets/beyond/book.webp"], postage: "assets/beyond/book.webp",
+      heading: "On the shelf",
+      items: [["Mother Mary Comes To Me", "Arundhati Roy"], ["Invisible Cities", "Italo Calvino", true], ["The Death and Life of Great American Cities", "Jane Jacobs", true], ["Seeing Like a State", "James C. Scott", true]] },
+    { id: "places", title: "Places in my camera roll", greet: "Wish you were here", bg: "#e7ebd6", rot: 1.5,
+      front: ["assets/beyond/street.webp", "assets/beyond/ghat.jpg", "assets/beyond/gallery.jpg"], postage: "assets/beyond/ghat.jpg",
+      heading: "Tap a photo",
+      photos: [["assets/beyond/street.webp", "Arches, signboards and an auto-rickshaw in a hurry"], ["assets/beyond/ghat.jpg", "Cotton candy by the ghat"],
+               ["assets/beyond/bakery.jpg", "A bakery counter worth the detour"], ["assets/beyond/gallery.jpg", "At the gallery"],
+               ["assets/beyond/painting.webp", "A painted wall that stared back"], ["assets/beyond/mapping-wall.jpg", "Mapping day, sticky notes everywhere"]] },
+    { id: "mundane", title: "Recommendations for mundane life", greet: "Small things, lately", bg: "#f3ead9", rot: -1,
+      front: ["assets/beyond/coffee.webp"], postage: "assets/beyond/coffee.webp",
+      heading: "Try these",
+      items: [["A slow cappuccino before research calls", "", true], ["Long walks with no map", "", true], ["A good 0.38 gel pen", "", true], ["Sketching floor plans of cafés", "", true]] }
   ]
 };
 
