@@ -11,7 +11,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@400..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
 </head>
@@ -27,10 +27,10 @@
 
 <header class="hero" id="top">
   <canvas id="dots" aria-label="Connect the dots. Dots near the cursor link up; hovering a named dot shows a project, milestone or photo."></canvas>
-  <div class="snip" id="snip" aria-hidden="true"></div>
+  <div class="orb" id="orb" aria-hidden="true"></div><div class="orb-label" id="orbl" aria-hidden="true"></div>
   <div class="copy">
-    <h1>I make sense of the <em>systems</em> we live inside.</h1>
-    <p>Product designer and researcher, trained as an architect. I look at people, places, and the products that quietly shape both.</p>
+    <h1>Making sense of the <span class="px" id="px">systems</span> we live inside.</h1>
+    <p>An architect, researcher, designer, and a big enthusiast of creating simplicity out of chaos.</p>
   </div>
   <div class="hint">hover a dot to see where it leads</div>
 </header>
@@ -39,9 +39,7 @@
 <section class="band" id="about" aria-labelledby="about-h">
   <div class="head"><h2 id="about-h">About <em>me</em></h2></div>
   <div class="about">
-    <div class="portrait rv" aria-label="Portrait placeholder">
-      <svg viewBox="0 0 280 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="360" fill="#ece4d4"/><circle cx="140" cy="140" r="54" fill="#c6ef5a"/><path d="M50 360c10-80 50-120 90-120s80 40 90 120z" fill="#7c7b22" opacity=".7"/><text x="140" y="340" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#161616">your photo here</text></svg>
-    </div>
+    <div class="portrait rv"><img src="assets/mansi.jpg" alt="Mansi Yadav, smiling, sitting on the grass in front of a striped stone building" width="414" height="532"></div>
     <div class="bio rv">
       <p>I started out drawing buildings and slowly realised I was more interested in what happens inside them.</p>
       <p>Architecture taught me to look at how people move through space, where they hesitate, and what a place asks of them. I now bring that same attention to products and services: a banking app, a pilgrimage the size of a city, a market nobody quite wants to map.</p>

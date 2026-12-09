@@ -15,8 +15,12 @@ A static site: plain HTML, CSS and JavaScript, with no build step.
 
 - **Project image:** put it in `assets/` and set `image: "assets/teerth.jpg"` on that project in `js/data.js`.
 - **Image on a dot:** add `image: "assets/sketch.jpg"` to that dot.
-- **Portrait:** replace the `<svg>` inside `.portrait` in `index.html` with `<img src="assets/me.jpg" alt="Mansi Yadav">`.
+- **Portrait:** `assets/mansi.jpg`, cropped to the 7 × 9 cell frame in About me.
 - **Email:** change `email` in `js/data.js`. It is a placeholder right now.
+
+## The grid
+
+Everything sits on a 40px grid (24px on phones). `main.js` does two things on load and on resize. It works out how many whole cells fit between the two-cell margins, so the work cards fill the width. It also pushes each text block down until its first baseline rests on a horizontal grid line. Keep line-heights as multiples of half a cell (20px), or of a full cell on phones, and new text will stay in step.
 
 ## Deploying on Vercel
 

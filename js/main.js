@@ -36,7 +36,7 @@
     <a class="card rv" href="${base}work/${p.slug}.html">
       <div class="img">${p.image ? `<img src="${esc(base + p.image)}" alt="">` : ART(p.art, p.colour, i)}<span class="peek">Read case study</span></div>
       <h3>${esc(p.title)}</h3>
-      <p class="label" style="margin-bottom:10px">${esc(p.short)}</p>
+      <p class="label">${esc(p.short)}</p>
       <div class="meta">${p.tags.map(t => `<span class="pill">${esc(t)}</span>`).join("")}<span class="pill">${esc(p.year)}</span></div>
     </a>`).join("");
 
@@ -118,7 +118,7 @@
   /* connect the dots */
   const cv = $("#dots");
   if (cv) {
-    const cx = cv.getContext("2d"), sn = $("#snip");
+    const cx = cv.getContext("2d"), orb = $("#orb"), orbl = $("#orbl");
     let W = 0, H = 0, pts = [], m = { x: -999, y: -999 }, hot = null;
     const snipData = d => {
       const p = d.project && S.projects.find(x => x.slug === d.project);
@@ -128,7 +128,7 @@
       const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(), g = G();
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
       const cols = Math.floor(W / g), rows = Math.floor(H / g), used = new Set(), n = W < 600 ? 14 : 28;
-      const top = Math.ceil(rows * (W < 600 ? 0.68 : 0.56));
+      const top = Math.ceil(rows * (W < 600 ? 0.6 : 0.62));
       pts = [];
       for (let i = 0; i < n; i++) {
         let c, rr, k, t = 0;
@@ -137,13 +137,23 @@
         pts.push({ x: c * g, y: rr * g, bx: c * g, by: rr * g, s: i < S.dots.length ? snipData(S.dots[i]) : null, ph: Math.random() * 6 });
       }
     };
+    // the preview grows out of the dot as a circle; it stays inside the hero, and the label sits beside it
     const show = p => {
-      if (!p) { sn.classList.remove("on"); return; }
-      sn.innerHTML = `<div class="th">${p.s.art}</div><span class="k">${esc(p.s.k)} · ${esc(p.s.w)}</span><b>${esc(p.s.t)}</b>`;
-      const sw = sn.offsetWidth, sh = sn.offsetHeight;
-      let x = p.bx + 16, y = p.by - sh - 16;
-      if (x + sw > W - 8) x = p.bx - sw - 16; if (x < 8) x = 8; if (y < 8) y = p.by + 16;
-      sn.style.left = x + "px"; sn.style.top = y + "px"; sn.classList.add("on");
+      if (!p) { orb.classList.remove("on"); orbl.classList.remove("on"); return; }
+      const D = orb.offsetWidth, R = D / 2;
+      const cxp = Math.max(R + 8, Math.min(W - R - 8, p.bx)), cyp = Math.max(R + 8, Math.min(H - R - 8, p.by));
+      orb.classList.remove("on");
+      orb.style.transition = "none";
+      orb.innerHTML = p.s.art;
+      orb.style.left = cxp - R + "px"; orb.style.top = cyp - R + "px";
+      orb.style.transformOrigin = `${p.bx - (cxp - R)}px ${p.by - (cyp - R)}px`;
+      void orb.offsetWidth; orb.style.transition = ""; orb.classList.add("on");
+      orbl.innerHTML = `<span>${esc(p.s.k)}</span>${esc(p.s.t)}`;
+      const lw = orbl.offsetWidth;
+      let lx = cxp + R + 12, ly = cyp - 14;
+      if (lx + lw > W - 8) lx = cxp - R - 12 - lw;
+      if (lx < 8) { lx = Math.max(8, cxp - lw / 2); ly = cyp + R + 10 > H - 36 ? cyp - R - 38 : cyp + R + 10; }
+      orbl.style.left = lx + "px"; orbl.style.top = ly + "px"; orbl.classList.add("on");
     };
     const draw = t => {
       cx.clearRect(0, 0, W, H);
@@ -199,10 +209,84 @@
   if (reduce || !("IntersectionObserver" in window)) rvs.forEach(e => e.classList.add("in"));
   else { const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" }); rvs.forEach(e => ro.observe(e)); }
 
-  /* keep each band a whole number of cells tall so the next starts on a grid line */
+  /* pixel word in the headline: letters scramble through pixel blocks and settle */
+  const px = $("#px");
+  if (px) {
+    const word = px.textContent, glyphs = "▖▗▘▙▚▛▜▝▞▟█▓▒░#%&@";
+    px.setAttribute("aria-label", word);
+    px.innerHTML = [...word].map(c => `<i aria-hidden="true">${esc(c)}</i>`).join("");
+    const ls = [...px.children];
+    const fix = () => ls.forEach(l => { l.style.width = ""; l.style.width = l.getBoundingClientRect().width + "px"; });
+    if (document.fonts) document.fonts.ready.then(fix); else fix();
+    let busy = false;
+    const play = () => {
+      if (busy || reduce) return; busy = true;
+      let f = 0; const total = 14 + ls.length * 2;
+      const step = () => {
+        ls.forEach((l, i) => {
+          const done = f > 8 + i * 2;
+          l.textContent = done ? word[i] : glyphs[(Math.random() * glyphs.length) | 0];
+          l.classList.toggle("f", !done && Math.random() < 0.45);
+        });
+        if (++f <= total) setTimeout(step, 45); else { ls.forEach(l => l.classList.remove("f")); busy = false; }
+      };
+      step();
+    };
+    px.addEventListener("pointerenter", play);
+    px.addEventListener("click", play);
+  }
+
+  /* grid: content width in whole cells, so left and right margins match (within one cell) */
+  const setCols = () => {
+    const g = G(), W = document.documentElement.clientWidth, side = innerWidth <= 600 ? 1 : 2;
+    const cols = Math.floor((W - side * 2 * g) / g);
+    const two = cols >= 21;
+    // two equal cards; an even count of cells gets a two-cell gutter so both margins stay equal
+    const gap = two && cols % 2 === 0 ? 2 : 1;
+    const cw = two ? (cols - gap) / 2 : Math.min(cols, 16);
+    root.style.setProperty("--cgap", gap);
+    root.style.setProperty("--cn", two ? 2 : 1);
+    root.style.setProperty("--cw", cw);
+    root.style.setProperty("--ch", Math.max(6, Math.round(cw * 0.6)));
+  };
+
+  /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
+     Line-heights are multiples of half a cell, so the lines after it stay in step. */
+  const TEXT = "h1,h2,h3,.hero p,.bio p,.facts li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
+  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
   const bands = [...document.querySelectorAll(".band")];
-  const snap = () => { const g = G(); bands.forEach(b => { b.style.minHeight = ""; b.style.minHeight = Math.ceil(b.offsetHeight / g) * g + "px"; }); };
+  // blocks whose top edge should sit on a grid line: containers take padding, framed boxes take margin
+  const blocks = [...document.querySelectorAll(".about,.cards,.shelf,.facts,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
+  blocks.forEach(e => { e.dataset.box = 1; e.dataset.prop = e.matches(".tagzone,.fig,.cs-hero") ? "marginTop" : "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e)[e.dataset.prop]) || 0; });
+  texts.forEach(e => { e.dataset.prop = "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e).paddingTop) || 0; });
+  const pageY = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  const baselineOf = e => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    e.insertBefore(probe, e.firstChild);
+    const y = pageY(probe); probe.remove(); return y;
+  };
+  const snap = () => {
+    setCols();
+    const g = G(), unit = g;
+    bands.forEach(b => (b.style.minHeight = ""));
+    [...texts, ...blocks].forEach(e => (e.style[e.dataset.prop] = e.dataset.pt + "px"));
+    const all = [...texts, ...blocks, ...bands].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    // a band is finished after its own text, so handle bands after their descendants
+    const order = [];
+    all.forEach(e => { if (bands.includes(e)) return; order.push(e); });
+    let bi = 0;
+    const flushBands = upto => { while (bi < bands.length && (!upto || !bands[bi].contains(upto) && (bands[bi].compareDocumentPosition(upto) & Node.DOCUMENT_POSITION_FOLLOWING))) { const b = bands[bi++]; b.style.minHeight = Math.ceil(b.offsetHeight / g) * g + "px"; } };
+    order.forEach(e => {
+      flushBands(e);
+      if (!e.offsetParent) return;
+      const b = e.dataset.box ? pageY(e) + (e.dataset.prop === "paddingTop" ? +e.dataset.pt : 0) : baselineOf(e);
+      const d = Math.ceil(Math.round(b) / unit) * unit - Math.round(b);
+      if (d > 0.5) e.style[e.dataset.prop] = +e.dataset.pt + d + "px";
+    });
+    flushBands(null);
+  };
   let lastW = 0;
   new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; requestAnimationFrame(snap); } }).observe(document.body);
-  if (document.fonts) document.fonts.ready.then(snap);
+  if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(snap));
 })();
