@@ -104,9 +104,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .tag:active{cursor:grabbing;box-shadow:0 8px 18px rgba(0,0,0,.18)}
 
 /* beyond work: postcards. Perforated white edge around a cream sheet (after Mansi's reference), turns over on click. */
-.postcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--g)*10)),1fr));gap:calc(var(--g)*2) var(--g)}
-.pc{position:relative;height:calc(var(--g)*7);perspective:1400px;cursor:pointer;color:#2a2418;transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
-.pc:hover,.pc:focus-within{transform:rotate(0) translateY(-6px)}
+.postcards{display:flex;justify-content:center;align-items:flex-start;padding:0 0 var(--g)}
+.pc{position:relative;flex:0 1 calc(var(--g)*12);min-width:0;height:calc(var(--g)*7);top:var(--y,0px);perspective:1400px;cursor:pointer;color:#2a2418;transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
+
 .pc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
 .pc.flip .pc-in{transform:rotateY(180deg)}
 .face{--p:5px;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -154,10 +154,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 @keyframes steam{0%{stroke-dashoffset:60;transform:translateY(8px)}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-60;transform:translateY(-8px)}}
 /* back: typed lines, a double rule, a framed photo under the postmark */
 .pback .sheet{display:grid;grid-template-columns:minmax(0,1.5fr) 5px minmax(0,1fr);gap:16px;padding:14px 18px 16px}
-.pback .msg{font:13px/24px "Special Elite",monospace;letter-spacing:.04em;overflow:hidden;position:relative;z-index:1}
+.pback .msg{font:12px/22px "Special Elite",monospace;letter-spacing:.03em;overflow:hidden;position:relative;z-index:1}
 .pback .msg h4{margin:0;font:500 10px/24px var(--serif);letter-spacing:.22em;text-transform:uppercase;color:#6b5d45;border-bottom:1px solid #c9b994}
 .pback .msg ol{margin:0;padding:0;list-style:none}
-.pback .msg li{border-bottom:1px solid #c9b994;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pback .msg li{border-bottom:1px solid #c9b994}
 .pback .msg li span{color:#7a6d58}
 .pback .rule{border-left:1px solid #b9a77f;border-right:1px solid #b9a77f}
 .pback .addr{position:relative;display:flex;flex-direction:column;justify-content:flex-end;z-index:1}
@@ -196,6 +196,15 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
+/* postcard pile: tilted, slightly overlapping; the one you hover or turn comes to the top */
+.pc+.pc{margin-left:calc(var(--g)*-.75)}
+.pc:nth-child(1){--y:calc(var(--g)*.5)}.pc:nth-child(3){--y:calc(var(--g)*1.25)}
+.pc.rv,.pc.rv.in{transform:rotate(var(--r,0deg))}.pc.rv:not(.in){transform:rotate(var(--r,0deg)) translateY(16px)}
+.pc:hover,.pc:focus-within,.pc.flip{z-index:3}
+.pc.rv.in:hover,.pc.rv.in:focus-within{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-8px) scale(1.02)}
+.pc.flip{z-index:2}.pc.flip:hover{z-index:4}
+@media(max-width:1000px){.postcards{flex-direction:column;align-items:center}.pc{flex:none;width:min(100%,calc(var(--g)*12))}
+  .pc+.pc{margin-left:0;margin-top:calc(var(--g)*-1)}.pc:nth-child(n){--y:0px}.pc:nth-child(2){left:calc(var(--g)*.75)}.pc:nth-child(3){left:calc(var(--g)*-.5)}}
 
 @media(max-width:1240px){.about{grid-template-columns:calc(var(--g)*7) minmax(0,1fr)}.tagzone{grid-column:2}}
 @media(max-width:1000px){.about{grid-template-columns:minmax(0,1fr)}.tagzone{grid-column:auto}.frame{width:calc(var(--g)*7)}}
@@ -205,7 +214,7 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
   .band{padding:calc(var(--g)*2) var(--g)}.nav,.hero .copy,footer{padding-left:var(--g);padding-right:var(--g)}.hint{left:var(--g)}
   .hero{height:calc(var(--g)*24)}.hero p{font-size:16px;line-height:24px;margin-top:0}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
   .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*10)}
-  .frame{width:100%;height:calc(var(--g)*16)}.pc{height:calc(var(--g)*13)}.front .pmark .waves{display:none}.pback .msg li{white-space:normal}.front .cap{right:84px}.postcards{gap:calc(var(--g)*2)}
+  .frame{width:100%;height:calc(var(--g)*16)}.pc{height:calc(var(--g)*13)}.front .pmark .waves{display:none}.pback .msg li{white-space:normal}.front .cap{right:84px}
   .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 

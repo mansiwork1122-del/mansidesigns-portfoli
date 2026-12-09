@@ -69,17 +69,17 @@ window.SITE = {
 
   // Beyond work postcards. Front: picture + title. Back: what's written on it. Items marked sample: true are stand-ins.
   postcards: [
-    { id: "library", title: "A peek at my personal library", greet: "Greetings from the bookshelf", bg: "#f0e4cc", rot: -2,
+    { id: "library", title: "A peek at my personal library", greet: "Greetings from the bookshelf", bg: "#f0e4cc", rot: -5,
       front: ["assets/beyond/book.webp"], postage: "assets/beyond/book.webp",
       heading: "On the shelf",
       items: [["Mother Mary Comes To Me", "Arundhati Roy"], ["Invisible Cities", "Italo Calvino", true], ["The Death and Life of Great American Cities", "Jane Jacobs", true], ["Seeing Like a State", "James C. Scott", true]] },
-    { id: "places", title: "Places in my camera roll", greet: "Wish you were here", bg: "#ece5cd", rot: 1.5,
+    { id: "places", title: "Places in my camera roll", greet: "Wish you were here", bg: "#ece5cd", rot: 3.5,
       front: ["assets/beyond/street.webp", "assets/beyond/ghat.jpg", "assets/beyond/gallery.jpg"], postage: "assets/beyond/ghat.jpg",
       heading: "Tap a photo",
       photos: [["assets/beyond/street.webp", "Arches, signboards and an auto-rickshaw in a hurry"], ["assets/beyond/ghat.jpg", "Cotton candy by the ghat"],
                ["assets/beyond/bakery.jpg", "A bakery counter worth the detour"], ["assets/beyond/gallery.jpg", "At the gallery"],
                ["assets/beyond/painting.webp", "A painted wall that stared back"], ["assets/beyond/mapping-wall.jpg", "Mapping day, sticky notes everywhere"]] },
-    { id: "mundane", title: "Recommendations for mundane life", greet: "Small things, lately", bg: "#f3e8d1", rot: -1,
+    { id: "mundane", title: "Recommendations for mundane life", greet: "Small things, lately", bg: "#f3e8d1", rot: -2.5,
       front: ["assets/beyond/coffee.webp"], postage: "assets/beyond/coffee.webp",
       heading: "Try these",
       items: [["A slow cappuccino before research calls", "", true], ["Long walks with no map", "", true], ["A good 0.38 gel pen", "", true], ["Sketching floor plans of cafés", "", true]] }
