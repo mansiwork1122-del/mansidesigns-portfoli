@@ -58,8 +58,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero .copy{position:relative;pointer-events:none;padding:var(--g) calc(var(--g)*2) 0}
 .hero p{max-width:calc(var(--g)*24);color:var(--soft);font-size:19px;line-height:var(--g);margin-top:-12px} /* lands one grid line below the headline */
 /* the one word in the headline: Instrument Sans, the sans sibling of the serif around it */
-.px{font-family:var(--isans);font-weight:500;font-size:.84em;letter-spacing:-.03em;pointer-events:auto;cursor:default}
-.px:hover{filter:url(#toner)}
+.px{font-family:var(--isans);font-style:italic;font-weight:500;font-size:.84em;letter-spacing:-.03em}
 .hint{position:absolute;left:calc(var(--g)*2);bottom:calc(var(--g)/2);font:13px var(--mono);color:var(--soft)}
 .orb{position:absolute;left:0;top:0;width:calc(var(--g)*5);height:calc(var(--g)*5);border-radius:50%;overflow:hidden;pointer-events:none;z-index:2;
   transform:scale(.04);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .2s;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.14)}
