@@ -45,9 +45,6 @@
   if (tz) S.tags.forEach(([t, c], i) => {
     const e = document.createElement("span");
     e.className = "tag"; e.textContent = t; e.style.background = `var(${c})`;
-    const cols = innerWidth < 600 ? 2 : 4;
-    e.style.left = `calc(var(--g) * ${(i % cols) * (innerWidth < 600 ? 7 : 5)})`;
-    e.style.top = `calc(var(--g) * ${1 + Math.floor(i / cols) * (innerWidth < 600 ? 2 : 2)} + 3px)`;
     e.style.transform = `rotate(${(i % 3 - 1) * 5}deg)`;
     tz.appendChild(e);
     e.addEventListener("pointerdown", ev => {
@@ -67,6 +64,20 @@
       e.addEventListener("pointermove", mv); e.addEventListener("pointerup", up);
     });
   });
+
+  /* lay tags out in rows that fit the zone, snapped to cells */
+  const layTags = () => {
+    if (!tz) return;
+    const g = G(), cols = Math.floor(tz.clientWidth / g);
+    let x = 0, y = 1;
+    tz.querySelectorAll(".tag").forEach(e => {
+      const w = Math.ceil(e.offsetWidth / g) + 1;
+      if (x + w - 1 > cols && x > 0) { x = 0; y += 2; }
+      e.style.left = x * g + "px"; e.style.top = y * g + 3 + "px"; x += w;
+    });
+    tz.style.height = (y + 2) * g + "px";
+  };
+  if (tz) { layTags(); let tw = 0; new ResizeObserver(() => { if (tz.clientWidth !== tw) { tw = tz.clientWidth; layTags(); } }).observe(tz); if (document.fonts) document.fonts.ready.then(layTags); }
 
   /* beyond work: paper objects and their popups */
   const shelf = $("#shelf"), pop = $("#pop");
