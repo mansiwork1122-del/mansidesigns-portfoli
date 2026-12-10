@@ -12,10 +12,10 @@ window.SITE = {
   projects: [
     {
       slug: "imobile",
-      title: "Designing the mutual funds journey for iMobile",
-      short: "Making investing feel less like paperwork inside a banking app.",
-      tags: ["Fintech", "UX design", "Banking app"],
-      year: "2024",
+      title: "Redefining the mutual funds journey on iMobile",
+      short: "Separating monitoring from buying, and giving investors' goals a place in a banking app.",
+      tags: ["Fintech", "UX research", "Banking app"],
+      year: "2026",
       colour: "#cfe6ff",
       art: "phone",
       image: null

@@ -1,48 +1,678 @@
 <!DOCTYPE html>
-<html lang="en" data-base="../">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Designing the mutual funds journey for iMobile · Mansi Yadav</title>
-<meta name="description" content="Making investing feel less like paperwork inside a banking app millions already use.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redefining the mutual funds journey on iMobile · Mansi Yadav</title>
+<meta name="description" content="A UX internship with ICICI Bank's product team: separating monitoring from buying, and giving investors' goals a place in the app.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
-<script src="../js/data.js?v=14"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the owner's own portfolio voice: first person, reflective, calm
+   IDEA   a case study page from mansidesigns.vercel.app, built on its 40px grid
+   PICTURE before and after phones of the app, then two live phone prototypes
+   COLOUR the site's white, ink, olive and lime; the app's own orange only inside phones
+   TYPE   Instrument Serif headings, Inter Tight text, Plex Mono labels (the site's system)
+   LAYOUT head, hero band, sticky contents rail + body; prototypes as phone + caption */
+:root{color-scheme:light;--g:40px;--bg:#fff;--ink:#161616;--soft:#666660;--line:#dcdcd6;--grid:rgba(0,0,0,.055);--card:#fff;--lime:#c6ef5a;--olive:#7c7b22;--paper:#f4efe3;--paper2:#e7ebd6;--flag:#fff3b0;--flagink:#5c4a00;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1);
+--o1:#f58025;--o2:#d23f1e;--obtn:#e4581b;--otint:#fdf1ea;--gain:#1b8a3c;--loss:#d0342c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121311;--ink:#ecebe4;--soft:#a2a197;--line:#34352f;--grid:rgba(255,255,255,.06);--card:#1b1c19;--olive:#b9b75a;--paper:#26251f;--paper2:#232a1c;--flag:#3d3410;--flagink:#f3e3a0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121311;--ink:#ecebe4;--soft:#a2a197;--line:#34352f;--grid:rgba(255,255,255,.06);--card:#1b1c19;--olive:#b9b75a;--paper:#26251f;--paper2:#232a1c;--flag:#3d3410;--flagink:#f3e3a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--g) var(--g);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.05}
+h2{font-size:clamp(28px,3vw,36px);line-height:1.12;margin-bottom:18px;max-width:22em}
+h3{font-size:24px;line-height:1.2;margin:28px 0 10px}
+p{margin:0 0 18px;max-width:66ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font-family:var(--serif);font-weight:400;font-size:22px}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav a{text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--ink)}
+.k{display:block;font:12px/20px var(--mono);color:var(--olive);text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.back{display:inline-block;margin:36px 0 32px;font:13px var(--mono);color:var(--soft);text-decoration:none}
+.lede{font-family:var(--serif);font-size:clamp(21px,2.3vw,28px);line-height:1.3;color:var(--soft);max-width:30em;margin-top:24px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 var(--g);list-style:none;padding:0;margin:36px 0 0}
+.meta li{border-top:1px solid var(--line);padding:6px 0 20px;font-size:15px}
+.draft{margin-top:28px;background:var(--flag);color:var(--flagink);border-radius:10px;padding:16px 20px;font-size:15px;max-width:none}
+.draft b{font-weight:600}
+mark.f{background:var(--flag);color:var(--flagink);padding:1px 5px;border-radius:4px;font-size:.92em}
+.hero{margin-top:40px;background:var(--paper2);border-radius:14px;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:center}
+.hero figure{margin:0;display:grid;justify-items:center;gap:12px}
+.hero figcaption{font:13px var(--mono);color:var(--olive)}
+.shot{width:min(100%,260px);height:430px;overflow:hidden auto;border-radius:26px;border:7px solid #1d1d1b;background:#fff;box-shadow:0 18px 30px -18px rgba(0,0,0,.45);scrollbar-width:none}
+.shot::-webkit-scrollbar{display:none}
+.arrow{font-family:var(--serif);font-size:44px;color:var(--olive)}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--g);padding:56px 0 80px}
+.toc{position:sticky;top:80px;align-self:start;list-style:none;margin:0;padding:0;font-size:14px}
+.toc a{display:block;text-decoration:none;color:var(--soft);padding:7px 0 7px 14px;border-left:1px solid var(--line);line-height:1.35}
+.toc a:hover,.toc a.on{color:var(--ink);border-color:var(--olive)}
+.sec{padding-bottom:72px}
+.quote{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.25;border-left:3px solid var(--lime);padding-left:20px;margin:28px 0;max-width:26em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;transition:transform .35s var(--ease),border-color .3s}
+.cards.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card:hover{transform:translateY(-3px);border-color:var(--olive)}
+.card b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2;margin-bottom:8px}
+.card p{color:var(--soft);margin:0;font-size:15px}
+.card .src{display:block;margin-top:12px;font:12px var(--mono);color:var(--olive)}
+.tw{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:12px/18px var(--mono);color:var(--olive);text-transform:uppercase;font-weight:400}
+tr:last-child td{border-bottom:0}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0}
+.wk{border-top:3px solid var(--olive);background:var(--card);border-radius:0 0 10px 10px;padding:14px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wk .k{margin-bottom:4px}.wk b{display:block;font-weight:600;margin-bottom:6px}.wk p{font-size:14px;color:var(--soft);margin:0}
+.wk.mid{border-top-color:var(--lime);background:color-mix(in srgb,var(--lime) 14%,var(--card))}
+.bars{display:grid;gap:9px;margin:18px 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--olive)}
+.bar.hi i s{background:var(--lime);box-shadow:inset 0 0 0 1px var(--olive)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0}
+.chart h4{margin:0;font-weight:600;font-size:16px}.chart small{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:24px 0}
+.stat{border-top:1px solid var(--ink);padding-top:10px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1}
+.stat span{font-size:14px;color:var(--soft)}
+.mx{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 28px;gap:8px;margin:24px 0}
+.mx .q{border-radius:10px;padding:14px;min-height:150px;border:1px solid var(--line);background:var(--card)}
+.mx .q .k{margin-bottom:8px}
+.mx .q span{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:999px;font-size:13.5px;background:var(--paper);line-height:1.3}
+.mx .q.win{background:color-mix(in srgb,var(--lime) 30%,var(--card))}
+.mx .q.bet{background:color-mix(in srgb,var(--lime) 12%,var(--card))}
+.mx .q span.ship{outline:2px solid var(--olive)}
+.ax{font:12px var(--mono);color:var(--soft);display:flex;align-items:center;justify-content:center}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:28px 0}
+.gal figure{margin:0}.gal figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.gal .shot{width:100%;max-width:260px;height:470px}
+.wide{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:24px 0;background:#fff}
+.proto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin:28px 0;background:var(--paper);border-radius:14px;padding:clamp(18px,3vw,36px)}
+.side{display:grid;gap:14px}
+.side .k{margin-bottom:-6px}
+.side h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:0}
+.side p{margin:0;font-size:15px}
+.ev{font:12.5px/1.5 var(--mono);color:var(--olive);border-left:2px solid var(--olive);padding-left:10px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{font:13px var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reset{justify-self:start;font:13px var(--mono);background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:6px 0}
+.note{font-size:13.5px;color:var(--soft)}
+.review{border-top:1px solid var(--line);margin-top:20px;padding-top:28px}
+.review li{margin-bottom:10px;max-width:70ch}
+.foot{border-top:1px solid var(--line);padding:28px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.proto{grid-template-columns:minmax(0,1fr);justify-items:center}.side{width:100%}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.arrow{display:none}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.nav ul{display:none}.bar{grid-template-columns:minmax(0,1fr) 4.6em}.bar i{grid-column:1/-1;grid-row:2}.shot{height:340px;border-width:5px;border-radius:18px}.hero{padding:14px;gap:10px}.mx .q{min-height:0}table{font-size:13.5px}th,td{padding:9px 10px}}
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.88);overflow:auto;display:none;padding:56px 16px 24px}
+.lb.on{display:block}.lb img{max-width:none;width:min(1800px,180vw);margin:0 auto;border-radius:6px;background:#fff}
+.lb button{position:fixed;top:12px;right:16px;z-index:51;background:#fff;color:#161616;border:0;border-radius:999px;padding:10px 16px;font:14px var(--sans);cursor:pointer}
+ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-bottom:6px}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.dec h3{margin-top:0}.dec p{font-size:15.5px}
+.pair{display:flex;gap:14px;flex-wrap:wrap}
+.shot.sm{width:190px;height:380px;border-width:5px;border-radius:20px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.strip img{width:170px;flex:none;border-radius:12px;border:1px solid var(--line);scroll-snap-align:start;align-self:flex-start}
+@media(max-width:760px){.dec{grid-template-columns:minmax(0,1fr)}.shot.sm{width:min(44vw,190px);height:330px}}
+/* native visuals */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pills button{font:13px var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills button:focus-visible,.hs:focus-visible,.tap:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.chart .sub{display:block;color:var(--soft);font-size:13.5px;margin:2px 0 10px}
+.chart .cap{font-size:13px;color:var(--soft);margin:10px 0 0}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.bar[data-tip]{cursor:default}.bar:hover span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--olive)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.nt{border-radius:4px;padding:18px;box-shadow:0 10px 18px -14px rgba(0,0,0,.4);color:#222;font-size:15px}
+.nt .k{color:#555;margin-bottom:8px}.nt ul{margin:0;padding-left:18px}.nt li{margin-bottom:6px}
+.nt.g{background:#dff0c4}.nt.y{background:#fbefb0}.nt.p{background:#f7d6dc}
+.flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:24px 0 0;counter-reset:s}
+.flow6 button{all:unset;box-sizing:border-box;cursor:pointer;border-top:3px solid var(--line);padding:10px 4px 0;font-size:14px;line-height:1.3;color:var(--soft)}
+.flow6 button b{display:block;font:12px var(--mono);color:var(--olive);margin-bottom:4px}
+.flow6 button[aria-pressed=true]{border-color:var(--olive);color:var(--ink)}
+.flow6 button:focus-visible{outline:3px solid var(--lime)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0 24px;font-size:15px}
+.panel p{margin:0}
+.cycle{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+.cycle svg{width:100%;height:auto}
+.cycle .node{cursor:pointer}
+.cycle .node circle{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .2s}
+.cycle .node.on circle,.cycle .node:hover circle{fill:var(--lime);stroke:var(--olive)}
+.cycle .node text{font:12.5px var(--sans);fill:var(--ink);text-anchor:middle}
+.cycle .arc{fill:none;stroke:var(--olive);stroke-width:1.5;marker-end:url(#ah)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{font:12.5px var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--card)}
+.hm{min-width:640px}
+.hm td,.hm th{text-align:center;vertical-align:middle}
+.hm th:first-child,.hm td:first-child{text-align:left}
+.hm th button{all:unset;cursor:pointer;font:inherit;color:inherit;text-transform:inherit}
+.hm th button:focus-visible{outline:2px solid var(--lime)}
+.hm th small{display:block;text-transform:none;color:var(--soft)}
+.hm td.c{font-variant-numeric:tabular-nums;font-size:14.5px;border-left:2px solid var(--card)}
+.hm tr.app{cursor:pointer}.hm tr.app:hover td:first-child{text-decoration:underline}
+.hm tr.det td{font-size:13px;color:var(--soft);text-align:left;background:var(--paper)}
+.hm td.tot b{font-family:var(--serif);font-size:22px;font-weight:400}
+.scale{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--soft);margin-top:8px}
+.scale i{display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--hm1),var(--hm5))}
+:root{--hm1:#f3f3d6;--hm5:#7c7b22}
+.fm{min-width:720px;font-size:13.5px}
+.fm th,.fm td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.fm th:first-child,.fm td:first-child{text-align:left;padding-left:12px}
+.fm th.me,.fm td.me{background:color-mix(in srgb,var(--lime) 22%,var(--card))}
+.fm td.v{font-size:15px;line-height:1}
+.fm .y{color:var(--ink)}.fm .n{color:var(--soft)}.fm .u{color:var(--line)}
+.fm tr.dim td{opacity:.25}
+.fm tr:hover td{background:var(--paper)}
+.fm td.cnt{white-space:nowrap;text-align:left;font:12px var(--mono);color:var(--soft)}
+.fm td.cnt i{display:inline-block;height:8px;background:var(--olive);border-radius:0 3px 3px 0;vertical-align:middle;margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin:8px 0 0}
+.paths{display:grid;gap:10px;margin:8px 0}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.path span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:14px}
+.path span.e{background:var(--paper2);border-color:transparent}
+.path span.bad{border:1.5px dashed #b4512b}
+.path em{font-style:normal;color:var(--olive)}
+.path small{color:var(--soft);font-size:13px;flex-basis:100%;padding-left:2px}
+.track{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 16px}
+.track button{font:13.5px var(--sans);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 10px;cursor:pointer;min-height:36px}
+.track button.flag{border:1.5px dashed #b4512b}
+.track button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track em{font-style:normal;color:var(--olive)}
+.dots{display:grid;gap:12px;margin:10px 0}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.dr span{font-size:14.5px}
+.dr .u{display:flex;gap:4px;grid-column:1/-1}
+.dr .u i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--olive);flex:none}
+.dr .u i.f{background:var(--olive)}
+.dr b{font-family:var(--serif);font-weight:400;font-size:22px}
+.persona{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;background:var(--paper);border-radius:14px;padding:clamp(18px,3vw,30px);margin:24px 0}
+.persona h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:0}
+.persona dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:12px 0 0}
+.persona dt{font:12px/20px var(--mono);color:var(--olive);text-transform:uppercase}
+.persona dd{margin:0}
+.jr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.jr button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.jr button b{display:block;font:11px var(--mono);color:var(--olive)}
+.jr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jr button[aria-pressed=true] b{color:var(--lime)}
+.jr button:focus-visible{outline:3px solid var(--lime)}
+.jd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.jd div{background:var(--card);border-radius:10px;padding:14px;font-size:15px}
+.jd .k{margin-bottom:4px}
+.drop{display:grid;gap:14px;margin:8px 0}
+.drop .row2{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:14.5px}
+.drop u{display:flex;height:16px;border-radius:3px;overflow:hidden;text-decoration:none;background:var(--line);gap:2px}
+.drop u s{display:block;height:100%;background:var(--olive)}
+.drop u s.l{background:#b4512b}
+.drop em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.pp{columns:3 240px;column-gap:14px;margin:6px 0}
+.pp div{break-inside:avoid;margin:0 0 14px;padding:14px;border-radius:4px;font-size:14.5px;line-height:1.45;color:#222;box-shadow:0 8px 14px -12px rgba(0,0,0,.4)}
+.pp div small{display:block;font:11px var(--mono);text-transform:uppercase;color:#555;margin-top:8px}
+.pp .A{background:#f7d6dc}.pp .S{background:#fbefb0}.pp .P{background:#dff0c4}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.phase>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.phase ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}.phase li{margin-bottom:6px}
+.phase h4{margin:0;font-weight:600;font-size:16px}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14.5px}
+.tree h4{margin:0 0 8px;font-weight:600;font-size:16px}
+.tree ul{list-style:none;margin:0;padding-left:16px;border-left:1px solid var(--line)}
+.tree>ul{padding-left:0;border:0}
+.tree li{margin:5px 0;position:relative}
+.tree ul ul li::before{content:"";position:absolute;left:-16px;top:.75em;width:10px;border-top:1px solid var(--line)}
+.tree summary{cursor:pointer}
+.tree summary::marker{color:var(--olive)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.cmp ol{margin:8px 0 0;padding-left:22px;font-size:14.5px}.cmp li{margin-bottom:5px}
+.cmp li.x{color:var(--soft)}
+.cmp .big2{font-family:var(--serif);font-size:44px;line-height:1}
+/* prototype */
+
+.dev{width:300px;border:9px solid #1d1d1b;border-radius:36px;overflow:hidden;background:#1d1d1b;position:relative;box-shadow:0 30px 50px -30px rgba(0,0,0,.55)}
+.vp{aspect-ratio:360/800;overflow:hidden auto;background:#fff;border-radius:27px;scrollbar-width:none;position:relative;overscroll-behavior:contain}
+.vp::-webkit-scrollbar{display:none}
+.vp:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.scr{position:relative}
+.scr img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:8px}
+.show .hs{box-shadow:0 0 0 2px rgba(124,123,34,.9);background:rgba(198,239,90,.18)}
+.show .hs.main{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(124,123,34,.9)}50%{box-shadow:0 0 0 5px rgba(198,239,90,.9)}}
+.flash .hs{background:rgba(198,239,90,.35);box-shadow:0 0 0 2px #7c7b22}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:#161616;color:#fff;font:13px/1.45 var(--sans);padding:10px 12px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:3}
+.toast.on{opacity:1;transform:none}
+.more{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(22,22,22,.82);color:#fff;font:12px var(--mono);padding:4px 10px;border-radius:999px;pointer-events:none;transition:opacity .2s;z-index:2}
+.trail{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:t}
+.trail button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 8px;border-radius:6px;font-size:14px;color:var(--soft)}
+.trail button::before{counter-increment:t;content:counter(t);font:12px/20px var(--mono);text-align:center;border-radius:50%;width:20px;height:20px;border:1px solid var(--line)}
+.trail button.seen{color:var(--ink)}.trail button.seen::before{background:var(--paper2);border-color:var(--olive)}
+.trail button.on{background:var(--card);color:var(--ink);box-shadow:inset 2px 0 0 var(--olive)}
+.trail button.on::before{background:var(--olive);color:#fff;border-color:var(--olive)}
+.trail button:focus-visible{outline:2px solid var(--lime)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tap{font:13.5px var(--sans);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.tap.o{background:transparent;color:var(--ink)}
+.tap:disabled{opacity:.35;cursor:default}
+.ctl label{font-size:13.5px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.locked{font:12px var(--mono);color:var(--olive)}
+@media(max-width:760px){.flow6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.cycle,.persona,.cmp{grid-template-columns:minmax(0,1fr)}.phase{grid-template-columns:minmax(0,1fr)}.drop .row2{grid-template-columns:minmax(0,1fr) 4em}.drop u{grid-column:1/-1;grid-row:2}.jd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.jr{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.jr button{font-size:12px;padding:8px 2px}.dev{width:min(300px,86vw)}.dr .u i{width:14px;height:14px}.dr .u{gap:3px}}
+
+.jl{display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center}
+.pair .jl{align-self:center}
+details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(--mono);color:var(--olive);padding:8px 0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hm1:#2c2d22;--hm5:#b9b75a}}
+
+</style>
 </head>
 <body>
-<!-- Case study: Designing the mutual funds journey for iMobile. Text below is a starting draft; replace it with your own. -->
-<div class="progress" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main">
-  <a class="me" href="../index.html">mansi yadav</a>
-  <span class="links"><a href="../index.html#about">About me</a><a href="../index.html#work">Work</a><a href="../index.html#beyond">Beyond work</a><a href="../index.html#contact">Contact</a></span>
-  <a href="../index.html#contact" class="round say" aria-label="Contact me"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-  <button class="round mode" id="mode" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
-</nav>
-<header class="cs-head">
-  <a class="back" href="../index.html#work">← all work</a>
-  <h1>Designing the mutual funds journey for iMobile</h1>
-  <p class="lede">Making investing feel less like paperwork inside a banking app millions already use.</p>
-  <ul class="cs-meta"><li><span>Role</span>Product designer</li><li><span>Timeline</span>Add dates</li><li><span>Team</span>Add team</li><li><span>Tools</span>Figma, interviews</li></ul>
-</header>
-<div class="cs-hero rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("phone","#cfe6ff",0))</script></div>
-<main class="cs-body">
-  <ul class="toc" aria-label="On this page"><li><a href="#context">Context</a></li><li><a href="#problem">The question</a></li><li><a href="#research">Research</a></li><li><a href="#insights">What we learned</a></li><li><a href="#design">Design</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#reflection">Reflection</a></li></ul>
-  <article>
-    <section class="cs-sec" id="context"><span class="k">Context</span><h2>Where this started</h2><p>iMobile is where many people already pay bills and move money. Mutual funds sat inside it, but the path from curiosity to a first investment was long, full of terms and forms, and easy to abandon.</p></section>
-    <section class="cs-sec" id="problem"><span class="k">The question</span><h2>How might first-time investors start a mutual fund journey with enough confidence to finish it, without the app making the decision for them?</h2></section>
-    <section class="cs-sec" id="research"><span class="k">Research</span><h2>Going to the source</h2><p>Interviews with first-time and lapsed investors, a walkthrough of the existing flow, and a look at how competing apps explain risk and returns.</p><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("phone","#cfe6ff",0))</script><figcaption>Image: Before and after: fund discovery</figcaption></figure><p class="quote">“A line from someone you spoke to goes here.”</p></section>
-    <section class="cs-sec" id="insights"><span class="k">What we learned</span><h2>Three things that changed the brief</h2><div class="insights"><div class="insight rv"><b>Jargon stops people early</b><p>Words like NAV and expense ratio appeared before people knew what they wanted.</p></div><div class="insight rv"><b>Trust is borrowed from the bank</b><p>People trusted iMobile, but not yet the funds inside it.</p></div><div class="insight rv"><b>Small first steps win</b><p>A low first amount felt like trying, not committing.</p></div></div></section>
-    <section class="cs-sec" id="design"><span class="k">Design</span><h2>What I made</h2><p>Goal-first discovery, plain-language fund cards, a short risk check written as questions rather than a form, and a review screen that shows exactly what happens next.</p><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("phone","#cfe6ff",1))</script><figcaption>Image: Fund card anatomy</figcaption></figure><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("phone","#cfe6ff",2))</script><figcaption>Image: Checkout and review flow</figcaption></figure></section>
-    <section class="cs-sec" id="outcome"><span class="k">Outcome</span><h2>What changed</h2><p>Add what shipped, who it reached, and any results you can share.</p></section>
-    <section class="cs-sec" id="reflection"><span class="k">Reflection</span><h2>Looking back</h2><p>Add what you would do differently, and what this project taught you about the system you were working in.</p></section>
-  </article>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+
+<div class="wrap">
+<a class="back" href="../index.html#work">← all work</a>
+<h1>Redefining the mutual funds journey on iMobile</h1>
+<p class="lede">An internship project with ICICI Bank's product team: separating the two things investors actually come to do, checking on their money and finding the next fund, and giving their goals a place in the app.</p>
+<ul class="meta">
+<li><span class="k">Role</span>UX intern</li>
+<li><span class="k">Worked with</span>Product team, ICICI Bank</li>
+<li><span class="k">Timeline</span>18 May to 15 July 2026</li>
+<li><span class="k">Research</span>30-person survey, 12 interviews with app testing, benchmarking, heuristic review, analytics</li>
+</ul>
+
+<div class="hero" aria-label="Before and after">
+<figure><div class="shot" tabindex="0" aria-label="Current app landing, scrollable"><img src="../assets/imobile/old-landing.webp" alt="Current iMobile mutual funds landing page with banner, KYC prompt, search, categories, callback, fund carousels and a long tools list" width="360" height="2305"></div><figcaption>Before: one long landing page</figcaption></figure>
+<div class="arrow" aria-hidden="true">→</div>
+<figure><div class="shot" tabindex="0" aria-label="Proposed explore screen, scrollable"><img src="../assets/imobile/p-explore.webp" alt="Proposed explore tab with portfolio summary, top rated funds, curated baskets, filter chips and tools" width="360" height="2247"></div><figcaption>After: Explore, with Portfolio one tap away</figcaption></figure>
+</div>
+<p class="note" style="margin-top:10px">Scroll inside each phone. The "before" screen is my recreation of the live app.</p>
+
+<div class="body">
+<ul class="toc" id="toc">
+<li><a href="#problem">Problem and brief</a></li><li><a href="#methods">Research methods</a></li><li><a href="#market">Market</a></li><li><a href="#audit">Current app</a></li><li><a href="#primary">Primary research</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#insights">Insights</a></li><li><a href="#constraints">Constraints and trade-offs</a></li><li><a href="#ia">Information architecture</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#sip">Prototype: SIP</a></li><li><a href="#goal">Prototype: Goal Pilot</a></li><li><a href="#outcome">Outcome</a></li>
+</ul>
+<main>
+<section class="sec" id="problem">
+<span class="k">Problem statement</span>
+<h2>Fragmented journeys were costing iMobile its investors</h2>
+<p>I joined ICICI Bank's product team as a UX intern, and the brief came from them. iMobile is the bank's main app, and mutual funds are one section inside it.</p>
+<p class="quote">Digital investment platforms often face structural friction and fragmented user journeys that limit customer engagement and long-term investor retention.</p>
+<p>The goal was to simplify fund discovery, evaluation and portfolio management, and to add features that match how investors really behave.</p>
+<div class="notes">
+<div class="nt g"><span class="k">Kick-off objective, 18 May</span>Make the customer journey efficient and help retain users.</div>
+<div class="nt y"><span class="k">The team's advice</span>Start with behaviour. Test with users of different ages, genders and knowledge, regular and new. Ask how they find funds, why they invest, where they drop off, and what brings them back.</div>
+<div class="nt p"><span class="k">My first three tasks</span>Learn mutual funds as a system. Map iMobile's current flows. Study Groww, INDmoney, ET Money, Kuvera and Kotak Cherry.</div>
+</div>
+<p>A later review sharpened the method: pick competitors by user numbers, lead survey results with counts, back every suggestion with data, and design separately for first-time and regular users. Each of those shows up below.</p>
+</section>
+
+<section class="sec" id="methods">
+<span class="k">Research methods</span>
+<h2>Six methods, each for a question the others couldn't answer</h2>
+<p>Four weeks, 30 May to 30 June. Desk research and benchmarking showed what the market does, the audit showed where iMobile breaks, the survey and interviews showed why investors behave as they do, and analytics showed what iMobile users actually do.</p>
+<div class="tw"><table>
+<thead><tr><th>Method</th><th>Why</th><th>Sample</th></tr></thead>
+<tbody>
+<tr><td>Secondary research</td><td>Learn the domain (NAV, AMCs, SEBI, investor biases) and what investors say in forums</td><td>Papers, market data, forums</td></tr>
+<tr><td>Flow audit and heuristic review</td><td>Find friction myself before asking users</td><td>7 journeys, 10 heuristics</td></tr>
+<tr><td>Competitive benchmarking</td><td>Set a baseline and find gaps nobody had filled</td><td>6 apps scored, 9 in a feature matrix</td></tr>
+<tr><td>Survey (Google Form)</td><td>Behaviour patterns across many investors, quickly</td><td>30 investors</td></tr>
+<tr><td>Interviews with app testing</td><td>The reasons behind behaviour, watched on each person's own app</td><td>12 investors, 20–25 min</td></tr>
+<tr><td>Adobe Analytics</td><td>Real iMobile behaviour at scale; arrived late, in week 3</td><td>1.2M visits</td></tr>
+</tbody></table></div>
+<p class="note">Participants ranged from beginners (under 2 years) to experienced investors (over 5 years).</p>
+</section>
+
+<section class="sec" id="market">
+<span class="k">Secondary research and benchmarking</span>
+<h2>What the market does, and where nobody is</h2>
+<p>A 2025 IJRSI paper showed platforms shape behaviour: Groww users made more SIPs, ET Money users invested by goal. Forums added the bank-app view. Users believe banks push higher-cost regular plans and their own fund house, and they ask for apps that track separate goals.</p>
+<div class="chart"><h4>Share investing regularly, by platform</h4><span class="sub">IJRSI 2025 sample. Hover for sample size and the behaviour noted.</span><div class="bars" id="cPlat"></div></div>
+<p>I scored six competitors on five weighted criteria. Sort by any column, or open an app for its sub-scores.</p>
+<div class="tw"><table class="hm" id="hm"></table></div>
+<div class="scale"><span>1</span><i></i><span>5</span><span style="margin-left:12px">Cell = mean of sub-scores. Weighted total is calculated from the board's scores and weights.</span></div>
+<p style="margin-top:28px">Then 22 features across nine apps. Discovery, transactions and baskets are crowded; goal-based tracking is offered by none.</p>
+<div class="pills" id="fmF" role="group" aria-label="Filter features"></div>
+<div class="tw"><table class="fm" id="fm"></table></div>
+<div class="legend"><span>● has it</span><span>○ doesn't</span><span>– not recorded</span></div>
+</section>
+
+<section class="sec" id="audit">
+<span class="k">Auditing the current app</span>
+<h2>Many doors on one page, and the first one locks new users out</h2>
+<p>I mapped every flow by intent and asked of each, "Why are there multiple options for the same action?"</p>
+<div class="pills" id="epF" role="group" aria-label="Entry points"><button aria-pressed="true" data-v="now">Current entry points</button><button aria-pressed="false" data-v="new">Proposed</button></div>
+<div class="paths" id="ep" aria-live="polite"></div>
+<h3>Onboarding as a gate</h3>
+<p>Dashed steps are where my heuristic review found problems. Select a step.</p>
+<div class="track" id="ob" role="group" aria-label="Current onboarding steps"></div>
+<div class="panel" id="obp" aria-live="polite"></div>
+<p>Fund search had its own issues: "Start investing" without context, low and high risk funds that look the same, filters hidden in a carousel, too many ungrouped tools, three or four scrolls to the calculator, and "Fund fact" and "Fund details" used for the same thing.</p>
+</section>
+
+<section class="sec" id="primary">
+<span class="k">Primary research</span>
+<h2>Thirty survey answers for breadth, twelve conversations for depth</h2>
+<p>The survey reached mostly investors aged 25 to 35. Not everyone answered every question, so each chart shows its own count. Pick a question.</p>
+<div class="pills" id="svF" role="group" aria-label="Survey question"></div>
+<div class="chart" style="margin-top:0"><h4 id="svT"></h4><span class="sub" id="svN"></span><div class="bars" id="svB"></div><p class="cap" id="svC"></p></div>
+<p>In each interview I asked people to open their preferred app and walk me through investing ₹10,000, so I could watch where they validate and where they hesitate.</p>
+<div class="chart"><h4>What the 12 participants did</h4><span class="sub">Each circle is one participant</span><div class="dots" id="iv"></div></div>
+<div class="persona">
+<div><span class="k">Persona</span><h4>Rohan Sharma, 24</h4><p style="font-size:15px;margin:6px 0 0">The new investor · 8 months in · uses Groww</p>
+<p class="quote" style="font-size:20px;margin:16px 0 0">"I usually know the category I want, but I spend a lot of time making sure I'm investing in the right fund."</p></div>
+<div><div class="jr" id="jr" role="group" aria-label="Journey stage"></div><div class="jd" id="jd" aria-live="polite"></div></div>
+</div>
+</section>
+
+<section class="sec" id="analytics">
+<span class="k">Usage analytics</span>
+<h2>Real usage data arrived late and reshaped the home page</h2>
+<p>Adobe Analytics reached me on 20 June, as photos of a screen, while I was already wireframing. 1.2M visits since 24 May, 380K unique visitors, 99.5% on mobile. Portfolio visits averaged about 25 seconds and outnumbered purchases; the cart was barely used.</p>
+<div class="two">
+<div class="chart"><h4>Where people dropped off</h4><span class="sub">Share lost at each step, reported separately</span><div class="drop" id="dr"></div></div>
+<div class="chart"><h4>Who found the calculator</h4><span class="sub">Calculator users against unique visitors</span><div class="drop" id="calc"></div><p class="cap">About 0.8%, calculated from 3K of 380K.</p></div>
+</div>
+</section>
+
+<section class="sec" id="insights">
+<span class="k">Research insights</span>
+<h2>Three sources, four findings that changed the brief</h2>
+<p>I put all 36 pain points on one wall, by source, and read the columns side by side.</p>
+<div class="tw"><table>
+<thead><tr><th>Finding</th><th>Audit and secondary research</th><th>Primary research</th></tr></thead>
+<tbody>
+<tr><td><b>Watching and buying are different jobs</b></td><td>Portfolio, SIPs and orders hidden in the overflow menu</td><td>11 of 12 come back mainly to monitor; portfolio views far above purchases</td></tr>
+<tr><td><b>The fund page must answer four questions</b></td><td>Fund details and Invest Now are separate screens</td><td>88.5% check returns, 61.5% reputation. Will it make money, can I trust it, how risky, what does it cost?</td></tr>
+<tr><td><b>Validation happens outside the app</b></td><td>No app compares funds properly</td><td>8 of 12 use outside sources; 8 of 12 compare before investing</td></tr>
+<tr><td><b>Goals drive the money, nothing tracks them</b></td><td>No app in the matrix tracks goals; one SIP can't serve two goals</td><td>Wealth 76.9%, emergency fund 65.4%, retirement 38.5%</td></tr>
+</tbody></table></div>
+<details class="more2"><summary>See all 36 pain points</summary>
+<div class="pills" id="ppF" role="group" aria-label="Filter pain points by source" style="margin-top:14px"></div>
+<div class="pp" id="pp" aria-live="polite"></div>
+</details>
+</section>
+
+<section class="sec" id="constraints">
+<span class="k">Constraints and trade-offs</span>
+<h2>What I couldn't change, and what I chose not to build</h2>
+<div class="cards">
+<div class="card"><b>A bank sells regular plans</b><p>Users distrust that. I couldn't change what the bank sells, so expense ratio and an independent Value Research rating sit at the top of fund details.</p></div>
+<div class="card"><b>KYC and an account come first</b><p>Regulation requires both. I couldn't remove them, so I moved the risk check out of the gate to where a recommendation needs it, with "Skip for later".</p></div>
+<div class="card"><b>Late data, four weeks</b><p>Analytics came in week 3, so I used it to re-rank the home page rather than restart, and ranked every feature by impact and effort before designing.</p></div>
+</div>
+<p>I grouped recommendations into interface fixes, better existing journeys, and new features, then placed fourteen on an impact and effort grid. Outlined ones made it into the final screens.</p>
+<div class="mx" role="img" aria-label="Impact and effort grid of fourteen features">
+<div class="ax y" style="grid-row:1/3">impact →</div>
+<div class="q win"><span class="k">Low effort, high impact</span><span class="ship">Filters and sorting</span><span class="ship">Clickable fund cards</span><span class="ship">Quick actions on dashboard</span><span class="ship">Order status on dashboard</span><span class="ship">Search bar moved</span></div>
+<div class="q bet"><span class="k">High effort, high impact</span><span class="ship">Goal Pilot</span><span class="ship">Goal-based tracking</span><span class="ship">Comparison in fund details</span><span class="ship">Calculator in fund details</span></div>
+<div class="q"><span class="k">Low effort, low impact</span><span>Consistent navigation and buttons</span><span>Tooltips over long text</span></div>
+<div class="q"><span class="k">High effort, low impact</span><span>AI assistant</span><span class="ship">Market insights</span><span>Watchlist and recently viewed</span></div>
+<div></div><div class="ax" style="grid-column:2/4">effort →</div>
+</div>
+</section>
+
+<section class="sec" id="ia">
+<span class="k">Information architecture</span>
+<h2>Two homes for two jobs</h2>
+<p>Regular investors land on a Portfolio dashboard; new investors land on Explore. Open the branches.</p>
+<div class="two">
+<div class="tree"><h4>Dashboard</h4><ul>
+<li>Portfolio value and health</li><li>Search</li>
+<li><details><summary>Profile</summary><ul><li>Details</li><li>Risk profile</li><li>Service request</li><li>FATCA</li><li>Knowledge centre</li><li>Request callback</li></ul></details></li>
+<li><details open><summary>Quick actions</summary><ul><li>My SIPs</li><li>Order history</li><li>Import funds</li><li>Goal progress</li></ul></details></li>
+<li>My investments</li><li>Portfolio insights</li><li>Distribution</li></ul></div>
+<div class="tree"><h4>Explore</h4><ul>
+<li>Portfolio value (zero for new investors)</li><li>Search</li><li>Import external funds</li><li>Market insights</li><li>Explore funds and top funds</li><li>Tools and services</li>
+<li><details open><summary>Goal Pilot</summary><ul><li>Home, trip, education or custom goal</li><li>Amount, tenure, existing savings, inflation-adjusted total</li><li>Phase-wise plan and allocation</li><li>Recommended SIP plans</li></ul></details></li></ul></div>
+</div>
+</section>
+
+<section class="sec" id="decisions">
+<span class="k">Design decisions</span>
+<h2>Seven decisions, each tied to what I found</h2>
+<p class="locked">Screens are unedited exports from the design file. Screens used in the prototypes open there.</p>
+<div class="dec">
+<div><h3>1. Explore and Dashboard as two tabs</h3><p>Monitoring is frequent and quick, buying is rare, so each gets its own home.</p><p class="ev">11 of 12 monitor · gave up one home page for everyone</p></div>
+<div class="jl"><button class="tap o" data-jump="sip:dash">Dashboard in the prototype ↓</button><button class="tap o" data-jump="sip:explore">Explore in the prototype ↓</button></div>
+</div>
+<div class="dec">
+<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. The separate Invest Now screen is gone, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · calculator found by ~3K</p></div>
+<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-compare.webp" alt="Compare two funds side by side" width="360" height="1316" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="sip:fund">Fund details in the prototype ↓</button></div></div>
+</div>
+<div class="dec">
+<div><h3>3. Filters people can see</h3><p>Risk, category and fund house as chips, with a sheet for detail. Risk is labelled on every card.</p><p class="ev">Filters were hidden; every fund looked equally risky</p></div>
+<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-filters.webp" alt="Filter sheet" width="360" height="800" loading="lazy"></div></div>
+</div>
+<div class="dec">
+<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears when a recommendation needs it, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">70% dropped off at the mandatory check · gave up a profile for everyone on day one</p></div>
+<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-risk-profile.webp" alt="Risk profile result" width="360" height="867" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="goal:risk">Risk sheet in the prototype ↓</button></div></div>
+</div>
+<div class="dec">
+<div><h3>5. A shorter SIP</h3><p>One form with amount chips, optional step-up and no instalment count. Every SIP lives under Systematic plans.</p><p class="ev">Most SIPs are open-ended · 12 steps and fields down to 7</p></div>
+<div class="jl"><button class="tap o" data-jump="sip:sipform">SIP form in the prototype ↓</button></div>
+</div>
+<div class="dec">
+<div><h3>6. Each investment against its benchmark</h3><p>Value, returns, XIRR and whether it beats its benchmark, with switch, sell and stop one tap away.</p><p class="ev">5 of 12 review allocation</p></div>
+<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/d-my-investment.webp" alt="Single investment detail" width="360" height="1178" loading="lazy"></div></div>
+</div>
+<div class="dec">
+<div><h3>7. Goal Pilot</h3><p>Name a goal, see it adjusted for inflation, get a phased plan and SIP options, then track it on the dashboard.</p><p class="ev">No competitor tracks goals · goal questions answered by 6, so a direction to test · gave up the AI assistant</p></div>
+<div class="jl"><button class="tap o" data-jump="goal:gsetup">Goal Pilot in the prototype ↓</button></div>
+</div>
+</section>
+
+<section class="sec" id="sip">
+<span class="k">Prototype: SIP</span>
+<h2>Tap through it: start an SIP, then manage it</h2>
+<p>The final screens, linked. Tap the highlighted areas, scroll inside the phone, or jump to any step.</p>
+<div class="proto" id="pSip"></div>
+</section>
+
+<section class="sec" id="goal">
+<span class="k">Prototype: Goal Pilot</span>
+<h2>Tap through it: turn a life goal into a plan you can track</h2>
+<p>From Explore to a tracked goal on the Dashboard, with the optional risk check on the way.</p>
+<div class="proto" id="pGoal"></div>
+</section>
+
+<section class="sec" id="outcome">
+<span class="k">Outcome</span>
+<h2>Where it landed</h2>
+<p>I presented the proposal to the product team on 15 July 2026. If it goes further, the research points to three measures: drop-off at the risk step (70% today), calculator use (about 3K users), and how many investors create a goal and keep it.</p>
+</section>
 </main>
-<a class="next" href="teerth-saathi.html"><span class="label">next case study</span><h2>Teerth Saathi, a public service platform for Kumbh →</h2></a>
-<footer><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></footer>
-<script src="../js/main.js?v=14"></script>
+</div>
+<footer class="foot"><span>© 2026 Mansi Yadav</span><a href="teerth-saathi.html">next case study: Teerth Saathi →</a></footer>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pills=(el,items,cur,on)=>{el.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on(b.dataset.v)}};
+
+/* tooltip */
+const tip=$('#tip');
+const showTip=(t,x,y)=>{tip.textContent=t;tip.classList.add('on');const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+12))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e.clientX,e.clientY);else tip.classList.remove('on')});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();showTip(t.dataset.tip,r.left,r.top)}else tip.classList.remove('on')});
+document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+
+/* bars: rows [label, value, shown text, highlight, tooltip] */
+const bars=(el,rows,max)=>{const m=max||Math.max(...rows.map(r=>r[1]),1);el.innerHTML=rows.map(([l,n,t,h,tp])=>`<div class="bar${h?' hi':''}" tabindex="0" data-tip="${esc(tp||l+': '+t)}"><span>${esc(l)}</span><i><s style="width:${n/m*100}%"></s></i><em>${esc(t)}</em></div>`).join('')};
+
+/* IJRSI */
+bars($('#cPlat'),[["Groww",78,"78%",0,"Groww: 78% invest regularly (sample 120). More SIPs and DIY investing"],["Zerodha Coin",70,"70%",0,"Zerodha Coin: 70% (sample 100). Shift to direct plans"],["ET Money",65,"65%",0,"ET Money: 65% (sample 80). Goal-based investing"],["No platform",30,"30%",0,"No platform: 30% (sample 200)"]],100);
+
+/* benchmark */
+const CR=[["Navigation",25,["Discoverability","Info structure","Minimum-effort tasks","Back and forth"]],["Usability",25,["Use without help","Speed","Bugs","Guidance"]],["Personalisation",15,["Recommendations match interests","Prompts","Customisation"]],["Accessibility",15,["Touch targets","Cognitive load","Visual"]],["Transparency",20,["Real-time status","Impartial advice","Hidden cost disclosure"]]];
+const AP=[["Groww",[[4,5,5,4],[4,5,5,5],[3,4,2],[3,5,4],[4,3,2]]],["INDmoney",[[4,4,4,4],[3,5,5,4],[4,3,3],[3,4,3],[4,4,3]]],["Zerodha Coin",[[4,4,3,4],[3,5,5,4],[4,4,4],[3,3,4],[3,4,2]]],["Angel One",[[4,4,5,4],[4,5,5,4],[3,3,3],[4,4,4],[4,4,4]]],["Upstox",[[3,4,2,3],[3,4,5,3],[4,3,2],[3,4,3],[3,4,3]]],["Kotak Cherry",[[3,4,3,4],[2,5,5,4],[4,4,4],[4,4,4],[3,4,3]]]];
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const BM=AP.map(([n,s])=>{const m=s.map(mean);return{n,s,m,t:m.reduce((S,x,i)=>S+x*CR[i][1],0)/100}});
+const shade=v=>{const p=Math.round((v-1)/4*100);return`color-mix(in srgb,var(--hm5) ${p}%,var(--hm1))`};
+let bSort=5,bOpen=null;
+const hmR=()=>{const rows=[...BM].sort((a,b)=>bSort===5?b.t-a.t:b.m[bSort]-a.m[bSort]);
+$('#hm').innerHTML=`<thead><tr><th>App</th>${CR.map(([c,w],i)=>`<th><button data-s="${i}" aria-pressed="${bSort===i}">${c}${bSort===i?' ↓':''}<small>weight ${w}%</small></button></th>`).join('')}<th><button data-s="5" aria-pressed="${bSort===5}">Weighted${bSort===5?' ↓':''}<small>out of 5, computed</small></button></th></tr></thead><tbody>${rows.map(r=>{const dk=v=>v>=3.6;return`<tr class="app" data-a="${r.n}" tabindex="0" aria-expanded="${bOpen===r.n}"><td>${r.n} <span style="color:var(--soft)">${bOpen===r.n?'−':'+'}</span></td>${r.m.map((v,i)=>`<td class="c" style="background:${shade(v)};color:${dk(v)?'#fff':'var(--ink)'}" data-tip="${r.n}, ${CR[i][0]}: ${CR[i][2].map((l,j)=>l+' '+r.s[i][j]).join(', ')}">${v.toFixed(1)}</td>`).join('')}<td class="tot"><b>${r.t.toFixed(2)}</b></td></tr>${bOpen===r.n?`<tr class="det"><td colspan="7">${CR.map(([c],i)=>`<b>${c}:</b> ${CR[i][2].map((l,j)=>esc(l)+' '+r.s[i][j]).join(' · ')}`).join('<br>')}</td></tr>`:''}`}).join('')}</tbody>`};
+$('#hm').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){bSort=+b.dataset.s;hmR();return}const r=e.target.closest('tr.app');if(r){bOpen=bOpen===r.dataset.a?null:r.dataset.a;hmR()}});
+$('#hm').addEventListener('keydown',e=>{const r=e.target.closest('tr.app');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bOpen=bOpen===r.dataset.a?null:r.dataset.a;hmR();$(`#hm tr[data-a="${r.dataset.a}"]`).focus()}});
+hmR();
+
+/* feature matrix */
+const FA=["Groww","INDmoney","Coin","Angel One","Upstox","Cherry","ET Money","Jio Finance","iMobile"];
+const FM=[["Import funds","111001101"],["MF categories","111111101"],["Risk profile assessment","000001101"],["Recommendations by risk profile","000001101"],["Top rated / popular","111111101"],["Goal-based collections","011010100"],["Goal-based tracking","000000000"],["Curated baskets","011111111"],["Smart SIP baskets","110110000"],["Cart and orders","111111011"],["Portfolio tracker","111111111"],["Asset class segmentation","0101_0100"],["Embedded SIP calculator","100011100"],["Compare two funds","1100_1000"],["Compare more than two funds","010000000"],["Fund house suggestions","0000_1000"],["AI assistance","010101010"],["Market insights","000101010"],["Fund management details","1111_1011"],["Watchlist","111__1_10"],["Similar funds","_____1_0_"],["Step-up SIP","_____1_1_"]];
+const yes=s=>[...s].filter(c=>c==='1').length;
+let fmV='gap';
+const fmR=()=>{const keep=r=>fmV==='all'||(fmV==='gap'&&r[1][8]==='0'&&yes(r[1])>0)||(fmV==='none'&&yes(r[1])===0)||(fmV==='rare'&&yes(r[1])>0&&yes(r[1])<=2);
+$('#fm').innerHTML=`<thead><tr><th>Feature</th>${FA.map((a,i)=>`<th class="${i===8?'me':''}">${a}</th>`).join('')}<th>Apps</th></tr></thead><tbody>${FM.filter(keep).map(([f,s])=>`<tr><td>${f}</td>${[...s].map((c,i)=>`<td class="v ${i===8?'me ':''}${c==='1'?'y':c==='0'?'n':'u'}" data-tip="${FA[i]}: ${c==='1'?'has it':c==='0'?'does not have it':'not recorded'}" aria-label="${FA[i]}: ${c==='1'?'yes':c==='0'?'no':'not recorded'}">${c==='1'?'●':c==='0'?'○':'–'}</td>`).join('')}<td class="cnt"><i style="width:${yes(s)*6}px"></i>${yes(s)} of 9</td></tr>`).join('')}</tbody>`};
+pills($('#fmF'),[["gap","Missing in iMobile"],["rare","Offered by 1–2 apps"],["none","Offered by none"],["all","All 22 features"]],'gap',v=>{fmV=v;fmR()});fmR();
+
+/* entry points */
+const EP={now:[[["Start investing (2 buttons)"],"Fund categories","Funds list","Fund details","Invest now","Two buttons share one name"],[["Explore all categories"],"Fund categories","Funds list","Fund details","Invest now","Sounds like Start investing, and leads to the same place"],[["Search"],"Funds list","Fund details","Invest now",""],[["Explore funds"],"!Invest now","Skips fund details"],[["Top rated funds"],"!Invest now","Skips fund details"]],
+new:[[["Fund categories"],"Funds list","Fund details","SIP or One time",""],[["Search"],"Funds list","Fund details","SIP or One time",""],[["Explore all funds"],"Funds list","Fund details","SIP or One time",""],[["Curated collections"],"Funds list","Fund details","SIP or One time","Every path now passes through fund details, where the invest buttons live"]]};
+const epR=v=>{$('#ep').innerHTML=EP[v].map(p=>{const note=p[p.length-1];const mid=p.slice(1,-1);return`<div class="path"><span class="e">${esc(p[0][0])}</span>${mid.map(s=>`<em aria-hidden="true">→</em><span class="${s[0]==='!'?'bad':''}">${esc(s.replace('!',''))}</span>`).join('')}${note?`<small>${esc(note)}</small>`:''}</div>`}).join('')};
+$('#epF').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#epF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));epR(b.dataset.v)};epR('now');
+
+/* onboarding */
+const OB=[["Investment account","Account selection, mode of holding, primary holder PAN, mobile and email with relationship.","You can't browse funds without an account and KYC, and the app doesn't explain why KYC is needed. Other platforms verify KYC through the bank account and PAN without a separate investment account.",1],["Account created","A success screen.",""],["Choose account","Pick the linked savings account and confirm.",""],["Risk questions","Income, share of income saved, reaction to a 10% gain (sell, hold or buy), acceptable loss of principal, and age.","It jumps straight to risk with no context, with no skip, no way back and no undo. The questions don't gauge goals, interests or capacity. Analytics later showed 70% dropping off here.",1],["Know your personality","An interstitial before the result.",""],["Risk profile","Risk types, description and suggested allocation, with Retake and Start investing.","The profile doesn't lead to funds that match it: \"How am I supposed to choose funds based on my risk profile?\"",1],["Landing page","Finally, the funds.",""]];
+const obR=i=>{$('#ob').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const o=OB[i];$('#obp').innerHTML=`<span class="k">Step ${i+1} of 7 · ${esc(o[0])}</span><p>${esc(o[1])}</p>${o[2]?`<p style="margin-top:8px"><b>Problem:</b> ${esc(o[2])}</p>`:''}`};
+$('#ob').innerHTML=OB.map((o,i)=>`${i?'<em aria-hidden="true">→</em>':''}<button class="${o[3]?'flag':''}" aria-pressed="false">${esc(o[0])}</button>`).join('');
+$('#ob').onclick=e=>{const b=e.target.closest('button');if(b)obR([...$('#ob').querySelectorAll('button')].indexOf(b))};obR(3);
+
+/* survey */
+const SV=[["age","Age",29,0,[["25 to 35",16],["Under 25",9],["36 and above",4]],"55.2% are 25 to 35. The sample leans young."],
+["beh","Investing habit",29,0,[["Systematic (fixed schedule)",16],["No fixed schedule",9],["Occasional bulk investments",4]],""],
+["goal","Why they invest",26,1,[["Wealth growth, beating inflation",20,1],["Emergency safety net",17,1],["Retirement",10],["Tax saving",8],["Buying a home",7],["Child's education",6],["Travel",1]],"Goals came up again and again, and no app in the market tracks them."],
+["start","What got them started",26,1,[["Self-taught research",18,1],["Friends and family",12],["News",7],["Social media",5],["Advisory services",3]],"Very few rely on advisers."],
+["pick","What they check before choosing",26,1,[["High historical returns",23,1],["Reputation and size of the fund",16],["Low risk measures",11],["Low expense ratio",9],["Fund manager track record",9],["Theme or sector",5],["Other (two single answers)",2]],"Returns first, then trust. This shaped the top of the fund details page."],
+["ext","Where they research outside their app",18,1,[["Third-party analysis sites",5],["App recommendations",5],["Top-rated charts",4],["Financial adviser",3],["Friends",2],["Forums",1],["Specific fund tips",1],["News",1]],"Validation happens outside the app."],
+["home","What they want first on a home page",26,0,[["Curated collections",15,1],["Purposeful categories",7],["Ignore and search",4]],""],
+["geng","What a goal feature should do",6,1,[["Track progress per goal basket",6,1],["Goal-driven recommendations",2],["Long-term warnings",1],["None of these",0]],"Only 6 people answered. Treat as a direction to test."],
+["exit","When they plan to end an SIP",6,0,[["Open-ended, no end date",4,1],["Other answers (one each)",2]],"Only 6 answers. Supports dropping the instalment count."],
+["trig","What made them pause or change an SIP",6,1,[["Short-term cash crunch",3,1],["Reallocating money",2],["Disappointing growth",2],["Reaching the goal",0]],"Only 6 answers. Supports making Pause easy."]];
+const svR=k=>{const q=SV.find(s=>s[0]===k);$('#svT').textContent=q[1];$('#svN').textContent=`${q[2]} of 30 answered${q[3]?', more than one choice allowed':''}`;bars($('#svB'),q[4].map(([l,n,h])=>{const p=(n/q[2]*100).toFixed(1).replace('.0','');return[l,n,`${n} · ${p}%`,h,`${l}: ${n} of ${q[2]} (${p}%)`]}),q[3]?q[2]:Math.max(...q[4].map(r=>r[1])));$('#svC').textContent=q[5]};
+pills($('#svF'),SV.map(s=>[s[0],s[1]]),'pick',svR);svR('pick');
+
+/* interviews */
+const IV=[["Come back mainly to monitor performance",11],["Rely on outside sources before investing",8],["Compare or validate funds before investing",8],["Review their allocation",5],["Modified or paused an SIP in the past year",4]];
+$('#iv').innerHTML=IV.map(([l,n])=>`<div class="dr" tabindex="0" data-tip="${l}: ${n} of 12"><span>${l}</span><b>${n}/12</b><div class="u" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div></div>`).join('');
+
+/* persona journey */
+const JR=[["Search","Looks up a specific fund","Universal search, and categories through filters and sorting"],["Evaluate","Checks returns and ratings","Benchmark comparison on the fund page"],["Validate","Asks people, AI and YouTube","Comparison and calculator inside the app"],["Invest","Starts an SIP","A minimum-step SIP transaction and easy management"],["Monitor","Checks every week","Portfolio at a glance"]];
+const jrR=i=>{$('#jr').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#jd').innerHTML=`<div><span class="k">What Rohan does</span>${esc(JR[i][1])}</div><div><span class="k">Opportunity</span>${esc(JR[i][2])}</div>`};
+$('#jr').innerHTML=JR.map((j,i)=>`<button aria-pressed="false"><b>0${i+1}</b>${j[0]}</button>`).join('');
+$('#jr').onclick=e=>{const b=e.target.closest('button');if(b)jrR([...$('#jr').children].indexOf(b))};jrR(0);
+
+/* analytics */
+$('#dr').innerHTML=[["Investment account selection to dashboard",4],["Risk assessment, which has no skip",70]].map(([l,p])=>`<div class="row2" tabindex="0" data-tip="${l}: ${p}% dropped off"><span>${l}</span><u aria-hidden="true"><s class="l" style="width:${p}%"></s></u><em>${p}%</em></div>`).join('');
+$('#calc').innerHTML=[["Unique visitors",380000,"380K"],["Used the calculator",3000,"~3K"]].map(([l,n,t])=>`<div class="row2" tabindex="0" data-tip="${l}: ${t}"><span>${l}</span><u aria-hidden="true"><s style="width:${Math.max(n/380000*100,0.8)}%"></s></u><em>${t}</em></div>`).join('');
+
+/* pain points */
+const PP=[["A","Other platforms don't ask for an investment account. They verify KYC through the bank account, PAN and similar details."],["A","There are no curated or personalised options based on what the user wants."],["A","Starting an SIP takes more than three steps and is an extremely long journey."],["A","FATCA and nominee details are points of friction and possible drop-offs when starting an SIP."],["A","Why are fund details and investing in the fund separate screens? The button could be \"Start an SIP or One time\" instead of Invest Now."],["A","Order history and SIPs are hidden in the overflow menu, so users can't find them."],["A","Users have to go back from the investing page to the home page to calculate returns."],["S","Bank apps are believed to show regular funds with higher expense ratios than the direct funds on third-party apps."],["S","Bank apps are believed to nudge users towards their own AMC's funds."],["S","There is no goal-based tagging or tracking of investments."],["S","One SIP can't be split across several goals."],["S","People trust their own research on sites like Morningstar and Value Research before investing."],["S","Switching from regular to direct funds is a major pain point."],["S","Apps don't let users compare funds, so they compare by hand."],["A","Fund collections aren't ordered by user priority or curated, which may lower retention."],["A","Few ways to sort and filter funds, such as by risk, popularity, AUM, SIP amount or returns."],["A","Imported funds don't show on the main page, so users import every time."],["A","Users can't compare two funds and their returns."],["A","Users may skip crucial information on the long fund details page."],["A","The SIP calculator has too many input fields."],["A","Why is download report at the bottom of the landing page and not with portfolio tracking?"],["A","The risk questions don't gauge goals, interests or capacity; they ask whether a user would hold or sell a fund."],["A","\"How am I supposed to choose funds based on my risk profile and allocation?\""],["P","Extracting statements and reports is annoying, especially tax statements and CSV files."],["P","When evaluating a fund, users combine high historical returns (3 or 5 years) with a low expense ratio."],["P","Sector funds are of great interest to regular investors."],["P","Very few take financial advice; most rely on online research, friends and family."],["P","For ages 36 to 50, the main goals are retirement and children's education."],["P","For 35 and under, the main goals are wealth, tax saving and an emergency fund."],["P","Analytical tools help people find the right fund: SIP calculator, comparison, performance graph."],["P","Fund details and documents lack clarity."],["P","People like Groww for its clean, simple interface and INDmoney for its analytical tools."],["P","Users like ET Money's fund selection based on their risk and reward."],["P","People find it seamless to start, modify and end an SIP on their preferred apps."],["P","Groww shows only the information needed, which people of all ages can understand."],["P","Younger users trust top-rated lists less and look for functional categories like tax saving or sector funds."]];
+const SRC={A:"Flow audit",S:"Secondary research",P:"Primary research"};
+const ppR=v=>{$('#pp').innerHTML=PP.filter(p=>v==='all'||p[0]===v).map(p=>`<div class="${p[0]}">${esc(p[1])}<small>${SRC[p[0]]}</small></div>`).join('')};
+const cnt=k=>PP.filter(p=>p[0]===k).length;
+pills($('#ppF'),[["all",`All ${PP.length}`],["A",`Flow audit (${cnt('A')})`],["S",`Secondary (${cnt('S')})`],["P",`Primary (${cnt('P')})`]],'all',ppR);ppR('all');
+
+/* toc */
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main .sec').forEach(s=>io.observe(s));
+
+/* ---------- clickable prototypes built from locked screens ---------- */
+const SC={explore:['p-explore',2247,'Explore'],fund:['new-fund-details',2062,'Fund details'],sipform:['d-sip-form',786,'SIP form'],sipstep:['p-sip-stepup',1008,'SIP form with step-up'],sipok:['p-sip-success',800,'SIP confirmed'],dash:['new-dashboard',1323,'Dashboard'],plans:['p-sip-plans',890,'Systematic plans'],sipdet:['p-sip-detail',800,'Manage an SIP'],
+gsetup:['d-goal-setup',890,'Set a goal'],gstrat:['p-goal-strategy',1011,'Strategy'],gfunds:['p-goal-funds',837,'Funds in the plan'],risk:['p-risk-sheet',800,'Optional risk check'],gplans:['p-goal-plans',800,'Recommended plans'],gedit:['p-goal-edit',800,'Edit plan'],greview:['d-goal-review',800,'Review goal'],gok:['p-goal-success',800,'Goal plan confirmed'],gprog:['p-goal-progress',982,'Goal progress']};
+const T=m=>'toast:'+m;
+const FLOWS={
+sip:{el:'#pSip',start:'explore',order:['explore','fund','sipform','sipstep','sipok','dash','plans','sipdet'],
+hs:{explore:[[16,1159,328,85,'fund','Open the fund card',1],[180,347,180,38,'dash','Portfolio tab']],
+fund:[[188,1946,156,48,'sipform','SIP',1],[16,1946,156,48,T('The One time path has no screens of its own in the design file.'),'One time']],
+sipform:[[16,596,250,36,'sipstep','Tick automatic step-up',1],[188,722,156,48,'sipok','Start SIP'],[16,722,156,48,T('The cart moved to Dashboard quick access, since analytics showed little cart use.'),'Add to cart']],
+sipstep:[[188,944,156,48,'sipok','Start SIP',1],[16,606,250,40,'sipform','Untick automatic step-up']],
+sipok:[[16,736,328,48,'dash','Back to mutual funds',1]],
+dash:[[10,762,76,92,'plans','Systematic plans',1],[0,112,180,38,'explore','Explore tab']],
+plans:[[16,326,328,147,'sipdet','Open the first plan',1]],
+sipdet:[[188,736,156,48,T('Stop ends future instalments. Its follow-up screens were not designed.'),'Stop',1],[16,736,156,48,T('Pause would hold instalments without cancelling. Its follow-up screen was not designed.'),'Pause'],[90,490,82,80,T('Step up raises the monthly amount. Its sheet was not designed.'),'Step up SIP'],[188,490,82,80,T('Modify changes amount or date. Its sheet was not designed.'),'Modify SIP']]},
+info:{explore:['Explore','Every fund card opens its details','Risk and category sit on the card, and the whole card is tappable.','Flow audit: Explore funds and Top rated skipped fund details'],
+fund:['Fund details','Decide and invest on one page','Returns, benchmark, cost and the calculator come before the buttons. Scroll to the bottom to invest.','Survey: 88.5% check returns first (n = 26)'],
+sipform:['SIP form','One form, no instalment count','Amount chips, start date and frequency. Tick step-up to see the state change.','Survey: most SIPs are open-ended (n = 6)'],
+sipstep:['SIP form, step-up on','Growth built in, still optional','Step-up amount and frequency appear only when ticked.','Board: SIP journey was too long'],
+sipok:['Confirmation','Proof that it worked','Reference number, amount, step-up, start date and duration.','From the design file'],
+dash:['Dashboard','SIPs are one tap from home','Quick access holds Systematic plans, Goal progress, Order history and Cart.','Audit: My SIPs was hidden in the overflow menu'],
+plans:['Systematic plans','Every SIP in one list','Ongoing, paused and cancelled plans with next instalment dates.','Interviews: 4 of 12 modified or paused an SIP'],
+sipdet:['Manage an SIP','Step up, modify, pause or stop','Each action is on this screen. Tap one to read what happens next.','Survey: 3 of 6 paused for a short cash crunch']}},
+goal:{el:'#pGoal',start:'explore',order:['explore','gsetup','gstrat','gfunds','risk','gplans','gedit','greview','gok','dash','gprog'],
+hs:{explore:[[18,1526,66,72,'gsetup','Goal Pilot',1],[180,347,180,38,'dash','Portfolio tab']],
+gsetup:[[16,732,328,48,'gstrat','Continue',1]],
+gstrat:[[16,862,328,48,'gfunds','Proceed to view funds',1],[130,216,100,44,T('Phases 2 and 3 were not designed.'),'Phase 2'],[240,216,110,44,T('Phases 2 and 3 were not designed.'),'Phase 3']],
+gfunds:[[16,773,328,48,'risk','Recommended plans',1]],
+risk:[[96,678,168,34,'gplans','Skip for later',1],[16,736,328,48,T('Answering is optional. Skip for later continues to the plans.'),'Know your risk profile']],
+gplans:[[16,362,328,38,'gedit','Proceed to invest',1],[16,516,328,38,'gedit','Proceed to invest, second plan'],[16,736,328,48,'explore','Back to mutual funds']],
+gedit:[[16,736,328,48,'greview','Continue',1],[312,200,40,32,'gplans','Close']],
+greview:[[16,736,328,48,'gok','Confirm and proceed',1]],
+gok:[[16,736,328,48,'dash','Back to mutual funds',1]],
+dash:[[16,511,260,199,'gprog','Open the goal card',1],[98,762,84,92,'gprog','Goal progress'],[0,112,180,38,'explore','Explore tab']],
+gprog:[[32,176,296,196,T('This is the end of the designed flow. Restart, or jump to any step.'),'Goal card',1]]},
+info:{explore:['Explore','Goal Pilot sits with the tools','Scroll down to Tools and services, or tap the highlighted tile.','Survey: wealth, emergency fund and retirement drive investing (n = 26)'],
+gsetup:['Set a goal','A goal in plain words','Type of goal, name, amount and tenure, with the amount adjusted for inflation.','Feature matrix: no app tracks goals'],
+gstrat:['Strategy','A plan in phases','Phase 1 splits money across equity, debt and hybrid funds.','Phases 2 and 3 were not designed'],
+gfunds:['Funds in the plan','What the money buys','The funds for phase 1 with their share of the plan.','From the design file'],
+risk:['Optional risk check','Asked when it matters, skippable','The questionnaire comes up only now, as a sheet with Skip for later.','Analytics: 70% dropped off at the mandatory check'],
+gplans:['Recommended plans','Two ways to get there','Each plan is a monthly SIP with a yearly step-up.','Survey: 2 of 6 wanted goal-driven recommendations'],
+gedit:['Edit plan','Adjust before committing','Amount, start date, frequency and step-up.','From the design file'],
+greview:['Review','Check, then confirm','The goal and the plan on one screen.','From the design file'],
+gok:['Confirmation','The plan is live','A receipt for the first instalment.','From the design file'],
+dash:['Dashboard','The goal sits where people already look','Your goals is the first card on the dashboard, with an on-track tag.','Interviews: 11 of 12 come back to monitor'],
+gprog:['Goal progress','Progress against the target','Corpus, months reached and the plan behind the goal.','Survey: 6 of 6 wanted goal tracking (n = 6)']}}};
+
+const JUMP={};
+Object.entries(FLOWS).forEach(([key,F])=>{
+ const root=$(F.el);
+ root.innerHTML=`<div><div class="dev"><div class="vp" tabindex="0"></div><div class="toast" role="status"></div><div class="more" aria-hidden="true">scroll ↓</div></div></div>
+ <div class="side"><span class="k" data-r="k"></span><h4 data-r="h"></h4><p data-r="t"></p><div class="ev" data-r="e"></div>
+ <div class="ctl"><button class="tap" data-r="go">Show me where to tap</button><button class="tap o" data-r="back">Back</button><button class="tap o" data-r="re">Restart</button><label><input type="checkbox" data-r="sh" checked> Show hotspots</label></div>
+ <ol class="trail" data-r="tr" aria-label="Steps"></ol><p class="locked">Screens are unedited exports from the design file.</p></div>`;
+ const q=r=>root.querySelector(`[data-r="${r}"]`),vp=root.querySelector('.vp'),toast=root.querySelector('.toast'),more=root.querySelector('.more'),dev=root.querySelector('.dev');
+ let cur=F.start,hist=[],seen=new Set([F.start]),tt;
+ const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+ const moreR=()=>{const h=F.hs[cur]||[],m=h.find(x=>x[6]);const sc=vp.clientWidth/360;more.style.opacity=(m&&(m[1]+m[3])*sc>vp.scrollTop+vp.clientHeight)?1:0};
+ const go=(to,push=true)=>{if(push&&to!==cur)hist.push(cur);cur=to;seen.add(to);render();vp.scrollTop=0;moreR()};
+ const render=()=>{const [img,H,name]=SC[cur];const hs=F.hs[cur]||[];
+  vp.setAttribute('aria-label',name+' screen. Scroll to see more.');
+  vp.innerHTML=`<div class="scr"><img src="../assets/imobile/${img}.webp" width="360" height="${H}" alt="${esc(name)} screen from the design file" draggable="false">${hs.map((h,i)=>`<button class="hs${h[6]?' main':''}" data-i="${i}" aria-label="${esc(h[5])}" style="left:${(h[0]/3.6).toFixed(3)}%;top:${(h[1]/H*100).toFixed(3)}%;width:${(h[2]/3.6).toFixed(3)}%;height:${(h[3]/H*100).toFixed(3)}%"></button>`).join('')}</div>`;
+  const I=F.info[cur];q('k').textContent=`Step ${F.order.indexOf(cur)+1} of ${F.order.length} · ${I[0]}`;q('h').textContent=I[1];q('t').textContent=I[2];q('e').textContent=I[3];
+  q('back').disabled=!hist.length;
+  q('tr').innerHTML=F.order.map(s=>`<li><button data-s="${s}" class="${s===cur?'on':''} ${seen.has(s)?'seen':''}" ${s===cur?'aria-current="step"':''}>${esc(SC[s][2])}</button></li>`).join('');
+ };
+ vp.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b){dev.classList.add('flash');setTimeout(()=>dev.classList.remove('flash'),600);return}const h=F.hs[cur][+b.dataset.i];if(h[4].startsWith('toast:'))say(h[4].slice(6));else go(h[4])});
+ vp.addEventListener('scroll',moreR,{passive:true});
+ q('tr').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s)};
+ q('back').onclick=()=>{if(hist.length)go(hist.pop(),false)};
+ q('re').onclick=()=>{hist=[];seen=new Set([F.start]);go(F.start,false)};
+ q('go').onclick=()=>{const h=(F.hs[cur]||[]).find(x=>x[6]);if(!h)return;const sc=vp.clientWidth/360;vp.scrollTo({top:Math.max(0,(h[1]+h[3]/2)*sc-vp.clientHeight/2),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});dev.classList.add('show');q('sh').checked=true;const b=vp.querySelector('.hs.main');if(b)setTimeout(()=>b.focus({preventScroll:true}),400)};
+ q('sh').onchange=e=>dev.classList.toggle('show',e.target.checked);
+ JUMP[key]=s=>{go(s);root.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+ dev.classList.add('show');render();setTimeout(moreR,300);
+ vp.querySelector('img').addEventListener('load',moreR);
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const [k,sc]=b.dataset.jump.split(':');JUMP[k](sc)});
+}
+
+</script>
 </body>
 </html>
