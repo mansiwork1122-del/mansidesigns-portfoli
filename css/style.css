@@ -221,6 +221,17 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
   .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*10)}
   .frame{width:100%;height:calc(var(--g)*16)}.pc{height:calc(var(--g)*13)}.front .pmark .waves{display:none}.pc.mundane .front .pic img{max-width:47%;max-height:52%}.pc.mundane .front .pic img:nth-child(1),.pc.mundane .front .pic img:nth-child(3){bottom:auto}.pc.mundane .front .pic img:nth-child(2){top:auto;max-height:46%}.pback .msg li{white-space:normal}.front .cap{right:84px}
   .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
+/* Teerth Saathi card art: hover sends the nearest volunteers to the surge */
+.tk circle.tk-go{transition:transform .7s var(--ease)}
+.tk .tk-b{opacity:0;transition:opacity .3s}.tk .tk-a{transition:opacity .3s}
+.tk .tk-heat{transform-origin:286px 118px;transition:transform .7s var(--ease),opacity .7s}
+.tk .tk-pulse{transform-origin:286px 118px;animation:tkp 2.2s var(--ease) infinite}
+@keyframes tkp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.card:hover .tk circle.tk-go,.card:focus-visible .tk circle.tk-go{transform:translate(var(--dx),var(--dy))}
+.card:hover .tk .tk-b,.card:focus-visible .tk .tk-b{opacity:1}.card:hover .tk .tk-a,.card:focus-visible .tk .tk-a{opacity:0}
+.card:hover .tk .tk-heat,.card:focus-visible .tk .tk-heat{transform:scale(.72);opacity:.7}
+.card:hover .tk .tk-pulse,.card:focus-visible .tk .tk-pulse{animation:none;opacity:0}
+@media(hover:none){.card.in .tk circle.tk-go{transform:translate(var(--dx),var(--dy));transition-duration:1s}.card.in .tk .tk-b{opacity:1;transition-delay:1.4s}.card.in .tk .tk-a{opacity:0;transition-delay:1.4s}.card.in .tk circle.tk-go{transition-delay:1.2s}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
 /* ---------- case study pages ---------- */

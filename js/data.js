@@ -27,7 +27,7 @@ window.SITE = {
       tags: ["Product design", "AI", "Hackathon"],
       year: "2025",
       colour: "#c6ef5a",
-      art: "river",
+      art: "kumbh",
       image: null
     },
     {
@@ -93,6 +93,33 @@ window.ART = function (kind, bg, seed) {
   if (kind === "phone") return wrap(`<rect x="150" y="40" width="100" height="200" rx="16" fill="#fff" stroke="${ink}" stroke-width="1.4"/><polyline points="164,170 184,150 200,160 218,120 236,128" fill="none" stroke="${ol}" stroke-width="2"/><rect x="164" y="190" width="72" height="16" rx="8" fill="${ink}"/><rect x="164" y="60" width="40" height="6" rx="3" fill="${ink}"/><rect x="164" y="74" width="60" height="6" rx="3" fill="#cfd8e3"/>`);
   if (kind === "river") { let d = ""; for (let i = 0; i < 70; i++) { const x = (i * 53 + s * 17) % 400, y = 60 + ((i * 37) % 180); if (Math.abs(y - (140 + Math.sin(x / 50) * 40)) > 24) d += `<circle cx="${x}" cy="${y}" r="2.2" fill="${ink}"/>`; }
     return wrap(`<path d="M0,140 ${Array.from({ length: 9 }, (_, i) => `L${i * 50},${140 + Math.sin(i) * 40}`).join(" ")}" fill="none" stroke="${ol}" stroke-width="22" stroke-linecap="round" opacity=".55"/>${d}`); }
+  if (kind === "kumbh") {
+    // Teerth Saathi: a river through zones, fifty volunteers, and a crowd building where nobody is.
+    // Hover (or, on touch screens, scrolling into view) sends the four nearest volunteers to it.
+    const H = [286, 118], fr = n => n - Math.floor(n);
+    const ry = x => 210 - (x + 10) * 0.4 + Math.sin(x / 40) * 20;
+    const v = []; for (let i = 1; v.length < 50 && i < 600; i++) {
+      const x = 34 + 332 * fr(.5 + i * .7548776662 + s * .13), y = 52 + 174 * fr(.5 + i * .5698402910);
+      if (Math.abs(y - ry(x)) > 24 && Math.hypot(x - H[0], y - H[1]) > 46 && !(x < 250 && y < 72) && !(x > 192 && y > 190)) v.push([Math.round(x), Math.round(y)]); }
+    const near = v.map((p, k) => [Math.hypot(p[0] - H[0], p[1] - H[1]), k]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(a => a[1]);
+    const ring = [[-15, -7], [14, -10], [-9, 13], [15, 9]];
+    const dots = v.map((p, k) => { const n = near.indexOf(k); const t = n < 0 ? "" : ` class="tk-go" style="--dx:${H[0] + ring[n][0] - p[0]}px;--dy:${H[1] + ring[n][1] - p[1]}px;transition-delay:${n * 70}ms"`;
+      return `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${ink}"${t}/>`; }).join("");
+    const river = `M-10,${ry(-10)} ` + Array.from({ length: 22 }, (_, k) => `L${k * 20},${ry(k * 20).toFixed(1)}`).join(" ");
+    const f = `font-family="IBM Plex Mono,ui-monospace,monospace"`;
+    return `<svg class="tk" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch of a river through zones, fifty volunteers as dots and a crowd building in Zone A with no one near it"><rect width="400" height="280" fill="${bg}"/>
+<defs><radialGradient id="tkh${s}"><stop offset="0" stop-color="#e2563b" stop-opacity=".8"/><stop offset=".5" stop-color="#f3a23c" stop-opacity=".45"/><stop offset="1" stop-color="#f3a23c" stop-opacity="0"/></radialGradient></defs>
+<path d="${river}" fill="none" stroke="${ol}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+<path d="M118,${ry(118).toFixed(0)} L96,40 M246,${ry(246).toFixed(0)} L222,250 M246,${ry(246).toFixed(0)} L380,250" fill="none" stroke="${ink}" stroke-width=".9" stroke-dasharray="3 4" opacity=".4"/>
+<g ${f} font-size="9" fill="${ink}" opacity=".5"><text x="250" y="78">ZONE A</text><text x="40" y="164">ZONE E</text></g>
+<circle class="tk-heat" cx="${H[0]}" cy="${H[1]}" r="44" fill="url(#tkh${s})"/>
+<circle class="tk-pulse" cx="${H[0]}" cy="${H[1]}" r="10" fill="none" stroke="#e2563b" stroke-width="1.4"/>
+${dots}
+<text x="34" y="62" ${f} font-size="10" fill="${ink}">1 captain · 50 volunteers · 7 zones</text>
+<g class="tk-a"><rect x="200" y="200" width="166" height="24" rx="12" fill="#fff"/><circle cx="214" cy="212" r="3.5" fill="#e2563b"/><text x="224" y="215.5" ${f} font-size="10" fill="${ink}">Crowd building, Zone A</text></g>
+<g class="tk-b"><rect x="200" y="200" width="166" height="24" rx="12" fill="${ink}"/><circle cx="214" cy="212" r="3.5" fill="${bg}"/><text x="224" y="215.5" ${f} font-size="10" fill="#fff">AI sent 4 volunteers</text></g>
+</svg>`;
+  }
   if (kind === "network") { const n = Array.from({ length: 11 }, (_, i) => [60 + ((i * 97 + s * 31) % 290), 40 + ((i * 61 + s * 13) % 200)]); let l = "";
     n.forEach((a, i) => n.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 130) l += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ink}" stroke-width=".8"/>`; }));
     return wrap(l + n.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 4 ? 5 : 10}" fill="${i % 4 ? ink : ol}"/>`).join("")); }
