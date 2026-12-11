@@ -94,30 +94,32 @@ window.ART = function (kind, bg, seed) {
   if (kind === "river") { let d = ""; for (let i = 0; i < 70; i++) { const x = (i * 53 + s * 17) % 400, y = 60 + ((i * 37) % 180); if (Math.abs(y - (140 + Math.sin(x / 50) * 40)) > 24) d += `<circle cx="${x}" cy="${y}" r="2.2" fill="${ink}"/>`; }
     return wrap(`<path d="M0,140 ${Array.from({ length: 9 }, (_, i) => `L${i * 50},${140 + Math.sin(i) * 40}`).join(" ")}" fill="none" stroke="${ol}" stroke-width="22" stroke-linecap="round" opacity=".55"/>${d}`); }
   if (kind === "kumbh") {
-    // Teerth Saathi: a river through zones, fifty volunteers, and a crowd building where nobody is.
-    // Hover (or, on touch screens, scrolling into view) sends the four nearest volunteers to it.
-    const H = [286, 118], fr = n => n - Math.floor(n);
-    const ry = x => 210 - (x + 10) * 0.4 + Math.sin(x / 40) * 20;
-    const v = []; for (let i = 1; v.length < 50 && i < 600; i++) {
-      const x = 34 + 332 * fr(.5 + i * .7548776662 + s * .13), y = 52 + 174 * fr(.5 + i * .5698402910);
-      if (Math.abs(y - ry(x)) > 24 && Math.hypot(x - H[0], y - H[1]) > 46 && !(x < 250 && y < 72) && !(x > 192 && y > 190)) v.push([Math.round(x), Math.round(y)]); }
-    const near = v.map((p, k) => [Math.hypot(p[0] - H[0], p[1] - H[1]), k]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(a => a[1]);
-    const ring = [[-15, -7], [14, -10], [-9, 13], [15, 9]];
-    const dots = v.map((p, k) => { const n = near.indexOf(k); const t = n < 0 ? "" : ` class="tk-go" style="--dx:${H[0] + ring[n][0] - p[0]}px;--dy:${H[1] + ring[n][1] - p[1]}px;transition-delay:${n * 70}ms"`;
-      return `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${ink}"${t}/>`; }).join("");
-    const river = `M-10,${ry(-10)} ` + Array.from({ length: 22 }, (_, k) => `L${k * 20},${ry(k * 20).toFixed(1)}`).join(" ");
+    // Teerth Saathi: tents, a temple, ghats and the river, a crowd building at the temple gate and volunteers in orange lanyards.
+    // Hover (or, on touch screens, scrolling into view) sends the four nearest volunteers to the crowd.
+    const H = [312, 156], fr = n => n - Math.floor(n), pa = "#f4efe3", or = "#f08a24", rd = "#e2563b";
     const f = `font-family="IBM Plex Mono,ui-monospace,monospace"`;
-    return `<svg class="tk" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch of a river through zones, fifty volunteers as dots and a crowd building in Zone A with no one near it"><rect width="400" height="280" fill="${bg}"/>
-<defs><radialGradient id="tkh${s}"><stop offset="0" stop-color="#e2563b" stop-opacity=".8"/><stop offset=".5" stop-color="#f3a23c" stop-opacity=".45"/><stop offset="1" stop-color="#f3a23c" stop-opacity="0"/></radialGradient></defs>
-<path d="${river}" fill="none" stroke="${ol}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
-<path d="M118,${ry(118).toFixed(0)} L96,40 M246,${ry(246).toFixed(0)} L222,250 M246,${ry(246).toFixed(0)} L380,250" fill="none" stroke="${ink}" stroke-width=".9" stroke-dasharray="3 4" opacity=".4"/>
-<g ${f} font-size="9" fill="${ink}" opacity=".5"><text x="250" y="78">ZONE A</text><text x="40" y="164">ZONE E</text></g>
-<circle class="tk-heat" cx="${H[0]}" cy="${H[1]}" r="44" fill="url(#tkh${s})"/>
-<circle class="tk-pulse" cx="${H[0]}" cy="${H[1]}" r="10" fill="none" stroke="#e2563b" stroke-width="1.4"/>
-${dots}
+    const tent = (x, y, w, c) => `<path d="M${x},${y} L${x + w / 2},${y - w * .62} L${x + w},${y} Z" fill="${c}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x + w / 2},${y} L${x + w / 2 - 4},${y - w * .2} M${x + w / 2},${y} L${x + w / 2 + 4},${y - w * .2}" stroke="${ink}" stroke-width="1"/><line x1="${x + w / 2}" y1="${y - w * .62}" x2="${x + w / 2}" y2="${y - w * .62 - 12}" stroke="${ink}" stroke-width="1"/><path d="M${x + w / 2},${y - w * .62 - 12} l9,3 -9,3 z" fill="${or}"/>`;
+    const tents = [[34, 124, 34, pa], [64, 126, 42, "#fff"], [102, 123, 30, pa], [128, 126, 40, "#fff"], [164, 124, 32, pa], [192, 126, 44, "#fff"], [232, 124, 30, pa]].map(t => tent(...t)).join("");
+    const temple = `<path d="M286,128 L286,104 Q298,70 314,54 Q330,70 342,104 L342,128 Z" fill="${pa}" stroke="${ink}" stroke-width="1.3"/><path d="M296,104 Q306,80 314,66 M332,104 Q322,80 314,66 M290,112 H338" fill="none" stroke="${ink}" stroke-width=".9"/><path d="M306,128 v-10 a8,8 0 0 1 16,0 v10" fill="${ink}"/><circle cx="314" cy="51" r="3" fill="${ink}"/><line x1="314" y1="48" x2="314" y2="34" stroke="${ink}"/><path d="M314,34 l14,4 -14,4 z" fill="${or}"/><path d="M342,128 L342,112 Q350,98 358,94 Q366,98 372,112 L372,128 Z" fill="#fff" stroke="${ink}" stroke-width="1.2"/>`;
+    let crowd = ""; for (let i = 1; i < 150; i++) { const n = i < 70; const x = n ? H[0] + (fr(i * .618) - .5) * 96 * fr(i * .37 + .2) * 1.6 : 36 + 330 * fr(.5 + i * .7548776662), y = n ? H[1] + (fr(i * .414) - .5) * 40 * (.6 + fr(i * .29)) : 136 + 52 * fr(.5 + i * .5698402910);
+      if (x > 30 && x < 372 && y > 132 && y < 190) crowd += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n ? 2.3 : 2}" fill="${ink}" opacity="${n ? .42 : .22}"/>`; }
+    const fig = (x, y) => `<circle cx="${x}" cy="${y - 9}" r="3.3" fill="${ink}"/><path d="M${x - 5},${y + 4} Q${x - 5},${y - 5} ${x},${y - 5} Q${x + 5},${y - 5} ${x + 5},${y + 4} Z" fill="${ink}"/><path d="M${x - 2.6},${y - 4.5} L${x},${y} L${x + 2.6},${y - 4.5}" fill="none" stroke="${or}" stroke-width="1.6"/><rect x="${x - 1.6}" y="${y}" width="3.2" height="3" fill="${or}"/>`;
+    const vols = [[46, 150], [88, 176], [124, 146], [150, 184], [182, 160], [214, 140], [236, 182], [258, 154], [356, 178], [362, 146], [270, 188], [108, 160]];
+    const near = vols.map((p, k) => [Math.hypot(p[0] - H[0], p[1] - H[1]), k]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(a => a[1]);
+    const ring = [[-26, 8], [24, 10], [-12, 22], [12, 24]];
+    const people = vols.map((p, k) => { const n = near.indexOf(k); const a = n < 0 ? "" : ` class="tk-go" style="--dx:${H[0] + ring[n][0] - p[0]}px;--dy:${H[1] + ring[n][1] - p[1]}px;transition-delay:${n * 80}ms"`; return `<g${a}>${fig(...p)}</g>`; }).join("");
+    const river = `<path d="M0,198 Q100,190 200,198 T400,196 V280 H0 Z" fill="${ol}" opacity=".42"/><path d="M40,214 q10,-4 20,0 t20,0 M150,226 q10,-4 20,0 t20,0 M300,214 q10,-4 20,0 t20,0 M60,240 q10,-4 20,0 t20,0" fill="none" stroke="${ink}" stroke-width=".9" opacity=".45"/>`;
+    const ghat = `<path d="M30,192 H170 M38,197 H162 M46,202 H154" stroke="${ink}" stroke-width="1.1" opacity=".7"/>` + [66, 122].map(x => `<line x1="${x}" y1="192" x2="${x}" y2="176" stroke="${ink}"/><path d="M${x - 13},178 Q${x},164 ${x + 13},178 Z" fill="${x < 100 ? or : "#fff"}" stroke="${ink}" stroke-width="1.1"/>`).join("");
+    const boat = `<path d="M120,222 H166 L158,231 H128 Z" fill="${pa}" stroke="${ink}" stroke-width="1.1"/><circle cx="142" cy="214" r="2.6" fill="${ink}"/><line x1="142" y1="217" x2="142" y2="222" stroke="${ink}" stroke-width="2"/><line x1="150" y1="212" x2="160" y2="232" stroke="${ink}"/>`;
+    return `<svg class="tk" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Kumbh: tents, a temple, ghats and the river, a crowd building at the temple gate and volunteers in orange lanyards"><rect width="400" height="280" fill="${bg}"/>
+<defs><radialGradient id="tkh${s}"><stop offset="0" stop-color="${rd}" stop-opacity=".75"/><stop offset=".5" stop-color="#f3a23c" stop-opacity=".4"/><stop offset="1" stop-color="#f3a23c" stop-opacity="0"/></radialGradient></defs>
+<line x1="20" y1="128" x2="380" y2="128" stroke="${ink}" stroke-width="1"/>${tents}${temple}
+<circle class="tk-heat" cx="${H[0]}" cy="${H[1]}" r="50" fill="url(#tkh${s})"/>${crowd}
+<circle class="tk-pulse" cx="${H[0]}" cy="${H[1]}" r="12" fill="none" stroke="${rd}" stroke-width="1.4"/>
+${river}${ghat}${boat}${people}
 <text x="34" y="62" ${f} font-size="10" fill="${ink}">1 captain · 50 volunteers · 7 zones</text>
-<g class="tk-a"><rect x="200" y="200" width="166" height="24" rx="12" fill="#fff"/><circle cx="214" cy="212" r="3.5" fill="#e2563b"/><text x="224" y="215.5" ${f} font-size="10" fill="${ink}">Crowd building, Zone A</text></g>
-<g class="tk-b"><rect x="200" y="200" width="166" height="24" rx="12" fill="${ink}"/><circle cx="214" cy="212" r="3.5" fill="${bg}"/><text x="224" y="215.5" ${f} font-size="10" fill="#fff">AI sent 4 volunteers</text></g>
+<g class="tk-a"><rect x="180" y="206" width="186" height="24" rx="12" fill="#fff"/><circle cx="194" cy="218" r="3.5" fill="${rd}"/><text x="204" y="221.5" ${f} font-size="10" fill="${ink}">Crowd building at the gate</text></g>
+<g class="tk-b"><rect x="180" y="206" width="186" height="24" rx="12" fill="${ink}"/><circle cx="194" cy="218" r="3.5" fill="${bg}"/><text x="204" y="221.5" ${f} font-size="10" fill="#fff">AI sent 4 volunteers</text></g>
 </svg>`;
   }
   if (kind === "network") { const n = Array.from({ length: 11 }, (_, i) => [60 + ((i * 97 + s * 31) % 290), 40 + ((i * 61 + s * 13) % 200)]); let l = "";
