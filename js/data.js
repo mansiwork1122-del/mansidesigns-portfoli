@@ -22,9 +22,9 @@ window.SITE = {
     },
     {
       slug: "teerth-saathi",
-      title: "Teerth Saathi, a volunteer captain app for Kumbh",
-      short: "Helping one captain run fifty volunteers inside a crowd of millions, from her phone.",
-      tags: ["Product design", "AI", "Hackathon"],
+      title: "Teerth Saathi, a public service platform for Kumbh",
+      short: "Wayfinding, lost and found, and help desks for a city that exists for a few weeks.",
+      tags: ["Service design", "Public sector", "Research"],
       year: "2025",
       colour: "#c6ef5a",
       art: "kumbh",
@@ -42,19 +42,19 @@ window.SITE = {
     },
     {
       slug: "trinetra",
-      title: "Trinetra, designing for remote sensing satellite imagery",
-      short: "Helping analysts read the ground from orbit, one tile at a time.",
-      tags: ["Geospatial", "Tools", "UX design"],
-      year: "2023",
+      title: "Trinetra, asking satellite images questions in plain language",
+      short: "A natural language interface for ISRO's satellite imagery challenge. 2nd overall at Inter IIT Tech Meet 2025.",
+      tags: ["AI interface", "Geospatial", "UX design"],
+      year: "2025",
       colour: "#e7ebd6",
       art: "tiles",
-      image: null
+      image: "assets/trinetra/final-port-warehouse.webp"
     }
   ],
 
   // Named dots on the home screen. kind: Project | Milestone | Image. `project` links the dot.
   dots: [
-    { word: "people", kind: "Project", text: "Teerth Saathi: a phone for a captain in a crowd of millions", project: "teerth-saathi" },
+    { word: "people", kind: "Project", text: "Teerth Saathi: wayfinding for millions at Kumbh", project: "teerth-saathi" },
     { word: "products", kind: "Project", text: "The mutual funds journey for iMobile", project: "imobile" },
     { word: "systems", kind: "Project", text: "Mapping the gambling ecosystem of India", project: "gambling-ecosystem" },
     { word: "maps", kind: "Project", text: "Trinetra: reading satellite imagery", project: "trinetra" },
