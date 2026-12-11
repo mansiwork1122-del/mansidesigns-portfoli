@@ -38,7 +38,7 @@ window.SITE = {
       year: "2024",
       colour: "#e5dcff",
       art: "network",
-      image: null
+      image: "assets/thumbs/gambling-ecosystem.webp"
     },
     {
       slug: "trinetra",
