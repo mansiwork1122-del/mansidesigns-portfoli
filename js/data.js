@@ -18,7 +18,7 @@ window.SITE = {
       year: "2026",
       colour: "#cfe6ff",
       art: "phone",
-      image: null
+      image: "assets/thumbs/imobile.webp"
     },
     {
       slug: "teerth-saathi",
@@ -28,7 +28,7 @@ window.SITE = {
       year: "2025",
       colour: "#c6ef5a",
       art: "river",
-      image: null
+      image: "assets/thumbs/teerth-saathi.webp"
     },
     {
       slug: "gambling-ecosystem",
@@ -38,7 +38,7 @@ window.SITE = {
       year: "2024",
       colour: "#e5dcff",
       art: "network",
-      image: null
+      image: "assets/thumbs/gambling-ecosystem.webp"
     },
     {
       slug: "trinetra",
@@ -48,7 +48,7 @@ window.SITE = {
       year: "2025",
       colour: "#e7ebd6",
       art: "tiles",
-      image: "assets/trinetra/final-port-warehouse.webp"
+      image: "assets/thumbs/trinetra.webp"
     }
   ],
 
