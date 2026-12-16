@@ -33,8 +33,8 @@ window.SITE = {
     {
       slug: "gambling-ecosystem",
       title: "Mapping the gambling ecosystem of India",
-      short: "Who plays, who profits, and how the apps, ads and payments connect.",
-      tags: ["Systems mapping", "Research"],
+      short: "How prohibition pushed players offshore, why the illusion of control keeps them there, and where a campaign could reach people first.",
+      tags: ["Systemic design", "Research", "Policy"],
       year: "2024",
       colour: "#e5dcff",
       art: "network",

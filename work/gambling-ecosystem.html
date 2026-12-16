@@ -1,48 +1,871 @@
 <!DOCTYPE html>
-<html lang="en" data-base="../">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapping the gambling ecosystem of India · Mansi Yadav</title>
-<meta name="description" content="Who plays, who profits, and how the apps, ads and payments connect.">
+<meta name="description" content="A systems oriented study of how online gambling in India is designed, sustained and regulated, and where an intervention could reach people before the habit forms.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=16">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
-<script src="../js/data.js?v=16"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the owner's own voice from the RSD15 paper: reflective, plain, "we" for team work, frameworks named
+   IDEA   a systems case study where the map does the talking: each panel of the giga-map becomes a visual that moves and answers
+   PICTURE the giga-map explorer, then one interactive figure per panel along the map's own reading spine
+   COLOUR the site's white, ink, olive and lime; one semantic palette inside figures:
+          harm (gamblers) coral, gain (operators) amber, state (regulators) blue, infrastructure teal
+   TYPE   Instrument Serif headings, Inter Tight text, Plex Mono labels (the site's system)
+   LAYOUT head, map explorer, sticky contents rail + body; every figure keeps a pinned takeaway line */
+:root{color-scheme:light;--g:40px;--bg:#fff;--ink:#161616;--soft:#666660;--line:#dcdcd6;--grid:rgba(0,0,0,.055);--card:#fff;--lime:#c6ef5a;--olive:#7c7b22;--paper:#f4efe3;--paper2:#e7ebd6;
+--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1);
+--harm:#e0574a;--gain:#e3a21a;--state:#3f7fc4;--infra:#2f9e86;--help:#9a6fd0;--harmt:#fbe3df;--gaint:#fbf0d4;--statet:#e0ecf8;--infrat:#dcf1ec}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121311;--ink:#ecebe4;--soft:#a2a197;--line:#34352f;--grid:rgba(255,255,255,.06);--card:#1b1c19;--olive:#b9b75a;--paper:#26251f;--paper2:#232a1c;
+--harm:#ef7d70;--gain:#f0bb4a;--state:#6ea6e3;--infra:#55c2a8;--help:#b493e6;--harmt:#3a2421;--gaint:#3a311b;--statet:#1d2a38;--infrat:#1b322c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--g) var(--g);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.05;max-width:18em}
+h2{font-size:clamp(28px,3vw,36px);line-height:1.12;margin-bottom:18px;max-width:22em}
+h3{font-size:24px;line-height:1.2;margin:36px 0 10px}
+p{margin:0 0 18px;max-width:66ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font-family:var(--serif);font-weight:400;font-size:22px}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav a{text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--ink)}
+.k{display:block;font:12px/20px var(--mono);color:var(--olive);text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.back{display:inline-block;margin:36px 0 32px;font:13px var(--mono);color:var(--soft);text-decoration:none}
+.lede{font-family:var(--serif);font-size:clamp(21px,2.3vw,28px);line-height:1.3;color:var(--soft);max-width:30em;margin-top:24px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 var(--g);list-style:none;padding:0;margin:36px 0 0}
+.meta li{border-top:1px solid var(--line);padding:6px 0 20px;font-size:15px}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--g);padding:56px 0 80px}
+.toc{position:sticky;top:80px;align-self:start;list-style:none;margin:0;padding:0;font-size:14px;counter-reset:t}
+.toc a{display:block;text-decoration:none;color:var(--soft);padding:7px 0 7px 14px;border-left:1px solid var(--line);line-height:1.35}
+.toc a span{font:11px var(--mono);margin-right:6px;color:var(--olive)}
+.toc a:hover,.toc a.on{color:var(--ink);border-color:var(--olive)}
+.sec{padding-bottom:88px}
+.quote{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.25;border-left:3px solid var(--lime);padding-left:20px;margin:28px 0;max-width:26em}
+.note{font-size:13.5px;color:var(--soft)}
+.src{font:12px/1.5 var(--mono);color:var(--soft)}
+.src a{color:var(--soft)}
+.next{display:block;text-decoration:none;padding:48px 0;border-top:1px solid var(--line)}
+.next h2{margin-top:12px;transition:transform .4s var(--ease)}.next:hover h2{transform:translateX(12px)}
+.foot{border-top:1px solid var(--line);padding:28px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft)}
+
+/* shared figure frame: the visual, then one pinned takeaway */
+.viz{margin:28px 0 8px;background:var(--paper);border-radius:14px;padding:clamp(16px,3vw,32px);position:relative}
+.viz .take{display:flex;gap:12px;align-items:baseline;margin:18px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-family:var(--serif);font-size:clamp(19px,2vw,23px);line-height:1.3;max-width:none}
+.viz .take::before{content:"Takeaway";font:11px/20px var(--mono);text-transform:uppercase;color:var(--olive);flex:none;letter-spacing:.03em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;line-height:1.3;transition:background .25s,border-color .25s,color .25s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:3px;gap:2px;background:var(--card)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+svg text{font-family:var(--sans);fill:var(--ink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* hero: giga-map explorer */
+.explorer{margin-top:40px;border-radius:14px;overflow:hidden;background:#f6f3ec;position:relative;height:min(62vh,560px);cursor:grab;touch-action:none;border:1px solid var(--line)}
+.explorer.drag{cursor:grabbing}
+.explorer .stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.explorer .stage img{width:9000px;max-width:none;height:2376px;display:block;user-select:none;-webkit-user-drag:none}
+.explorer .hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.explorer .hud>*{pointer-events:auto}
+.explorer .hud .chip{background:rgba(255,255,255,.94);color:#161616;border-color:#d8d6cf;font-size:12.5px;padding:5px 11px}
+.explorer .hud .chip[aria-pressed=true]{background:#161616;color:#fff;border-color:#161616}
+.explorer .zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.explorer .zoom button{width:34px;height:34px;border-radius:50%;border:1px solid #d8d6cf;background:rgba(255,255,255,.94);color:#161616;cursor:pointer;font-size:18px;line-height:1}
+.explorer .hint{position:absolute;left:12px;top:12px;font:12px var(--mono);background:rgba(255,255,255,.94);color:#161616;border-radius:999px;padding:5px 11px;transition:opacity .4s}
+.spine{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 0;padding:0;list-style:none;font:12px var(--mono);color:var(--soft)}
+.spine li+li::before{content:"→";margin:0 8px;color:var(--line)}
+
+/* context: stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:28px 0}
+.stat{border-top:1px solid var(--ink);padding-top:10px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,50px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--soft);display:block;margin-top:6px;line-height:1.4}
+
+/* timeline */
+.tl svg{width:100%;height:auto;display:block;overflow:visible}
+.tl .ev{transition:opacity .45s var(--ease),transform .45s var(--ease);transform-box:fill-box;transform-origin:center;cursor:pointer}
+.tl .ev.off{opacity:.12;transform:scale(.4)}
+.tl .ev.hot circle{stroke:var(--ink);stroke-width:2}
+.tl .scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:14px}
+.tl input[type=range]{width:100%;accent-color:var(--olive)}
+.tl .yr{font-family:var(--serif);font-size:34px;line-height:1;min-width:2.5em;text-align:right;font-variant-numeric:tabular-nums}
+.tl .play{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.tl .era{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tl .era div{border-radius:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.4;opacity:.45;transition:opacity .4s,border-color .4s}
+.tl .era div.on{opacity:1;border-color:var(--ink)}
+.tl .era b{display:block;font-weight:600}
+.tl .now{min-height:72px;margin-top:14px;font-size:14.5px;line-height:1.45}
+.tl .now ul{margin:4px 0 0;padding-left:18px}
+
+/* stakeholders */
+.field{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.field svg{width:100%;height:auto;display:block;overflow:visible}
+.field .dot{transition:transform 1.1s var(--ease),opacity .4s,r .3s;cursor:pointer}
+.field .dot.dim{opacity:.13}
+.field .ax{stroke:var(--ink);stroke-width:1}
+.field .ring{fill:none;stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-dasharray:3 5;transition:opacity .8s}
+.field .axl{font:10.5px var(--mono);fill:var(--soft);letter-spacing:.04em;transition:opacity .8s}
+.field.scatter .ring,.field.scatter .axl,.field.scatter .ax{opacity:0}
+.field .ax{transition:opacity .8s}
+.field .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:220px}
+.field .panel h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:4px 0 8px}
+.field .panel p{font-size:14.5px;margin:0 0 10px;line-height:1.45}
+.field .panel .who{font-size:13px;color:var(--soft);line-height:1.5}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s;z-index:3}
+.tip.on{opacity:1}
+
+/* gain and loss */
+.gl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center}
+.gl svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.gl .who{display:grid;gap:8px}
+.gl .who button{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;line-height:1.4}
+.gl .who button b{display:block;font-weight:600;margin-bottom:2px}
+.gl .who button b::before{content:"";display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:2px}
+.gl .who button[aria-pressed=true]{border-color:var(--ink)}
+.gl .who button:focus-visible{outline:2px solid var(--ink)}
+.gl .arm{fill:none;stroke:var(--ink);stroke-width:1.2}
+.gl .flow{fill:none;stroke-width:9;stroke-linecap:round;transition:opacity .4s}
+.gl .flow.dim{opacity:.1}
+.gl .lab{font-size:13px;text-anchor:middle}
+
+/* structure network */
+.net{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.net svg{width:100%;height:auto;display:block;overflow:visible}
+.net .lk{fill:none;stroke-width:1.6;transition:opacity .35s}
+.net .lk.en{stroke:var(--infra)}
+.net .lk.tg{stroke:var(--harm);stroke-dasharray:6 5;animation:march 1.4s linear infinite}
+.net .lk.fb{stroke:var(--help);stroke-dasharray:2 6;animation:march 1s linear infinite reverse}
+.net .lk.dim{opacity:.16}
+@keyframes march{to{stroke-dashoffset:-22}}
+.net .nd{cursor:pointer}
+.net .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .25s}
+.net .nd.on rect{fill:var(--ink)}
+.net .nd.on text{fill:var(--bg)}
+.net .nd text{font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.net .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:260px}
+.net .panel h4{font-family:var(--serif);font-weight:400;font-size:24px;margin:4px 0 10px}
+.net .panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.net .panel li{font-size:14px;line-height:1.4;border-top:1px solid var(--line);padding-top:8px}
+.net .panel li b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;line-height:1.1;color:var(--harm)}
+
+/* gamblification radar */
+.rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.rad svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;overflow:visible}
+.rad .web{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,transparent)}
+.rad .poly{transition:d .8s var(--ease)}
+.rad .p1{fill:color-mix(in srgb,var(--state) 28%,transparent);stroke:var(--state);stroke-width:2}
+.rad .p2{fill:color-mix(in srgb,var(--harm) 22%,transparent);stroke:var(--harm);stroke-width:2}
+.rad .axt{font-size:12px;fill:var(--soft)}
+.rad .def{font-size:15px;line-height:1.5;margin:0 0 14px}
+.rad .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rad .notes li{font-size:14px;line-height:1.4;padding:8px 12px;border-radius:8px;background:var(--card);border-left:3px solid var(--c)}
+
+/* heuristics */
+.heu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.heu .h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;transition:opacity .35s,border-color .35s,transform .35s var(--ease)}
+.heu .h.dim{opacity:.25}
+.heu .h.on{border-color:var(--harm);transform:translateY(-3px)}
+.heu .h b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.15}
+.heu .h p{font-size:13.5px;color:var(--soft);margin:4px 0 8px;line-height:1.4}
+.heu .h ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.45}
+
+/* helix: scroll-driven */
+.helix{position:relative;height:440vh;margin:28px 0 8px}
+.helix .stick{position:sticky;top:72px;height:calc(100vh - 92px);min-height:520px;background:var(--paper);border-radius:14px;padding:clamp(16px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,240px) minmax(0,1fr);gap:20px;align-items:center;overflow:hidden}
+.helix svg{width:100%;height:100%;display:block;overflow:visible}
+.helix .strand{fill:none;stroke-width:14;stroke-linecap:round}
+.helix .strand.b{stroke:color-mix(in srgb,var(--infra) 35%,var(--paper))}
+.helix .strand.f{stroke:var(--infra)}
+.helix .side{display:grid;gap:10px;align-content:center}
+.helix .layer{font:12px var(--mono);text-transform:uppercase;color:var(--olive)}
+.helix h4{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0}
+.helix .cards{display:grid;gap:8px}
+.helix .cards div{background:var(--card);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.4;box-shadow:0 1px 0 var(--line);animation:pop .5s var(--ease) both}
+.helix .cards div:nth-child(2){animation-delay:.06s}.helix .cards div:nth-child(3){animation-delay:.12s}.helix .cards div:nth-child(4){animation-delay:.18s}.helix .cards div:nth-child(5){animation-delay:.24s}.helix .cards div:nth-child(6){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.helix .meter{position:absolute;left:clamp(16px,3vw,32px);bottom:14px;right:clamp(16px,3vw,32px);display:flex;gap:6px}
+.helix .meter i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;position:relative}
+.helix .meter i s{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.helix .take{position:absolute;left:clamp(16px,3vw,32px);top:clamp(14px,2vw,22px);right:clamp(16px,3vw,32px);font:12px var(--mono);color:var(--soft);margin:0;max-width:none;text-align:center}
+
+/* regulation */
+.rev{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px 6px;align-items:center}
+.rev .m,.rev .w{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rev .m b,.rev .w b{display:block;font-weight:600}
+.rev .m{border-left:3px solid var(--state)}
+.rev .w{border-left:3px solid var(--harm)}
+.rev .ar{text-align:center;color:var(--soft);font-size:20px;transition:opacity .6s}
+.rev .hd{font:11px var(--mono);text-transform:uppercase;color:var(--olive)}
+.rev.pre .w,.rev.pre .ar{opacity:0;transform:translateX(-14px)}
+.mig{position:relative;height:200px;margin-top:22px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.mig .zone{position:absolute;top:0;bottom:0;font:11px var(--mono);text-transform:uppercase;color:var(--soft);padding:10px 12px}
+.mig .zone.a{left:0;width:50%}.mig .zone.b{right:0;width:50%;text-align:right;background:repeating-linear-gradient(135deg,transparent 0 8px,color-mix(in srgb,var(--harm) 7%,transparent) 8px 16px)}
+.mig .line{position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed var(--ink)}
+.mig .line span{position:absolute;bottom:8px;left:8px;font:11px var(--mono);color:var(--soft);white-space:nowrap}
+.mig i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--harm);transition:left 1.6s var(--ease),top 1.6s var(--ease)}
+.rat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px}
+.rat .c{border-radius:10px;padding:10px;font-size:13px;line-height:1.4;background:var(--card);border-top:3px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.rat .c b{font-weight:600;font-size:14px}
+.rat .c .k{font-size:10.5px;line-height:1.3}
+.rat .c p{margin:0;font-size:13px;transition:opacity .35s}
+.rat .grp{grid-column:span 3;font:11px var(--mono);text-transform:uppercase;color:var(--soft);text-align:center;border-bottom:1px solid var(--line);padding-bottom:4px}
+
+/* gaps */
+.loop{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center}
+.loop svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.loop .st{font-size:12.5px;text-anchor:middle}
+.loop .facts{display:grid;gap:12px}
+.loop .facts div{border-top:1px solid var(--ink);padding-top:8px;font-size:14px;line-height:1.4}
+.loop .facts b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;display:block}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stages .s{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--line)}
+.stages .s.pick{border:2px solid var(--ink)}
+.stages .s .n{font-family:var(--serif);font-size:40px;line-height:1}
+.stages .s b{display:block;font-weight:600;margin:4px 0 2px}
+.stages .s p{font-size:13.5px;color:var(--soft);margin:0 0 10px;line-height:1.4}
+.stages .s ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.stages .s li{font-size:13px;line-height:1.35;padding-left:14px;position:relative}
+.stages .s li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.grid2 svg{width:100%;height:auto;display:block;overflow:visible}
+.grid2 .pt{cursor:pointer;transition:transform .9s var(--ease),opacity .6s}
+.grid2 .pt circle{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .25s}
+.grid2 .pt.on circle{fill:var(--ink)}
+.grid2 .pt.on text{fill:var(--bg)}
+.grid2 .pt text{font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.grid2 .q{fill:none;stroke:color-mix(in srgb,var(--ink) 18%,transparent);rx:14}
+.grid2 .ql{font:10.5px var(--mono);fill:var(--soft);text-transform:uppercase}
+.grid2 .card2{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2 .card2 .pp{border-left:3px solid var(--harm);padding-left:10px;font-size:14.5px;line-height:1.45;margin:6px 0 14px}
+.grid2 .card2 .ii{border-left:3px solid var(--infra);padding-left:10px;font-size:14.5px;line-height:1.45;margin:6px 0 0}
+.grid2 .card2 .tg{display:inline-block;font:11px var(--mono);background:var(--paper);border-radius:999px;padding:2px 8px;margin:0 4px 4px 0}
+
+/* intervention */
+.ipl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative;margin-top:8px}
+.ipl div{background:var(--card);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35;border:1px solid var(--line);position:relative;overflow:hidden}
+.ipl div b{display:block;font-weight:600}
+.ipl div::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.ipl.in div::after{transform:scaleX(1)}
+.ipl.in div:nth-child(2)::after{transition-delay:.25s}.ipl.in div:nth-child(3)::after{transition-delay:.5s}.ipl.in div:nth-child(4)::after{transition-delay:.75s}.ipl.in div:nth-child(5)::after{transition-delay:1s}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.phones figure{margin:0;display:grid;gap:8px;justify-items:center;text-align:center}
+.phones img{width:200px;height:auto;border-radius:24px;cursor:zoom-in;transition:transform .4s var(--ease)}
+.phones img:hover{transform:translateY(-6px)}
+.phones figcaption{font-size:13px;color:var(--soft);max-width:200px;line-height:1.35}
+.sb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.sb figure{margin:0}
+.sb img{border-radius:12px;cursor:zoom-in;background:#fff}
+.sb figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}
+.sb .tags span{display:inline-block;font:11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:0 4px 4px 0;color:var(--soft)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.poster{margin:0;position:relative;perspective:1200px;cursor:pointer}
+.poster .in{position:relative;transition:transform .8s var(--ease);transform-style:preserve-3d}
+.poster.flip .in{transform:rotateY(180deg)}
+.poster img{border-radius:10px;backface-visibility:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+.poster .back{position:absolute;inset:0;margin:0;transform:rotateY(180deg);backface-visibility:hidden;background:var(--ink);color:var(--bg);border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.poster .back .k{color:var(--lime)}
+.poster .back b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.15}
+.poster .back p{font-size:14px;line-height:1.45;margin:0;color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.poster figcaption{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+.team{font-size:14px;color:var(--soft)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.9);overflow:auto;display:none;padding:56px 16px 24px}
+.lb.on{display:grid;place-items:center}.lb img{width:auto;max-width:min(1600px,100%);max-height:88vh;border-radius:6px}
+.lb button{position:fixed;top:12px;right:16px;z-index:51;background:#fff;color:#161616;border:0;border-radius:999px;padding:10px 16px;font:14px var(--sans);cursor:pointer}
+
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:860px){.field,.gl,.net,.rad,.loop,.grid2,.sb{grid-template-columns:minmax(0,1fr)}.heu,.stages{grid-template-columns:minmax(0,1fr)}.rat{grid-template-columns:repeat(3,minmax(0,1fr))}.rat .grp{grid-column:span 3}
+ .helix .stick{grid-template-columns:minmax(0,1fr) 120px;grid-template-rows:auto;align-content:center}.helix .side.r{display:none}.helix .side.l{grid-column:1;grid-row:1}.helix .hx{grid-column:2;grid-row:1;height:70%}}
+@media(max-width:600px){.nav ul{display:none}.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.tl .era{grid-template-columns:minmax(0,1fr)}.ipl{grid-template-columns:minmax(0,1fr)}.posters{grid-template-columns:minmax(0,1fr)}.rev{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.rat{grid-template-columns:repeat(2,minmax(0,1fr))}.rat .grp{grid-column:span 2}.phones img{width:150px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}
+ .helix{height:auto}.helix .stick{position:relative;top:0;height:auto}.helix .hx,.helix .meter{display:none}.helix .stick{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<!-- Case study: Mapping the gambling ecosystem of India. Text below is a starting draft; replace it with your own. -->
-<div class="progress" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main">
-  <a class="me" href="../index.html">mansi yadav</a>
-  <span class="links"><a href="../index.html#about">About me</a><a href="../index.html#work">Work</a><a href="../index.html#beyond">Beyond work</a><a href="../index.html#contact">Contact</a></span>
-  <a href="../index.html#contact" class="round say" aria-label="Contact me"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-  <button class="round mode" id="mode" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
-</nav>
-<header class="cs-head">
-  <a class="back" href="../index.html#work">← all work</a>
-  <h1>Mapping the gambling ecosystem of India</h1>
-  <p class="lede">Who plays, who profits, and how the apps, ads and payments connect.</p>
-  <ul class="cs-meta"><li><span>Role</span>Researcher, systems designer</li><li><span>Timeline</span>Add dates</li><li><span>Type</span>Research project</li><li><span>Methods</span>Desk research, interviews, mapping</li></ul>
-</header>
-<div class="cs-hero rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("network","#e5dcff",0))</script></div>
-<main class="cs-body">
-  <ul class="toc" aria-label="On this page"><li><a href="#context">Context</a></li><li><a href="#problem">The question</a></li><li><a href="#research">Research</a></li><li><a href="#insights">What we learned</a></li><li><a href="#design">Design</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#reflection">Reflection</a></li></ul>
-  <article>
-    <section class="cs-sec" id="context"><span class="k">Context</span><h2>Where this started</h2><p>Real-money gaming and betting apps grew quickly in India, sitting in a grey area between skill, chance and regulation. The ecosystem around them, from influencers to payment rails, is rarely seen as one system.</p></section>
-    <section class="cs-sec" id="problem"><span class="k">The question</span><h2>What does the gambling ecosystem look like as a whole, and where are the points where design, policy or platforms could reduce harm?</h2></section>
-    <section class="cs-sec" id="research"><span class="k">Research</span><h2>Going to the source</h2><p>Mapping actors and money flows, reviewing ads and app onboarding, reading policy and news, and talking to people who play and people around them.</p><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("network","#e5dcff",0))</script><figcaption>Image: Ecosystem map: actors and flows</figcaption></figure><p class="quote">“A line from someone you spoke to goes here.”</p></section>
-    <section class="cs-sec" id="insights"><span class="k">What we learned</span><h2>Three things that changed the brief</h2><div class="insights"><div class="insight rv"><b>The ad is the doorway</b><p>Most players arrived through creators and sports, not app stores.</p></div><div class="insight rv"><b>Money moves faster than reflection</b><p>Instant deposits left little room for a second thought.</p></div><div class="insight rv"><b>Harm spreads to households</b><p>Losses showed up in family budgets long before anyone spoke about them.</p></div></div></section>
-    <section class="cs-sec" id="design"><span class="k">Design</span><h2>What I made</h2><p>A layered system map of actors, incentives and flows, with leverage points marked where small changes in product or policy could matter.</p><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("network","#e5dcff",1))</script><figcaption>Image: Player journey from ad to habit</figcaption></figure><figure class="fig rv"><script>document.currentScript.insertAdjacentHTML("beforebegin",ART("network","#e5dcff",2))</script><figcaption>Image: Leverage points</figcaption></figure></section>
-    <section class="cs-sec" id="outcome"><span class="k">Outcome</span><h2>What changed</h2><p>Add what shipped, who it reached, and any results you can share.</p></section>
-    <section class="cs-sec" id="reflection"><span class="k">Reflection</span><h2>Looking back</h2><p>Add what you would do differently, and what this project taught you about the system you were working in.</p></section>
-  </article>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+
+<div class="wrap">
+<a class="back" href="../index.html#work">← all work</a>
+<h1>Mapping the gambling ecosystem of India</h1>
+<p class="lede">A systems oriented study of how online gambling in India is designed, sustained and regulated, and where an intervention could reach people before the habit forms.</p>
+<ul class="meta">
+<li><span class="k">Role</span>Systems researcher, in a team of three</li>
+<li><span class="k">Context</span>Course project, IIT Kanpur · map exhibit for RSD15</li>
+<li><span class="k">Methods</span>Giga-mapping, stakeholder and gain-loss mapping, framework analysis</li>
+<li><span class="k">Guided by</span>Prof. Vivek Kant</li>
+</ul>
+
+<div class="explorer" id="explorer" aria-label="The full giga-map. Drag to pan, scroll or use the buttons to zoom, or jump to a panel.">
+ <div class="stage"><img src="../assets/gambling/gigamap-preview.webp" alt="The full giga-map of India's gambling ecosystem, read left to right: stakeholder landscape, the helix of a gambler's point of view, the evolution and structure of gambling, gamblification, the regulatory landscape, gaps for intervention, and the campaign." draggable="false"></div>
+ <span class="hint">The whole map · drag to explore</span>
+ <div class="zoom"><button type="button" data-z="1.4" aria-label="Zoom in">+</button><button type="button" data-z="0.7" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Show the whole map">⤢</button></div>
+ <div class="hud" role="group" aria-label="Jump to a panel of the map"></div>
+</div>
+<ol class="spine" aria-label="How the map reads"><li>01 Stakeholders</li><li>02 Gambler's view</li><li>03 Structure</li><li>04 Behaviour</li><li>05 Regulation</li><li>06 Gaps</li><li>07 Intervention</li></ol>
+
+<div class="body">
+<ul class="toc" id="toc">
+<li><a href="#context"><span>00</span>Context</a></li><li><a href="#problem"><span>00</span>The problem</a></li><li><a href="#approach"><span>00</span>Approach</a></li><li><a href="#stakeholders"><span>01</span>Stakeholders</a></li><li><a href="#structure"><span>03</span>Structure</a></li><li><a href="#behaviour"><span>04</span>Behaviour</a></li><li><a href="#helix"><span>02</span>The helix</a></li><li><a href="#regulation"><span>05</span>Regulation</a></li><li><a href="#gaps"><span>06</span>Gaps</a></li><li><a href="#intervention"><span>07</span>Intervention</a></li><li><a href="#reflection"><span>08</span>Reflection</a></li>
+</ul>
+<main>
+
+<section class="sec" id="context">
+<span class="k">Context</span>
+<h2>Where this started</h2>
+<div class="stats" id="stats">
+<div class="stat"><b data-n="370" data-s="M">0</b><span>people in India betting during the peak IPL season</span></div>
+<div class="stat"><b data-n="100" data-p="$" data-s="B+">0</b><span>in transactions across the 60-day tournament window</span></div>
+<div class="stat"><b data-n="40" data-s="%">0</b><span>of internet users in India engage with gambling</span></div>
+<div class="stat"><b data-n="53" data-p="+" data-s="%">0</b><span>growth in 1xBet's Indian user base after the 2025 ban (industry estimate)</span></div>
+</div>
+<p class="src">Estimates: <a href="https://www.cnbctv18.com/business/illegal-betting-and-gambling-in-india-crosses-100-billion-per-year-during-ipl-2025-19569320.html">CNBC-TV18, Mar 2025</a> · Digital India Foundation, Mar 2025 · <a href="https://www.storyboard18.com/gaming-news/illegal-betting-firm-1xbet-surges-53-in-india-as-domestic-rmg-firms-exit-post-online-gaming-act-86034.html">Storyboard18, Dec 2025</a></p>
+<p>Gambling is not new in India. Matka, rooster fights and state lotteries have long been part of social life, played in circles where participation was visible and losses were mediated by the community. Smartphones, cheap data and instant payments changed that. Fantasy platforms sold real money play as skill-based decision making, and people began to gamble alone, with no informal safeguards around them.</p>
+
+<div class="viz tl rv" id="timeline">
+<div class="ctl"><span class="k" style="margin-right:auto">2.1 · Evolution through practices, governance and technology</span></div>
+<svg viewBox="0 0 900 250" role="img" aria-label="Timeline of gambling in India from 1970 to 2025 across three lanes: practices, governance and technology."></svg>
+<div class="scrub"><button class="play" type="button">Play</button><input type="range" min="1970" max="2025" value="2025" aria-label="Scrub the year"><span class="yr" aria-live="polite">2025</span></div>
+<div class="era"><div data-e="0"><b>Communal</b>Played in visible circles. Losses were seen, and mediated by the community.</div><div data-e="1"><b>Digital</b>Cricket, smartphones and fantasy apps make betting feel like skill.</div><div data-e="2"><b>Solitary and offshore</b>Played alone on a phone, then pushed outside Indian jurisdiction.</div></div>
+<div class="now" aria-live="polite"></div>
+<p class="take">Each wave of regulation answered the last form of gambling, while technology had already moved it somewhere new.</p>
+</div>
+</section>
+
+<section class="sec" id="problem">
+<span class="k">The problem</span>
+<h2>A wicked problem in a sociotechnical system</h2>
+<p>Online gambling in India is an unstructured and constantly evolving ecosystem. Culture, cricket fandom, payment infrastructure, platform design and law all pull on it at once, and a change in one part shows up somewhere else.</p>
+<p>In 2025 the Promotion and Regulation of Online Gaming Act (PROGA) banned all real money gaming apps, to curb financial ruin and high rates of addiction. The ban did not end the behaviour. It displaced a large, habituated population to offshore platforms with zero consumer protection. This is a classic revenge effect, where a policy fails to have its intended effect and ends up worsening the problem.</p>
+<p class="quote">What does this ecosystem look like as a whole, and where could an intervention still work once regulation has pushed the activity out of reach?</p>
+</section>
+
+<section class="sec" id="approach">
+<span class="k">Approach</span>
+<h2>Systems oriented design, on one surface</h2>
+<p>We followed Birger Sevaldson's Systems Oriented Design (<a href="https://doi.org/10.21606/learnxdesign.2013.133">Sevaldson, 2013</a>), where mapping is a way of thinking rather than a way of presenting. The giga-map above holds the timeline, actors, context and flows on one surface, so patterns across them become visible. It was built from secondary research: academic literature, policy analysis, industry reports and news coverage.</p>
+<p>The map was drawn, read and redrawn several times, and each version changed what we thought the problem was. The sections below follow its reading order, one panel at a time.</p>
+</section>
+
+<section class="sec" id="stakeholders">
+<span class="k">01 · Stakeholders</span>
+<h2>Who runs the system, and who carries it</h2>
+<p>The first stakeholder map identified more than 80 actors, but it did not reveal how influence is distributed. To understand who runs the system and who is most vulnerable, we placed them across axes of power and knowledge.</p>
+<div class="viz rv">
+<div class="ctl"><span class="seg" role="group" aria-label="Arrangement"><button type="button" data-v="scatter" aria-pressed="false">Everyone involved</button><button type="button" data-v="map" aria-pressed="true">Power × knowledge</button></span></div>
+<div class="field" id="field">
+<div style="position:relative"><svg viewBox="-330 -330 660 660" role="img" aria-label="Stakeholders placed by power (left to right) and knowledge (bottom to top)."></svg><span class="tip"></span></div>
+<div><div class="ctl" style="margin-bottom:10px" role="group" aria-label="Highlight a role"></div><div class="panel" aria-live="polite"></div></div>
+</div>
+<p class="take">The most critical actors are not the operators. Payment gateways, telecoms and app stores hold high power with low knowledge, and enable the system without intending to.</p>
+</div>
+
+<h3>Who gains and who absorbs the losses</h3>
+<p>A gain and loss map traced what each group puts in and takes out, across money, credibility and psychological wellbeing.</p>
+<div class="viz rv">
+<div class="gl" id="gl">
+<div class="who" role="group" aria-label="Pick a group"></div>
+<svg viewBox="-260 -250 520 500" role="img" aria-label="Six-armed diagram of financial, credibility and psychological gain and loss, with a path for each group."></svg>
+</div>
+<p class="take">A structurally imbalanced system: gamblers carry the financial and psychological loss, while operators and infrastructure providers collect the gain.</p>
+</div>
+</section>
+
+<section class="sec" id="structure">
+<span class="k">03 · Structure</span>
+<h2>How the apps, ads and payments connect</h2>
+<p>The structure map follows how operators, mediums, influencers, financiers and users are linked through flows of visibility, money and behaviour. Pick an actor to see its links and the numbers around it.</p>
+<div class="viz rv">
+<div class="net" id="net">
+<svg viewBox="0 0 620 470" role="img" aria-label="Network of seven actor groups linked by enabling, targeting and feedback loop relationships."></svg>
+<div class="panel" aria-live="polite"></div>
+</div>
+<div class="legend"><span style="--c:var(--infra)">Enables</span><span style="--c:var(--harm)">Targets</span><span style="--c:var(--help)">Feedback loop</span></div>
+<p class="take">Blocking one node does little. 1.6 billion visits reached illegal sites in three months despite blocking, through VPNs, URL switching and direct messages.</p>
+</div>
+<p class="src">Digital India Foundation, <em>Illegal Gambling and Betting Market in India: The Scale and Enablers</em> (Mar 2025) · Grand View Research, <em>India Online Gambling Market</em></p>
+</section>
+
+<section class="sec" id="behaviour">
+<span class="k">04 · Behaviour</span>
+<h2>What it takes to gamblify an activity</h2>
+<p>We used the Gamblification framework (<a href="https://doi.org/10.1016/j.chb.2023.108087">Macey, Hamari and Adam, 2024</a>) as a lens on how systems embed risk, reward and uncertainty to shape behaviour, and applied it to sports betting in India and to offshore platforms.</p>
+<div class="viz rv">
+<div class="ctl" id="radtabs" role="tablist" aria-label="Framework dimension"></div>
+<div class="rad" id="rad">
+<svg viewBox="-200 -175 400 350" role="img" aria-label="Radar chart comparing sports betting and offshore betting on the chosen dimension."></svg>
+<div><p class="def"></p><ul class="notes"></ul></div>
+</div>
+<div class="legend"><span style="--c:var(--state)">Sports betting in India</span><span style="--c:var(--harm)">Offshore betting</span><span style="--c:transparent">Scores read from the map's radar charts</span></div>
+<p class="take">Both systems score high on mechanics and low on protection. At the centre sits the illusion of control: outcomes feel like skill, when they are shaped by platform architecture.</p>
+</div>
+
+<h3>The heuristics each actor leans on</h3>
+<div class="viz rv">
+<div class="ctl" id="heutabs" role="group" aria-label="Pick an actor"></div>
+<div class="heu" id="heu"></div>
+<p class="take">Influencers, feeds and platforms each pull on a different bias, and together they make chasing losses feel normal.</p>
+</div>
+</section>
+
+<section class="sec" id="helix">
+<span class="k">02 · The gambler's point of view</span>
+<h2>A portal from the front, a spiral from the side</h2>
+<p>A helix is the organising metaphor of the map. Gambling looks like a controllable path at first, but with each cycle the person goes deeper into losses while still under the illusion of progress and control. Scroll down the spiral to move from what is visible to what sits underneath.</p>
+<div class="helix" id="hx">
+<div class="stick">
+<p class="take">Iceberg model: events and trends → underlying causes → worldview and values → deep myths</p>
+<div class="side l"><span class="layer"></span><h4></h4><div class="cards" aria-live="polite"></div></div>
+<svg class="hx" viewBox="-110 -20 220 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+<div class="side r"><span class="layer">What it feels like</span><div class="cards q"></div></div>
+<div class="meter"><i><s></s></i><i><s></s></i><i><s></s></i><i><s></s></i><i><s></s></i></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="regulation">
+<span class="k">05 · Regulation</span>
+<h2>A ban, and what the system did next</h2>
+<p>PROGA restricted access, promotion, visibility and transactions. We set each measure against what happened after it, then used Routine Activity Theory (<a href="https://pubmed.ncbi.nlm.nih.gov/37150774/">Choi, 2023</a>) to ask why people moved to offshore sites, and why regulation could not follow them.</p>
+<div class="viz rv">
+<div class="ctl"><span class="seg" role="group" aria-label="Before or after PROGA" id="progaSeg"><button type="button" data-v="pre" aria-pressed="false">Pre PROGA</button><button type="button" data-v="post" aria-pressed="true">Post PROGA</button></span></div>
+<div class="rev" id="rev">
+<span class="hd">What the Act did</span><span></span><span class="hd">How the system adapted</span>
+<div class="m"><b>Advertising ban</b>Bans advertising and promotion of online money games</div><span class="ar">→</span><div class="w"><b>Influencer marketing</b>Under-the-table promotion that is difficult to track</div>
+<div class="m"><b>Financial transaction ban</b>No money to or from these platforms</div><span class="ar">→</span><div class="w"><b>Mule accounts</b>₹2,500 crore a month, with around 90% escaping enforcement</div>
+<div class="m"><b>Website blocking</b>The government can block sites that offer these services</div><span class="ar">→</span><div class="w"><b>Mirrored websites</b>Operators adapted rapidly with mirror sites and clones</div>
+<div class="m"><b>Staking money</b>Any game staking money for monetary gain is illegal</div><span class="ar">→</span><div class="w"><b>User migration</b>50 million+ users shifted to offshore sites like 1xBet and Parimatch</div>
+</div>
+<div class="mig" id="mig" aria-hidden="true"><span class="zone a">Domestic platforms · KYC, regulated</span><span class="zone b">Offshore platforms · no KYC, no recourse</span><span class="line"><span>Indian jurisdiction ends</span></span></div>
+<div class="rat" id="rat"></div>
+<p class="take">Habits stayed the same, only the platform changed. Visibility drives most offshore traffic, and with no informal guardian, every formal block gets routed around.</p>
+</div>
+<p class="src">Aggarwal, <em>Unpacking The PROGA, 2025</em>, IJLLR (Oct 2025) · Digital India Foundation (Mar 2025) · figures are estimates</p>
+</section>
+
+<section class="sec" id="gaps">
+<span class="k">06 · Gaps</span>
+<h2>Finding where an intervention can still land</h2>
+<p>Based on a five-year follow-up study of relapse in gamblers, we built an evidence-based scenario of the stages a person goes through, from entering the system to collapsing or relapsing. It is a composite trajectory, not a single person's journey.</p>
+<div class="viz rv">
+<div class="loop" id="loop">
+<svg viewBox="-250 -230 500 460" role="img" aria-label="A loop of ten stages from about to start gambling, through addiction and recovery, to relapse and the loop starting again."></svg>
+<div class="facts">
+<div><b>7.4%</b>the share of gambling addicts the map cites, of whom 80% never seek help</div>
+<div><b>70–90%</b>reach abstinence within a year of treatment</div>
+<div><b>~45%</b>relapse within 1.4 years of first recovery</div>
+</div>
+</div>
+<p class="take">Once the loop is running, every exit leads back to its start. The cheapest point to act is before the first turn.</p>
+</div>
+
+<h3>Where interventions exist today</h3>
+<div class="viz rv">
+<div class="stages">
+<div class="s pick"><span class="n">1st</span><b>Pre-habit stage</b><p>Before a person is exposed to gambling or betting</p><ul>
+<li style="--c:var(--infra)">AI algorithms to flag addiction tendencies</li><li style="--c:var(--state)">Aadhaar-based KYC against underage access</li><li style="--c:var(--state)">Disclaimers on financial risk and addiction in ads</li><li style="--c:var(--infra)">Self-exclusion tools</li><li style="--c:var(--state)">30% tax on winnings, 28% GST on face value</li></ul></div>
+<div class="s"><span class="n">2nd</span><b>Interaction stage</b><p>When a person is actively gambling or betting</p><ul>
+<li style="--c:var(--state)">Ban on pay-to-play models</li><li style="--c:var(--state)">Advertising: 2 years and ₹50 lakh fine</li><li style="--c:var(--state)">Offering services: 3 years and ₹1 crore fine</li><li style="--c:var(--infra)">MeitY blocking 1,298 offshore sites</li><li style="--c:var(--gain)">Guidelines for children on addictive gaming</li></ul></div>
+<div class="s"><span class="n">3rd</span><b>Post-harm stage</b><p>When a person has incurred losses and been affected</p><ul>
+<li style="--c:var(--infra)">Cybercrime helplines for financial fraud</li><li style="--c:var(--gain)">Tele-MANAS 24/7 mental health helpline</li><li style="--c:var(--gain)">Rehabilitation with cognitive behavioural therapy</li></ul></div>
+</div>
+<div class="legend"><span style="--c:var(--gain)">Practices</span><span style="--c:var(--infra)">Technology</span><span style="--c:var(--state)">Governance</span></div>
+<p class="take">Most existing measures are regulatory, and most of them stop working once the activity moves offshore.</p>
+</div>
+
+<h3>Pain points, ranked</h3>
+<p>We named nine pain points across the system, paired each with an intervention, and placed them by impact and urgency. Pick one to read it.</p>
+<div class="viz rv">
+<div class="grid2" id="grid">
+<svg viewBox="0 0 520 380" role="img" aria-label="Nine interventions placed by urgency and impact."></svg>
+<div class="card2" aria-live="polite"></div>
+</div>
+<p class="take">We prioritised interventions that change the behavioural pattern itself, rather than regulatory steps that can be bypassed.</p>
+</div>
+</section>
+
+<section class="sec" id="intervention">
+<span class="k">07 · Intervention</span>
+<h2>Disrupting the illusion of control, before the habit forms</h2>
+<p>The intervention is a government-initiated awareness campaign timed to the IPL, when attention and betting activity both peak. Its single aim is to make one thing visible: outcomes are shaped by platform architecture, dark patterns and algorithms, not by the player's skill or prediction. Instead of adding friction between user and platform, it works on recognition.</p>
+<div class="viz rv">
+<span class="k">5.1.3 · A five-part run across the season</span>
+<div class="ipl" id="ipl"><div><b>Pre-IPL hype</b>Name the mechanism before the first match</div><div><b>Early matches</b>Small wins, invisible losses</div><div><b>Mid tournament</b>The near miss was designed</div><div><b>Playoffs and finals</b>Peak stakes, peak pull</div><div><b>Post-loss loops</b>Where to reach out for help</div></div>
+<p class="take">The campaign follows the season, so each message lands at the moment its mechanism is most active.</p>
+</div>
+
+<h3>At the moment of payment</h3>
+<p>UPI is the closest and fastest way people deposit funds, and the gaming category sees around 350 to 400 million transactions a month on it. A warning at the point of payment meets the behaviour where it happens.</p>
+<div class="viz rv">
+<div class="phones">
+<figure><img src="../assets/gambling/upi-pay.webp" alt="Payment screen paying 1xBET.com 1,000 rupees, with a warning that the payment may be linked to real-money gaming." loading="lazy"><figcaption>Before paying, a flag on the merchant</figcaption></figure>
+<figure><img src="../assets/gambling/upi-pin.webp" alt="UPI PIN entry screen repeating the real-money gaming warning above the PIN field." loading="lazy"><figcaption>Repeated at the PIN, the last pause</figcaption></figure>
+<figure><img src="../assets/gambling/upi-done.webp" alt="Completed payment receipt that keeps the warning on record." loading="lazy"><figcaption>Kept on the receipt</figcaption></figure>
+</div>
+<p class="take">"Most users in similar transactions spend repeatedly over time." The warning speaks about the pattern, not the person.</p>
+</div>
+
+<h3>On the feed</h3>
+<div class="viz rv">
+<div class="phones">
+<figure><img src="../assets/gambling/insta-post.webp" alt="Instagram post from an anti-gambling account showing the poster 'The strings are written into the code'." loading="lazy"><figcaption>"You think you're choosing. The system is choosing you."</figcaption></figure>
+<figure><img src="../assets/gambling/insta-profile.webp" alt="Instagram profile 'Anti Gambling India' with highlights for Skill vs Luck, Real Stories and Get Help." loading="lazy"><figcaption>Skill vs luck, real stories, and a route to help</figcaption></figure>
+</div>
+</div>
+
+<h3>Between overs</h3>
+<p>Two storyboards for ad slots during matches, on sports channels and streaming platforms.</p>
+<div class="sb">
+<figure><img src="../assets/gambling/storyboard-1.webp" alt="Eight-scene storyboard: a man on a sofa betting on his phone while the people around him slowly fade and the room empties, ending on a loss balance and a fade to black." loading="lazy"><figcaption><span class="tags"><span>Financial loss risk</span><span>Social loss risk</span></span><br>The platform slowly takes the person's attention, pulling him into bets, losses and the promise of the next win, until he realises what it has taken.</figcaption></figure>
+<figure><img src="../assets/gambling/storyboard-2.webp" alt="Five-panel storyboard: a man pleads with his wife for her ring, then her mangalsutra, for one last bet." loading="lazy"><figcaption><span class="tags"><span>Guilt hook</span><span>Illusion of control</span></span><br>The promise of a bigger win pushes him to ask his wife for her jewellery, one piece after another, until the platform comes for her mangalsutra.</figcaption></figure>
+</div>
+
+<h3>Posters</h3>
+<p>Each poster names a mechanism and moves the blame to the platform, so the message never reads as a failure of self-control. Tap a poster to see what it exposes.</p>
+<div class="posters" id="posters">
+<figure class="poster" tabindex="0" role="button" aria-pressed="false"><div class="in"><img src="../assets/gambling/poster-small-wins.webp" alt="Poster: Small wins, invisible losses. A man cheers at his laptop as money flies away and his family walks out the door." loading="lazy"><div class="back"><span class="k">Mechanism at play</span><b>Variable rewards</b><p>Frequent small wins are shown loudly. Losses are quiet and spread out, so the total never feels real.</p></div></div><figcaption>Mechanism at play</figcaption></figure>
+<figure class="poster" tabindex="0" role="button" aria-pressed="false"><div class="in"><img src="../assets/gambling/poster-strings.webp" alt="Poster: The strings are written into the code. A man tangled in strings that come out of his phone." loading="lazy"><div class="back"><span class="k">Platform is the antagonist</span><b>The illusion of control</b><p>The player feels like the one making moves. The platform's design is making them.</p></div></div><figcaption>Platform is the antagonist</figcaption></figure>
+<figure class="poster" tabindex="0" role="button" aria-pressed="false"><div class="in"><img src="../assets/gambling/poster-almost.webp" alt="Poster: That almost was scheduled. A man slumped on a sofa, head in his hands, as money flies away." loading="lazy"><div class="back"><span class="k">Near misses are designed events</span><b>The near miss</b><p>Almost winning feels like being close. It is an event the system produces to keep you playing.</p></div></div><figcaption>Near misses are designed events</figcaption></figure>
+</div>
+</section>
+
+<section class="sec" id="reflection">
+<span class="k">Reflection</span>
+<h2>Money was the symptom</h2>
+<p>We began the project believing the core problem was financial: people lost money they couldn't afford, became desperate to recover it, and got caught in the loop. Our first maps traced the flow of money between stakeholders, with the intent to interrupt or redirect it.</p>
+<p>As the study went on, our understanding realigned. Money was the symptom, and addiction the root cause. Addiction is not a failure of self-control. It is the result of a designed system that has invested billions in studying human psychology to engineer compulsion and impulsive hooking.</p>
+<p class="quote">The most significant part of the project was reframing gambling as a systemic design problem, rather than a purely social, regulatory or technological one.</p>
+<p>That shift is what I take into service and strategic work. The first framing of a problem is often the symptom, and the map is how you find what sits underneath.</p>
+<p class="team">Team: Mansi Yadav, Prashant Kashyap and Ravi Bhushan, guided by Prof. Vivek Kant, IIT Kanpur.</p>
+</section>
+
 </main>
-<a class="next" href="trinetra.html"><span class="label">next case study</span><h2>Trinetra, asking satellite images questions in plain language →</h2></a>
-<footer><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></footer>
-<script src="../js/main.js?v=16"></script>
+</div>
+
+<a class="next" href="trinetra.html"><span class="k">next case study</span><h2>Trinetra, asking satellite images questions in plain language →</h2></a>
+<div class="foot"><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-size image"><button type="button">Close ✕</button><img alt=""></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const press=(btns,b)=>btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+const onView=(node,fn,opt={threshold:.3})=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();o.disconnect()}}),opt);o.observe(node)};
+
+/* reveal + contents rail */
+$$('.rv').forEach(n=>onView(n,()=>n.classList.add('in'),{threshold:.12}));
+const links=$$('#toc a');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});
+$$('main section[id]').forEach(s=>io.observe(s));
+
+/* lightbox */
+const lb=$('#lb');
+$$('.phones img,.sb img').forEach(i=>i.addEventListener('click',()=>{$('img',lb).src=i.src;$('img',lb).alt=i.alt;lb.classList.add('on');$('button',lb).focus()}));
+const closeLb=()=>lb.classList.remove('on');
+lb.addEventListener('click',e=>{if(e.target!==$('img',lb))closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* ---------- giga-map explorer ---------- */
+{
+const ex=$('#explorer'),st=$('.stage',ex),img=$('img',st),W=9000,H=2376,S=W/23789;
+let k=1,x=0,y=0,full=false;
+const fit=()=>ex.clientHeight/H;
+const clamp=()=>{const mk=fit();k=Math.max(mk,Math.min(k,1.2));const w=W*k,h=H*k,cw=ex.clientWidth,ch=ex.clientHeight;
+ x=w<cw?(cw-w)/2:Math.min(0,Math.max(cw-w,x));y=h<ch?(ch-h)/2:Math.min(0,Math.max(ch-h,y))};
+const apply=(anim)=>{clamp();st.style.transition=anim&&!reduce?'transform .7s cubic-bezier(.2,.7,.2,1)':'none';st.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+ if(!full&&k>fit()*1.6){full=true;const f=new Image();f.onload=()=>{img.src=f.src};f.src='../assets/gambling/gigamap-full.webp'}};
+const zoomAt=(f,cx,cy,anim)=>{const nk=Math.max(fit(),Math.min(k*f,1.2));x=cx-(cx-x)*nk/k;y=cy-(cy-y)*nk/k;k=nk;apply(anim)};
+const PANELS=[['01 Stakeholders',0,3850],['02 Gambler’s view',3850,6100],['03 Structure',6100,11000],['04 Behaviour',11000,14400],['05 Regulation',14400,16650],['06 Gaps',16650,20300],['07 Intervention',20300,23789]];
+const hud=$('.hud',ex);
+PANELS.forEach(([n,a,b])=>{const btn=document.createElement('button');btn.className='chip';btn.type='button';btn.textContent=n;btn.setAttribute('aria-pressed','false');hud.appendChild(btn);
+ btn.onclick=()=>{press($$('.chip',hud),btn);const cw=ex.clientWidth,ch=ex.clientHeight;k=Math.min(cw/((b-a)*S),ch/(H*.62));x=-a*S*k+(cw-(b-a)*S*k)/2;y=0;apply(true);hint()}});
+const hint=()=>{$('.hint',ex).style.opacity=0};
+$$('.zoom button',ex).forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){k=fit();apply(true);press($$('.chip',hud),null)}else zoomAt(z,ex.clientWidth/2,ex.clientHeight/2,true);hint()});
+ex.addEventListener('wheel',e=>{if(!e.ctrlKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)&&k<=fit()+1e-6&&e.deltaY>0)return;e.preventDefault();const r=ex.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top,false);hint()},{passive:false});
+const pts=new Map();let last=null,pinch=null;
+ex.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ex.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);ex.classList.add('drag');hint()});
+ex.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+ if(pts.size===2){pts.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const r=ex.getBoundingClientRect();if(pinch)zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,false);pinch=d;return}
+ x+=e.clientX-p[0];y+=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);apply(false)});
+const up=e=>{pts.delete(e.pointerId);pinch=null;if(!pts.size)ex.classList.remove('drag')};
+ex.addEventListener('pointerup',up);ex.addEventListener('pointercancel',up);
+const init=()=>{k=fit();x=0;y=0;apply(false)};init();addEventListener('resize',init);
+}
+
+/* ---------- context stats ---------- */
+onView($('#stats'),()=>$$('#stats b').forEach(b=>{const n=+b.dataset.n,p=b.dataset.p||'',s=b.dataset.s||'';if(reduce){b.textContent=p+n+s;return}
+ const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-q,3)));b.textContent=p+v+s;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
+
+/* ---------- timeline ---------- */
+{
+const EV=[[1970,'p','Offshore casinos set up on vessels'],[1976,'g','Public Gambling Act; casinos run in 5-star hotels and offshore vessels'],[1980,'p','Satta Matka reaches ₹500 crore monthly turnover'],[1980,'p','Betting conducted over transistor radio'],
+[1990,'p','Wealthier gamblers move to cricket betting'],[1990,'p','Poorer gamblers move to lotteries'],[1990,'t','Private satellite channels arrive'],
+[1998,'g','Lotteries Regulation Act'],[1998,'g','Mumbai Police dismantle the matka industry'],[1998,'g','Horse racing held a game of skill'],
+[2000,'p','Unaccounted cash flows into underground betting'],[2000,'g','IT Act 2000 shapes online gambling'],[2000,'g','Section 67: sites penalised for violating state law'],
+[2005,'t','Rise of fantasy sports'],[2008,'p','Indian Premier League starts'],[2008,'p','Dream11 enters'],[2008,'p','Rise in illegal betting'],[2008,'g','Sikkim Online Gambling Act'],
+[2010,'p','International bookmakers enter India'],[2010,'t','Early Android era'],[2010,'t','Online streaming'],[2010,'t','WhatsApp arrives'],
+[2013,'p','IPL spot fixing: Rajasthan Royals found guilty'],[2013,'g','Karnataka: poker is a game of skill'],[2013,'g','Cyber security guidelines mandated'],[2013,'t','Telegram arrives'],
+[2015,'t','Hotstar and Star Sports stream matches'],[2016,'g','MeitY formed'],[2016,'g','Demonetisation'],
+[2018,'p','MPL enters'],[2018,'g','Gujarat: poker is a game of chance'],[2018,'g','Law Commission: regulation remains a viable option for betting'],
+[2020,'p','Dream11 and MPL pass 200 million users'],[2020,'t','JioCinema streams for free'],
+[2023,'p','14% surge in offshore betting'],[2023,'p','Surge in VPN use and Telegram groups'],[2023,'g','28% GST on the full value of bets and deposits'],[2023,'g','Government blocks 7,800 illegal websites'],
+[2025,'p','Real money gaming pivots to free-to-play'],[2025,'g','Promotion and Regulation of Online Gaming Act (PROGA)'],[2025,'g','Offering or advertising banned games carries 3 years in prison']];
+const root=$('#timeline'),svg=$('svg',root),R=$('input',root),Y=$('.yr',root),now=$('.now',root),play=$('.play',root);
+const LANE={p:['Practices','var(--harm)',55],g:['Governance','var(--state)',125],t:['Technology','var(--infra)',195]};
+const X=y=>110+(y-1970)/(2025-1970)*770;
+for(const [k,[n,c,yy]] of Object.entries(LANE)){el('line',{x1:100,x2:890,y1:yy,y2:yy,stroke:'currentColor','stroke-opacity':.12},svg);const t=el('text',{x:0,y:yy+4,'font-size':12,fill:c,'font-weight':600},svg);t.textContent=n}
+[1970,1980,1990,2000,2010,2020,2025].forEach(y=>{const t=el('text',{x:X(y),y:240,'font-size':11,'text-anchor':'middle','font-family':'IBM Plex Mono',fill:'var(--soft)'},svg);t.textContent=y;el('line',{x1:X(y),x2:X(y),y1:20,y2:222,stroke:'currentColor','stroke-opacity':.07},svg)});
+const cur=el('line',{x1:X(2025),x2:X(2025),y1:16,y2:224,stroke:'var(--olive)','stroke-width':1.5},svg);
+const cnt={};const nodes=EV.map(([y,l,txt])=>{const key=y+l;cnt[key]=(cnt[key]||0);const off=cnt[key]++;const g=el('g',{class:'ev',tabindex:0,role:'img','aria-label':`${y}: ${txt}`},svg);
+ el('circle',{cx:X(y),cy:LANE[l][2]-14+off*14,r:6,fill:LANE[l][1]},g);const ti=el('title',{},g);ti.textContent=`${y} · ${txt}`;g.addEventListener('mouseenter',()=>show(y,txt));g.addEventListener('focus',()=>show(y,txt));return [y,g,l,txt]});
+const show=(y,txt)=>{now.innerHTML=`<span class="k">${y}</span>${esc(txt)}`};
+const set=v=>{v=+v;R.value=v;Y.textContent=v;cur.setAttribute('x1',X(v));cur.setAttribute('x2',X(v));
+ let lastY=null;nodes.forEach(([y,g])=>{g.classList.toggle('off',y>v);if(y<=v)lastY=y});nodes.forEach(([y,g])=>g.classList.toggle('hot',y===lastY));
+ const e=v<2008?0:v<2020?1:2;$$('.era div',root).forEach(d=>d.classList.toggle('on',+d.dataset.e===e));
+ const items=nodes.filter(n=>n[0]===lastY);now.innerHTML=lastY?`<span class="k">${lastY}</span><ul>${items.map(n=>`<li>${esc(n[3])} <span class="note">· ${LANE[n[2]][0]}</span></li>`).join('')}</ul>`:''};
+R.addEventListener('input',()=>{stop();set(R.value)});
+let timer=null;const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play'};
+const run=()=>{if(timer){stop();return}let v=+R.value>=2025?1970:+R.value;play.textContent='Pause';set(v);timer=setInterval(()=>{v++;set(v);if(v>=2025)stop()},reduce?0:120)};
+play.onclick=run;set(2025);
+if(!reduce)onView(root,()=>{set(1970);setTimeout(run,300)},{threshold:.5});
+}
+
+/* ---------- stakeholder field ---------- */
+{
+const D=[['Bookies',2213,4303],['Students',1810,4315],['Housewives',1727,4638],['Informal loan providers',1512,4610],['NGOs',1307,4605],['Prediction markets',1306,4704],['Insurance companies',1330,4812],['Data sharing companies',1225,5240],['Schools',1330,5316],['Mental health institutions',1158,5156],['VPN services',1369,4921],['Developers',1548,4713],['Therapists',1764,4728],['Daily wage workers',1814,4799],['Retailers',1905,4864],['Data analysts',1549,4353],['Educational institutions',1293,4374],['Reserve Bank of India',639,4374],['Offshore betting companies',1297,4246],['News channels',1365,4145],['Crypto casinos',1438,4042],['Agents and managers',1514,3939],['UX designers',1608,4225],['Game developers',1713,4122],['Unemployed people',1930,4207],['Lawyers',2295,4120],['Messaging group admins',2339,4167],['Working adults',2280,4374],['Matka den operators',2438,4234],['Rooster fight organisers',2497,4333],['City elites',2341,4457],['Celebrities',2354,4587],['Friends',2560,4595],['International sports bodies',2751,4663],['Political parties',2739,4757],['Family',2501,4764],['TV channels',2718,4827],['Social media',2689,4876],['Media and advertising',2661,4933],['Payment gateways',2615,4973],['Telecom companies',2615,5042],['App stores',2559,5089],['Banks',2524,5147],['State cricket boards',2435,5122],['Fintech companies',2379,5154],['NPCI (UPI)',2336,5218],['BCCI',2278,5263],['Internet providers',2203,5213],['Loan sharks',2468,4824],['Party volunteers',2553,4652],['Players',2341,4638],['Retired pensioners',2281,4734],['Social media influencers',2316,4682],['Organised crime units',2545,4431],['State lotteries',2123,3883],['Income Tax Department',3059,4431],['Municipal corporations',3350,4411],['Ministry of Electronics and IT',3293,4250],['State legislatures',3300,4108],['Consumer Protection Authority',3212,3976],['Magistrate courts',3025,4308],['State High Courts',2983,4176],['Supreme Court of India',2903,4028],['Police',2750,4427],['Venture capitalists',2709,4281],['Card game companies',2669,4192],['Turf clubs',2620,4132],['Five-star hotels',2564,4073],['Law firms',2502,4022],['Floating casinos',2444,3979],['Cruise companies',2373,3945],['Casino operators',2309,3918],['Online betting companies',2236,3900],['E-sports organisations',2739,4345]];
+const ROLES=[
+ {id:'op',n:'Primary operators',c:'var(--gain)',d:'They provide real money gaming or betting services, or promote them to the public. High power, high knowledge.',m:['State lotteries','Turf clubs','Online betting companies','Casino operators','Floating casinos']},
+ {id:'reg',n:'Regulators',c:'var(--state)',d:'Regulatory bodies with the highest level of power and knowledge to affect the system.',m:['Supreme Court of India','State High Courts','Magistrate courts']},
+ {id:'inf',n:'Infrastructure',c:'var(--infra)',d:'No direct intent or stake in gambling, but their resources give operators a platform. Facilitating power with no real knowledge of gambling itself.',m:['TV channels','Social media','Media and advertising','Payment gateways','Telecom companies','App stores','Banks','State cricket boards','Fintech companies','NPCI (UPI)','BCCI','Internet providers']},
+ {id:'amp',n:'Influencers',c:'var(--help)',d:'They work for operators for direct financial gain, without real knowledge of the system, but with the power to influence.',m:['Celebrities','Players','Social media influencers']},
+ {id:'bld',n:'Builders',c:'var(--harm)',d:'They help operators build applications using behavioural knowledge, dark UX patterns and data analysis. They hold knowledge but little power in the system.',m:['Game developers','UX designers','Data analysts']},
+ {id:'mit',n:'Mitigators',c:'var(--olive)',d:'At the periphery, acting as helpers for gamblers, our primary stakeholders. Not enough power to change the structural dynamics.',m:['Mental health institutions','Data sharing companies','Schools']}];
+const root=$('#field'),svg=$('svg',root),tip=$('.tip',root),panel=$('.panel',root),chips=$('.ctl',root);
+const cx=2015,cy=4500;const map=(x,y)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)||1,rr=Math.min(300,300*Math.pow(r/1400,.8));return [dx/r*rr,dy/r*rr]};
+[60,120,180,240,300].forEach((r,i)=>{el('circle',{class:'ring',r},svg)});
+el('line',{class:'ax',x1:-310,x2:310,y1:0,y2:0},svg);el('line',{class:'ax',x1:0,x2:0,y1:-310,y2:310},svg);
+[['HIGH KNOWLEDGE',6,-300,'start'],['LOW KNOWLEDGE',6,306,'start'],['LOW POWER',-310,-8,'start'],['HIGH POWER',310,-8,'end']].forEach(([t,x,y,a])=>{const e=el('text',{class:'axl',x,y,'text-anchor':a},svg);e.textContent=t});
+const roleOf=n=>ROLES.find(r=>r.m.includes(n));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const dots=D.map(([n,x,y])=>{const r=roleOf(n);const c=el('circle',{class:'dot',r:r?7:5.5,fill:r?r.c:'color-mix(in srgb,var(--ink) 45%,transparent)',tabindex:0,role:'img','aria-label':n},svg);
+ const [px,py]=map(x,y),a=rnd()*Math.PI*2,rr=40+rnd()*250;c._m=[px,py];c._s=[Math.cos(a)*rr,Math.sin(a)*rr];c._n=n;c._r=r;
+ const tipOn=()=>{const b=svg.getBoundingClientRect(),vb=660,s=b.width/vb,[tx,ty]=c._cur;tip.style.left=(tx+330)*s+'px';tip.style.top=(ty+330)*s+'px';tip.textContent=n+(r?` · ${r.n}`:'');tip.classList.add('on')};
+ c.addEventListener('mouseenter',tipOn);c.addEventListener('focus',tipOn);c.addEventListener('mouseleave',()=>tip.classList.remove('on'));c.addEventListener('blur',()=>tip.classList.remove('on'));
+ c.addEventListener('click',()=>{if(r)pick(r)});return c});
+const place=v=>{root.classList.toggle('scatter',v==='scatter');dots.forEach(c=>{const p=v==='scatter'?c._s:c._m;c._cur=p;c.style.transform=`translate(${p[0]}px,${p[1]}px)`})};
+const pick=r=>{press($$('.chip',chips),r?$(`[data-r="${r.id}"]`,chips):null);dots.forEach(c=>c.classList.toggle('dim',!!r&&c._r!==r));
+ panel.innerHTML=r?`<span class="k">${r.m.length} actors</span><h4>${r.n}</h4><p>${r.d}</p><p class="who">${r.m.join(', ')}</p>`:`<span class="k">${D.length} actors</span><h4>Power and knowledge</h4><p>Each dot is an actor in India's gambling ecosystem, placed by how much power it holds over the system and how much it knows about it.</p><p class="who">Pick a role, or hover a dot.</p>`};
+ROLES.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.r=r.id;b.setAttribute('aria-pressed','false');b.innerHTML=`<i style="background:${r.c}"></i>${r.n}`;b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?null:r);chips.appendChild(b)});
+const seg=$$('.seg button',root.parentElement);seg.forEach(b=>b.onclick=()=>{press(seg,b);place(b.dataset.v)});
+place('scatter');pick(null);
+onView(root,()=>{setTimeout(()=>{place('map');press(seg,seg[1]);setTimeout(()=>pick(ROLES[2]),reduce?0:1300)},reduce?0:500)},{threshold:.4});
+}
+
+/* ---------- gain and loss ---------- */
+{
+const root=$('#gl'),svg=$('svg',root),who=$('.who',root);
+const ARMS={pg:[-90,'Psychological gain'],cg:[-30,'Credibility gain'],fl:[30,'Financial loss'],pl:[90,'Psychological loss'],cl:[150,'Credibility loss'],fg:[210,'Financial gain']};
+const P=(a,r)=>[Math.cos(a*Math.PI/180)*r,Math.sin(a*Math.PI/180)*r];
+// star outline: six rounded arms
+let d='';const ang=Object.values(ARMS).map(a=>a[0]);
+ang.forEach((a,i)=>{const L=175,w=26;const [ex,ey]=P(a,L);const [nx,ny]=P(a+90,w);const [ix,iy]=P(a+30,w/Math.sin(Math.PI/6)*0.55);
+ d+=`${i?'L':'M'}${(ex-nx).toFixed(1)},${(ey-ny).toFixed(1)} A${w},${w} 0 0 1 ${(ex+nx).toFixed(1)},${(ey+ny).toFixed(1)} L${ix.toFixed(1)},${iy.toFixed(1)} `});
+el('path',{class:'arm',d:d+'Z'},svg);
+for(const [k,[a,t]] of Object.entries(ARMS)){const [x,y]=P(a,222);const tx=el('text',{class:'lab',x,y:y+4},svg);tx.textContent=t}
+const G=[
+ {n:'Gamblers',c:'var(--state)',d:'Suffer financial as well as psychological loss.',p:['fl','pl']},
+ {n:'Gambling operators',c:'var(--gain)',d:'Gain financially, as collectives, through the money gamblers lose.',p:['fg']},
+ {n:'Facilitators',c:'var(--harm)',d:'Analysts, designers and developers gain money at the cost of their credibility.',p:['fg','cl']},
+ {n:'Infrastructure providers',c:'var(--help)',d:'No direct engagement with gambling, yet they gain financially.',p:['fg']},
+ {n:'Mitigators and regulators',c:'var(--infra)',d:'Gain credibility through policies and counselling.',p:['cg']}];
+const off={'Gambling operators':0,'Facilitators':16,'Infrastructure providers':-16};
+const flows=G.map(g=>{const [a1]=ARMS[g.p[0]];const o=off[g.n]||0;let dd;
+ if(g.p.length===2){const [a2]=ARMS[g.p[1]];const [x1,y1]=P(a1,160),[x2,y2]=P(a2,160);const [q1,q2]=P((a1+a2)/2,18);dd=`M${x1},${y1} Q${q1},${q2} ${x2},${y2}`}
+ else{const [x1,y1]=P(a1,160),[x0,y0]=P(a1,40);const [nx,ny]=P(a1+90,o);dd=`M${x0+nx},${y0+ny} L${x1+nx},${y1+ny}`}
+ const f=el('path',{class:'flow',d:dd,stroke:g.c},svg);const L=f.getTotalLength();f.style.strokeDasharray=L;f.style.strokeDashoffset=L;f._L=L;return f});
+const btns=G.map((g,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',g.c);b.setAttribute('aria-pressed','false');b.innerHTML=`<b>${g.n}</b>${g.d}`;
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';press(btns,on?null:b);flows.forEach((f,j)=>f.classList.toggle('dim',!on&&j!==i))};who.appendChild(b);return b});
+onView(root,()=>flows.forEach((f,i)=>{f.style.transition=reduce?'none':`stroke-dashoffset 1.2s ${.25*i}s cubic-bezier(.2,.7,.2,1),opacity .4s`;f.style.strokeDashoffset=0}),{threshold:.4});
+}
+
+/* ---------- structure network ---------- */
+{
+const root=$('#net'),svg=$('svg',root),panel=$('.panel',root);
+const N={R:['Regulators',310,50],S:['Service providers',110,150],P:['Gambling operators',470,180],M:['Mediums',560,320],G:['Gamblers',80,330],F:['Financiers',260,420],I:['Influencers',440,430]};
+const L=[['S','G','en'],['S','P','en'],['F','P','en'],['F','G','en'],['M','I','en'],['M','P','en'],['R','P','tg'],['R','S','tg'],['R','F','tg'],['P','G','tg'],['I','G','tg'],['M','G','tg'],['G','P','fb'],['I','P','fb'],['M','P','fb']];
+const INFO={R:[['1.6B','visits to illegal sites in 3 months, despite blocking'],['VPN','usage, URL switching and direct messaging are how users bypass blocks'],['7,800','illegal websites blocked by the government']],
+ S:[['WhatsApp + Telegram','used extensively by illegal operators to promote their businesses'],['Direct','access is the largest user channel, ahead of referral, search and social media']],
+ P:[['$5.0B','India online gambling revenue in 2024, expected to reach $10.8B by 2030'],['Fastest','growth is in sports betting, the most lucrative segment'],['20–50%','of revenue spent on marketing by operators globally']],
+ M:[['75%+','of influencer-led ads in 2025 were related to betting'],['42.8M','visits to illegal betting sites driven by social media in just 3 months'],['Live sports','is where marketing concentrates']],
+ G:[['40%','of internet users in India engage with gambling'],['4 sectors','sports betting, casino games, fantasy sports and lotteries'],['₹10–500','is the range of most bets: micro bets, placed often']],
+ F:[['₹2,500 cr','flows monthly through mule accounts, ~90% escaping enforcement'],['~10%','of revenue of major payment aggregators comes from gambling'],['658+','offshore entities non-compliant with GST']],
+ I:[['Affiliates','5,000+ affiliates and surrogate branding after the ban'],['Celebrities','endorse through ads and reels, and micro-influencers on YouTube and Discord follow']]};
+const pos=k=>[N[k][1],N[k][2]];
+const lines=L.map(([a,b,t],i)=>{const [x1,y1]=pos(a),[x2,y2]=pos(b);const bend=t==='fb'?40:t==='tg'?-18:0;const mx=(x1+x2)/2-(y2-y1)/Math.hypot(x2-x1,y2-y1)*bend,my=(y1+y2)/2+(x2-x1)/Math.hypot(x2-x1,y2-y1)*bend;
+ return {a,b,e:el('path',{class:'lk '+t,d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`},svg)}});
+const nodes={};for(const k in N){const [n,x,y]=N[k];const g=el('g',{class:'nd',tabindex:0,role:'button','aria-label':n},svg);const w=n.length*7.6+26;el('rect',{x:x-w/2,y:y-17,width:w,height:34,rx:17},g);const t=el('text',{x,y},g);t.textContent=n;nodes[k]=g;
+ const go=()=>sel(k);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+const sel=k=>{for(const j in nodes)nodes[j].classList.toggle('on',j===k);lines.forEach(l=>l.e.classList.toggle('dim',l.a!==k&&l.b!==k));
+ const ln=lines.filter(l=>l.a===k||l.b===k).map(l=>N[l.a===k?l.b:l.a][0]);
+ panel.innerHTML=`<span class="k">Linked to ${ln.length}: ${[...new Set(ln)].join(', ')}</span><h4>${N[k][0]}</h4><ul>${INFO[k].map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('')}</ul>`};
+sel('F');
+}
+
+/* ---------- gamblification radar ---------- */
+{
+const DIM=[
+ {n:'Representation',d:'The use of language, imagery, audio and emotional framing to make gambling feel exciting, aspirational and skill-based.',ax:['Language','Imagery','Audio','Valence','Marketing value'],s:[.72,.78,.86,.86,.62],o:[.92,.8,.45,.86,.28],
+  notes:[['s','Betting is culturally embedded in cricket fandom, through commentary, match analysis and fan discourse'],['o','Fantasy sports framed as skill-based decision making'],['o','Betting presented as exciting through graphics, sound and a high energy casino experience']]},
+ {n:'Gratification',d:'Gamblification exploits a range of motivations in order to appeal to individuals.',ax:['Chance to win','Dream of jackpot','Social reward','Intellectual challenge','Mood change'],s:[.42,.38,.88,.84,.88],o:[.9,.78,.5,.42,.86],
+  notes:[['s','Social status within a peer group is tied to prediction accuracy'],['s','A high risk, high reward environment'],['o','Framed as a shortcut to success through quick wins and higher payouts']]},
+ {n:'Interaction',d:'The specific user actions and system responses that enable participation in a gambling-like experience.',ax:['User interaction','Gambling fidelity','Gambling primacy','Engagement','Monetisation'],s:[.9,.9,.38,.86,.62],o:[.9,.9,.95,.42,.9],
+  notes:[['o','Welcome bonuses, cashbacks and rewards act as entry hooks'],['o','Payment via spoofed UPI IDs, cryptocurrency and e-wallets'],['s','WhatsApp groups with bookies operate as real time information channels']]},
+ {n:'Mechanism',d:'Stake, staking type, an uncertain outcome and a reward system.',ax:['Stake type','Staking condition','Reward pool','Reward type','Event format'],s:[.92,.84,.62,.92,.92],o:[.92,.86,.96,.9,.92],
+  notes:[['s','High liquidity IPL matches allow lakhs per bet, while niche events have lower caps'],['s','The stakes are not just financial but social: community reputation and credibility'],['s','Fixed odds and exchange models: the winner takes the loser’s stake minus commission']]},
+ {n:'Ethics',d:'The potential for negative consequences, and addictive or habit forming qualities.',ax:['Trust','Impact','Exploitation','Potential for harm','User protection'],s:[.34,.22,.86,.84,.3],o:[.3,.12,.86,.86,.2],
+  notes:[['o','Platforms now use self-exclusion tools and mandatory warnings as responsible gambling'],['o','No spending limits, tracking, or recourse'],['s','Addiction related to cricket gambling has not been tracked or studied']]}];
+const root=$('#rad'),svg=$('svg',root),tabs=$('#radtabs'),def=$('.def',root),notes=$('.notes',root);const R=130;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [Math.cos(a)*R*v,Math.sin(a)*R*v]};
+[.25,.5,.75,1].forEach(v=>el('path',{class:'web',d:'M'+[0,1,2,3,4].map(i=>pt(i,v).join(',')).join('L')+'Z'},svg));
+[0,1,2,3,4].forEach(i=>el('line',{class:'web',x1:0,y1:0,x2:pt(i,1)[0],y2:pt(i,1)[1]},svg));
+const labs=[0,1,2,3,4].map(i=>{const [x,y]=pt(i,1.18);return el('text',{class:'axt',x,y:y+4,'text-anchor':Math.abs(x)<10?'middle':x>0?'start':'end'},svg)});
+const p1=el('path',{class:'poly p1'},svg),p2=el('path',{class:'poly p2'},svg);
+const shape=v=>'M'+v.map((x,i)=>pt(i,x).map(n=>n.toFixed(1)).join(',')).join('L')+'Z';
+p1.setAttribute('d',shape([.05,.05,.05,.05,.05]));p2.setAttribute('d',shape([.05,.05,.05,.05,.05]));
+const go=(i,b)=>{const D=DIM[i];press($$('button',tabs),b);$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',x===b));labs.forEach((t,j)=>t.textContent=D.ax[j]);p1.setAttribute('d',shape(D.s));p2.setAttribute('d',shape(D.o));def.textContent=D.d;
+ notes.innerHTML=D.notes.map(([w,t])=>`<li style="--c:var(${w==='s'?'--state':'--harm'})">${t}</li>`).join('')};
+DIM.forEach((D,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','tab');b.textContent=D.n;b.onclick=()=>go(i,b);tabs.appendChild(b)});
+const first=$('button',tabs);labs.forEach((t,j)=>t.textContent=DIM[0].ax[j]);def.textContent=DIM[0].d;
+onView(root,()=>go(0,first),{threshold:.4});
+}
+
+/* ---------- heuristics ---------- */
+{
+const H=[['Social proof','Mirroring the actions of others to display correct behaviour',['Inflated figures of wins','Incentivising testimonials'],['inf']],
+ ['Affect','Relying on emotional state rather than rational analysis',['Excitement over analysis'],['inf','plat']],
+ ['Availability','Reliance on easily recalled examples to make decisions',['Overestimate wins','Losses never shown'],['soc']],
+ ['Representativeness','Resemblance to an existing mental prototype or stereotype',['Viral misinformation','Algorithmic content creation'],['soc','plat']],
+ ['Sunk cost fallacy','Continuing engagement based on past investment',['Normalise chasing losses'],['plat']],
+ ['Loss aversion','The pain of losing is twice the pleasure of winning',['Risk more to avoid losses'],['plat']]];
+const A=[['all','Everyone'],['inf','Influencers'],['soc','Social media'],['plat','Gambling platforms']];
+const box=$('#heu'),tabs=$('#heutabs');
+box.innerHTML=H.map(h=>`<div class="h" data-a="${h[3].join(' ')}"><b>${h[0]}</b><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const bs=A.map(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',k==='all');
+ b.onclick=()=>{press(bs,b);$$('.h',box).forEach(h=>{const on=k==='all'||h.dataset.a.split(' ').includes(k);h.classList.toggle('dim',!on);h.classList.toggle('on',on&&k!=='all')})};tabs.appendChild(b);return b});
+}
+
+/* ---------- helix ---------- */
+{
+const L=[
+ {l:'The view from inside',h:'It feels like a portal, not a spiral',c:['Each bet seems like a smart move to recover or improve.','Losses feel temporary.','Wins and near misses reinforce the belief that success is close.']},
+ {l:'Events and trends',h:'What anyone can see',c:['Rise of celebrity endorsement in ads and reels','Telegram groups selling prediction tips','Operators using "stock trading" or IPO apps to find victims','Rise in UPI and crypto deposits','From public apps to closed-loop social gambling','Shutdown of Dream11 and other real money games']},
+ {l:'Underlying causes',h:'What keeps producing those events',c:['PROGA 2025 bans all real money games','AI-driven automation makes mirror sites easy to generate','Inconsistent enforcement against offshore platforms','Influencer and dark web marketing impossible to regulate centrally','Manipulative algorithms and bots that give a sense of skill','Erosion of friction: the ban pushed people to frictionless platforms']},
+ {l:'Worldview and values',h:'What people believe about it',c:['States and the Centre should regulate, not prohibit','Gamblers see themselves as monetising knowledge, not betting on luck','No clear line between a game of skill and a game of chance','The common man cannot regulate the dopamine loops of modern tech','Operators believe in finding loopholes in regulation']},
+ {l:'Deep myths',h:'What sits at the bottom',c:['Predicting things right is a sign of knowledge','I can afford small losses and take small risks','It can lead to overnight success','A community of 50,000 other gamblers feels like security','I will hide it, in fear of being shamed']}];
+const Q=[['"Each match, each bet feels like another rotation where they can improve their timing."'],['"Losses are not seen as setbacks but as steps within the same loop."'],['"I know how this goes. It won’t get out of hand."'],['From the front, the circle looks flat and open, like something you can exit at any point.'],['The more time and money spent, the stronger the urge to continue. Each next bet feels necessary rather than optional.']];
+const root=$('#hx'),svg=$('svg',root),lay=$('.side.l .layer',root),h4=$('.side.l h4',root),cards=$('.side.l .cards',root),qs=$('.side.r .cards',root),bars=$$('.meter s',root);
+if(reduce){root.querySelector('.stick').innerHTML=L.map(x=>`<div class="side"><span class="layer">${x.l}</span><h4>${x.h}</h4><div class="cards">${x.c.map(c=>`<div>${esc(c)}</div>`).join('')}</div></div>`).join('');}
+else{
+const turns=7,H=600,A=78;const back=[],front=[];
+for(let i=0;i<turns*2;i++){const seg=[];const half=i%2;for(let j=0;j<=24;j++){const t=(i+j/24)*Math.PI;const x=A*Math.cos(t),y=(i+j/24)/(turns*2)*H;seg.push([x,y])}(half?back:front).push(seg)}
+const g=el('g',{},svg);
+const mk=(segs,cls)=>segs.map(s=>el('path',{class:'strand '+cls,d:'M'+s.map(p=>p.map(n=>n.toFixed(1)).join(',')).join('L')},g));
+mk(back,'b');const fr=mk(front,'f');
+const fig=el('circle',{r:10,fill:'var(--ink)'},svg);
+const top=el('ellipse',{cx:0,cy:0,rx:A,ry:16,fill:'none',stroke:'var(--ink)','stroke-width':1.5,'stroke-opacity':.4},svg);
+let cur=-1;
+const set=i=>{if(i===cur)return;cur=i;const x=L[i];lay.textContent=x.l;h4.textContent=x.h;cards.innerHTML=x.c.map(c=>`<div>${esc(c)}</div>`).join('');qs.innerHTML=`<div>${esc(Q[i][0])}</div>`};
+const tick=()=>{const r=root.getBoundingClientRect(),span=r.height-innerHeight*.85;let p=Math.min(1,Math.max(0,-r.top/span));
+ const squash=Math.min(1,p/0.12);g.setAttribute('transform',`scale(1,${(0.04+0.96*squash).toFixed(3)})`);top.style.opacity=1-squash;
+ const t=p*turns*2*Math.PI,yy=p*H*(0.04+0.96*squash);fig.setAttribute('cx',(A*Math.cos(t)).toFixed(1));fig.setAttribute('cy',yy.toFixed(1));
+ fr.forEach((f,i)=>f.style.opacity=(i/fr.length)<p+.05?1:.35);
+ const i=Math.min(4,Math.floor(p*5));bars.forEach((b,j)=>b.style.transform=`scaleX(${Math.min(1,Math.max(0,p*5-j))})`);set(i)};
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+}
+}
+
+/* ---------- regulation ---------- */
+{
+const rev=$('#rev'),mig=$('#mig'),rat=$('#rat'),seg=$$('#progaSeg button');
+const C=[['Value','var(--harm)','Target attractiveness',['Number of games, website reliability, bonuses'],['"Game of skill" framing, engagement with live sports, high cash prizes for a low entry fee'],['Casino, IPL carnival and a variety of games. No domestic product competing']],
+ ['Visibility','var(--harm)','Target attractiveness',['Referring domains, organic keywords'],['Dream11 absorbed cricket betting attention. A smaller offshore affiliate network'],['66% direct traffic, 5,000+ affiliates, surrogate branding, Telegram APK shares']],
+ ['Accessibility','var(--harm)','Target attractiveness',['Payment options'],['Easily downloadable, UPI, easy transactions'],['More accessible than domestic products. Full anonymity, no bank traceability']],
+ ['Formal','var(--state)','Capable guardian',['Law enforcement, ID verification and KYC'],['180 to 200 million regular users on Dream11 and MPL, KYC linked'],['50 million+ users on offshore sites. No consumer protection, no KYC. Habits unchanged']],
+ ['Informal','var(--state)','Capable guardian',['Review platforms, blacklists'],['Vernacular warnings for domestic products'],['Zero provision for warnings or blacklists. No review system']],
+ ['Technological','var(--state)','Capable guardian',['VPN detection, blocking systems'],['Partial geographic blocking, blocking transactions by merchant category code'],['URL blocking ineffective. App store blocks ineffective']]];
+rat.innerHTML=`<div class="grp">Presence of a suitable target</div><div class="grp">Absence of a capable guardian</div>`+C.map(c=>`<div class="c" style="--c:${c[1]}"><b>${c[0]}</b><span class="k">${c[3][0]}</span><p data-pre="${esc(c[4][0])}" data-post="${esc(c[5][0])}"></p></div>`).join('');
+const dots=[];let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<46;i++){const d=document.createElement('i');d._a=[4+rnd()*40,22+rnd()*70];d._b=[56+rnd()*40,22+rnd()*70];mig.appendChild(d);dots.push(d)}
+const set=v=>{press(seg,seg.find(b=>b.dataset.v===v));rev.classList.toggle('pre',v==='pre');dots.forEach((d,i)=>{const p=v==='pre'||i%9===0?d._a:d._b;d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.transitionDelay=(reduce?0:i*18)+'ms'});
+ $$('p',rat).forEach(p=>p.textContent=p.dataset[v])};
+seg.forEach(b=>b.onclick=()=>set(b.dataset.v));set('pre');
+onView(mig,()=>setTimeout(()=>set('post'),reduce?0:500),{threshold:.6});
+}
+
+/* ---------- gaps: loop ---------- */
+{
+const S=['About to start','Beginner','Professional','Addicted','Realises it is a problem','Asks for help','Trying to recover','Recovered','Relapses','Loop starts again'];
+const svg=$('#loop svg');const R=165;
+const pos=i=>{const a=-Math.PI/2+i*2*Math.PI/S.length;return [Math.cos(a)*R,Math.sin(a)*R]};
+el('circle',{r:R,fill:'none',stroke:'var(--line)','stroke-width':10},svg);
+const arc=el('circle',{r:R,fill:'none',stroke:'var(--harm)','stroke-width':10,'stroke-linecap':'round',transform:'rotate(-90)'},svg);const C=2*Math.PI*R;arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
+S.forEach((n,i)=>{const [x,y]=pos(i);const help=i===5;el('circle',{cx:x,cy:y,r:help?9:7,fill:help?'var(--infra)':'var(--card)',stroke:'var(--ink)','stroke-width':1.2},svg);
+ const [lx,ly]=[x*1.25,y*1.22];const t=el('text',{class:'st',x:lx,y:ly+4,'text-anchor':Math.abs(lx)<20?'middle':lx>0?'start':'end'},svg);t.textContent=n});
+const mid=el('text',{x:0,y:-6,'text-anchor':'middle','font-family':'Instrument Serif','font-size':34},svg);mid.textContent='1 in 5';
+const sub=el('text',{x:0,y:20,'text-anchor':'middle','font-size':12,fill:'var(--soft)'},svg);sub.textContent='people with a gambling addiction seeks help';
+onView(svg,()=>{arc.style.transition=reduce?'none':'stroke-dashoffset 3.2s cubic-bezier(.4,0,.2,1)';arc.style.strokeDashoffset=0},{threshold:.5});
+}
+
+/* ---------- gaps: impact x urgency ---------- */
+{
+const P={1:['Affiliate marketing influences users through ungoverned content creators: offshore platforms move to social media, which targets local influencers, unnoticed by authorities.','Government-initiated content through micro-influencers on the ramifications of gambling',['Social media']],
+ 2:['Users are uninformed and get scammed in an unregulated market with no consumer protection or recourse.','A localised review platform that also tells users what to watch out for offshore, with auto-flagging tools',['Lack of review platforms']],
+ 3:['People with a gambling addiction cannot communicate and ask for help, for lack of trusted services and platforms.','Peer support networks and region-based recovery groups',['Stigma','Lack of peer support']],
+ 4:['Users go down a rabbit hole of unmoderated gambling without being aware of it.','Indexing user behaviour on gaming apps for harm assessment',['Addiction','No monitoring']],
+ 5:['Betting platforms use UX dark patterns in their interfaces.','A mandatory UX design framework of principles and guidelines for betting platforms',['Dark patterns']],
+ 6:['URL blocking is ineffective because of cloned websites.','An AI clone detection engine, with a browser plugin or built-in warning system',['Site mirroring','Cloning']],
+ 7:['Cognitive behavioural and motivational therapy have no proper data, or any Indian gambler as a subject.','Better tangible instruments for patients, such as workbooks, journals and guides',['Therapy']],
+ 8:['Players are deceived by design strategies that give a false sense of control.','Transparency in the system, and intentional gambling products that show the luck factor',['Confirmation bias']],
+ 9:['No KYC and no traceability on offshore betting platforms.','A universal identification mandate for all online platforms',['Traceability']]};
+const POS={1:[.93,.88],2:[.27,.7],3:[.77,.39],4:[.58,.66],5:[.77,.72],6:[.26,.22],7:[.6,.38],8:[.44,.88],9:[.59,.85]};
+const root=$('#grid'),svg=$('svg',root),card=$('.card2',root);
+const X=v=>50+v*440,Y=v=>330-v*300;
+[[0,.5],[.5,.5],[0,0],[.5,0]].forEach(([a,b])=>el('rect',{class:'q',x:X(a)+4,y:Y(b+.5)+4,width:212,height:142,rx:14},svg));
+el('line',{x1:40,y1:340,x2:500,y2:340,stroke:'var(--ink)'},svg);el('line',{x1:40,y1:340,x2:40,y2:20,stroke:'var(--ink)'},svg);
+const a=el('text',{class:'ql',x:270,y:368,'text-anchor':'middle'},svg);a.textContent='Urgency →';const b=el('text',{class:'ql',x:-180,y:24,transform:'rotate(-90)','text-anchor':'middle'},svg);b.textContent='Impact →';
+const pts={};for(const k in POS){const g=el('g',{class:'pt',tabindex:0,role:'button','aria-label':'Intervention '+k},svg);el('circle',{r:17},g);const t=el('text',{},g);t.textContent='In.'+k;
+ g.style.transform=`translate(${X(.5)}px,${Y(.5)}px)`;g.style.opacity=0;pts[k]=g;const go=()=>sel(k);g.addEventListener('click',go);g.addEventListener('mouseenter',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+const sel=k=>{for(const j in pts)pts[j].classList.toggle('on',j==k);const [p,i,t]=P[k];
+ card.innerHTML=`<span class="k">P${k} · pain point</span><div class="pp">${p}</div><div>${t.map(x=>`<span class="tg">${x}</span>`).join('')}</div><span class="k" style="margin-top:10px">In.${k} · intervention</span><div class="ii">${i}</div>${k==1?'<p class="note" style="margin:12px 0 0">Highest impact and urgency. This became the campaign.</p>':''}`};
+const spread=()=>{Object.entries(POS).forEach(([k,[u,m]],i)=>{const g=pts[k];g.style.transitionDelay=(reduce?0:i*70)+'ms';g.style.transform=`translate(${X(u)}px,${Y(m)}px)`;g.style.opacity=1})};
+sel(1);onView(root,spread,{threshold:.4});
+}
+
+/* ---------- intervention ---------- */
+onView($('#ipl'),()=>$('#ipl').classList.add('in'),{threshold:.6});
+$$('.poster').forEach(p=>{const t=()=>{p.classList.toggle('flip');p.setAttribute('aria-pressed',p.classList.contains('flip'))};p.addEventListener('click',t);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+}
+</script>
 </body>
 </html>
