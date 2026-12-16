@@ -38,3 +38,22 @@ strong.hl{font-weight:600;color:var(--ink);border-radius:2px;
 .hl-on strong.hl:not(.in){background-size:0 .42em}
 strong.hl:hover{background-size:100% 100%;transition-duration:.3s;transition-delay:0s}
 @media(prefers-reduced-motion:reduce){strong.hl,.toc .toc-ind{transition:none}}
+
+/* Per-project palettes. Each case study keeps its own 2-3 colours for screen
+   backgrounds, visuals and data viz, in place of the site's olive, lime and beige.
+   --olive  deep accent: labels, chart marks, outlines
+   --lime   bright accent: fills, highlights, active states
+   --paper / --paper2  tinted backgrounds behind screens and visuals */
+:root[data-case=imobile]{--olive:#a2341f;--lime:#ffb57f;--paper:#fdf1e8;--paper2:#fbe6d8;--hm1:#fdeee3;--hm5:#a2341f}
+:root[data-case=trinetra]{--olive:#1d5b8c;--lime:#8ed4ea;--paper:#ebf3f9;--paper2:#dfecf5}
+:root[data-case=gambling]{--olive:#6f2a63;--lime:#f3c25a;--paper:#f8eff5;--paper2:#f2e5ee}
+:root[data-case=teerth]{--olive:#40437d;--lime:#dcc394;--paper:#eff1f9;--paper2:#e5e9f6}
+:root[data-case=imobile][data-theme=dark]{--olive:#f49a6a;--lime:#d9642c;--paper:#2a1e18;--paper2:#32221a;--hm1:#2a1e18;--hm5:#f49a6a}
+:root[data-case=trinetra][data-theme=dark]{--olive:#82bfe8;--lime:#2f93b4;--paper:#16212b;--paper2:#1a2834}
+:root[data-case=gambling][data-theme=dark]{--olive:#dc9fcf;--lime:#b88a2c;--paper:#251a23;--paper2:#2d1f2a}
+:root[data-case=teerth][data-theme=dark]{--olive:#a9b3e6;--lime:#a8865a;--paper:#1c1f2e;--paper2:#21253a}
+@media(prefers-color-scheme:dark){
+:root[data-case=imobile]:not([data-theme=light]){--olive:#f49a6a;--lime:#d9642c;--paper:#2a1e18;--paper2:#32221a;--hm1:#2a1e18;--hm5:#f49a6a}
+:root[data-case=trinetra]:not([data-theme=light]){--olive:#82bfe8;--lime:#2f93b4;--paper:#16212b;--paper2:#1a2834}
+:root[data-case=gambling]:not([data-theme=light]){--olive:#dc9fcf;--lime:#b88a2c;--paper:#251a23;--paper2:#2d1f2a}
+:root[data-case=teerth]:not([data-theme=light]){--olive:#a9b3e6;--lime:#a8865a;--paper:#1c1f2e;--paper2:#21253a}}

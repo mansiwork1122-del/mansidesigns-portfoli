@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-case="imobile">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -251,10 +251,10 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 .scr{position:relative}
 .scr img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
 .hs{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:8px}
-.show .hs{box-shadow:0 0 0 2px rgba(124,123,34,.9);background:rgba(198,239,90,.18)}
+.show .hs{box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 90%,transparent);background:color-mix(in srgb,var(--lime) 18%,transparent)}
 .show .hs.main{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(124,123,34,.9)}50%{box-shadow:0 0 0 5px rgba(198,239,90,.9)}}
-.flash .hs{background:rgba(198,239,90,.35);box-shadow:0 0 0 2px #7c7b22}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--olive) 90%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 90%,transparent)}}
+.flash .hs{background:color-mix(in srgb,var(--lime) 35%,transparent);box-shadow:0 0 0 2px var(--olive)}
 .toast{position:absolute;left:10px;right:10px;bottom:12px;background:#161616;color:#fff;font:13px/1.45 var(--sans);padding:10px 12px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:3}
 .toast.on{opacity:1;transform:none}
 .more{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(22,22,22,.82);color:#fff;font:12px var(--mono);padding:4px 10px;border-radius:999px;pointer-events:none;transition:opacity .2s;z-index:2}

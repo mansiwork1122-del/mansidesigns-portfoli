@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-case="trinetra">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,8 +79,8 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 .proto .scr img{transition:opacity .35s var(--ease)}
 .proto .scr img.out{opacity:0}
 .hs{position:absolute;border:0;background:transparent;border-radius:10px;cursor:pointer;padding:0}
-.proto.show .hs{box-shadow:0 0 0 2px var(--lime),0 0 0 6px rgba(198,239,90,.25);animation:pulse 1.8s var(--ease) infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 2px var(--lime),0 0 0 12px rgba(198,239,90,0)}}
+.proto.show .hs{box-shadow:0 0 0 2px var(--lime),0 0 0 6px color-mix(in srgb,var(--lime) 25%,transparent);animation:pulse 1.8s var(--ease) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--lime),0 0 0 12px color-mix(in srgb,var(--lime) 0%,transparent)}}
 .side{display:grid;gap:12px}
 .side h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:0}
 .side p{margin:0;font-size:15px}
