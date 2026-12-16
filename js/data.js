@@ -35,7 +35,7 @@ window.SITE = {
       title: "Mapping the gambling ecosystem of India",
       short: "How prohibition pushed players offshore, why the illusion of control keeps them there, and where a campaign could reach people first.",
       tags: ["Systemic design", "Research", "Policy"],
-      year: "2024",
+      year: "2025",
       colour: "#e5dcff",
       art: "network",
       image: "assets/thumbs/gambling-ecosystem.webp"
