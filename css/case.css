@@ -1,0 +1,40 @@
+/* Case study pages: shared layer on top of each page's own styles.
+   1. Section links as a sticky bar under the nav (replaces the side rail)
+   2. Content runs the full width of the page margins
+   3. Key phrases marked with a highlighter stroke that draws in on scroll */
+:root{--navh:57px;--barh:46px;--hl:color-mix(in srgb,var(--lime) 60%,transparent)}
+:root[data-theme=dark]{--hl:color-mix(in srgb,var(--lime) 32%,transparent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hl:color-mix(in srgb,var(--lime) 32%,transparent)}}
+html{scroll-padding-top:calc(var(--navh) + var(--barh) + 24px)}
+
+/* layout: one column, full width */
+.body{display:block;padding:0 0 80px}
+main p,ul.tick,.review li{max-width:84ch}
+main h2{max-width:28em}
+
+/* sticky section bar */
+.toc{position:sticky;top:var(--navh);z-index:15;display:flex!important;align-items:stretch;gap:2px;margin:56px 0 48px;padding:0;height:var(--barh);
+ list-style:none;font-size:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;counter-reset:t;
+ /* paints the bar's background and bottom rule edge to edge, past the page margins */
+ border-image:linear-gradient(to top,var(--line) 1px,var(--bg) 1px) fill 0/0/0 100vmax}
+.toc::-webkit-scrollbar{display:none}
+.toc li{flex:none;display:flex}
+.toc a{display:flex;align-items:center;white-space:nowrap;padding:0 12px;border:0!important;line-height:1;color:var(--soft);text-decoration:none;transition:color .25s}
+.toc li:first-child a{padding-left:0}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px;border-radius:4px}
+.toc .toc-ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--olive);border-radius:2px 2px 0 0;opacity:0;pointer-events:none;
+ transition:transform .45s var(--ease),width .45s var(--ease),opacity .2s}
+.toc::after{content:"";position:sticky;right:0;flex:none;width:56px;margin-left:-56px;pointer-events:none;opacity:0;transition:opacity .2s;
+ background:linear-gradient(90deg,transparent,var(--bg) 70%)}
+.toc.fade-r::after{opacity:1}
+@media(max-width:600px){.toc{margin:40px 0 36px;font-size:13.5px}.toc a{padding:0 10px}}
+
+/* highlighted key phrases */
+strong.hl{font-weight:600;color:var(--ink);border-radius:2px;
+ background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 92%/100% .42em;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone;
+ transition:background-size .8s var(--ease) var(--d,0s)}
+.hl-on strong.hl:not(.in){background-size:0 .42em}
+strong.hl:hover{background-size:100% 100%;transition-duration:.3s;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){strong.hl,.toc .toc-ind{transition:none}}

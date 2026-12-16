@@ -105,6 +105,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 .tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
 .tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
+<link rel="stylesheet" href="../css/case.css">
 </head>
 <body>
 <header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
@@ -136,14 +137,14 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="brief">
 <span class="k">The brief</span>
 <h2>One captain, fifty volunteers, and a crowd she can't see over</h2>
-<p>Our track gave us Priya, a 34-year-old NGO coordinator working as a volunteer captain at Kumbh. She manages fifty volunteers on the ground, has to stay mobile, and can't sit at a desk. Her worry, in the brief's words: "I can't be everywhere. What if someone needs help and I don't know?"</p>
-<p>The brief split her job into three problems, each with its own constraints.</p>
+<p>Our track gave us Priya, a 34-year-old NGO coordinator working as a volunteer captain at Kumbh. She <strong class="hl">manages fifty volunteers on the ground</strong>, has to stay mobile, and <strong class="hl">can't sit at a desk</strong>. Her worry, in the brief's words: "I can't be everywhere. What if someone needs help and I don't know?"</p>
+<p>The brief split her job into <strong class="hl">three problems</strong>, each with its own constraints.</p>
 <div class="cards">
-<div class="card"><span class="k">D1</span><b>Knowing where to deploy</b><p>Which tasks are most urgent right now, and who is free? Assigning someone should take under 30 seconds, on a phone, while walking, on a patchy network.</p></div>
-<div class="card"><span class="k">D2</span><b>Seeing the ground reality</b><p>Where crowds are building, where her volunteers are, and where the two don't match, without draining the battery.</p></div>
-<div class="card"><span class="k">D3</span><b>Reporting ground truth</b><p>Telling the command center what cameras miss in under 30 seconds, by photo or voice, even offline.</p></div>
+<div class="card"><span class="k">D1</span><b>Knowing where to deploy</b><p>Which tasks are most urgent right now, and who is free? Assigning someone should take <strong class="hl">under 30 seconds, on a phone, while walking, on a patchy network</strong>.</p></div>
+<div class="card"><span class="k">D2</span><b>Seeing the ground reality</b><p>Where crowds are building, where her volunteers are, and where the two don't match, <strong class="hl">without draining the battery</strong>.</p></div>
+<div class="card"><span class="k">D3</span><b>Reporting ground truth</b><p>Telling the command center what cameras miss in under 30 seconds, by photo or voice, <strong class="hl">even offline</strong>.</p></div>
 </div>
-<p>We started by telling Priya's day as a story, to keep the problem human before it became a list of features.</p>
+<p>We started by <strong class="hl">telling Priya's day as a story</strong>, to keep the problem human before it became a list of features.</p>
 <div class="story">
 <figure><img src="../assets/teerth/story-1.webp" alt="Illustration of Priya, in a blue kurta and orange lanyard, frowning at her phone in a dense crowd of pilgrims" width="540" height="360" loading="lazy"><figcaption>Priya is one of many volunteer captains this year.</figcaption></figure>
 <figure><img src="../assets/teerth/story-2.webp" alt="Illustration of Priya waving and shouting Guys! Over here! Please help! while her volunteers stand far away across the crowd" width="540" height="360" loading="lazy"><figcaption>In a crowd this size, calling for backup means shouting.</figcaption></figure>
@@ -153,9 +154,9 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="system">
 <span class="k">Understanding the system</span>
 <h2>Before the screens, the people and pressures around her</h2>
-<p>The first brainstorm, which I was part of, was about the system Priya works inside rather than the app. We listed everyone a volunteer captain deals with, from the command center and lost and found to sanitation workers, cattle owners and the NDRF, and sorted them by how closely they touch her work.</p>
+<p>The first brainstorm, which I was part of, was about <strong class="hl">the system Priya works inside rather than the app</strong>. We listed everyone a volunteer captain deals with, from the command center and lost and found to sanitation workers, cattle owners and the NDRF, and sorted them by how closely they touch her work.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/stakeholders.webp"><img src="../assets/teerth/stakeholders.webp" alt="Stakeholder map in three rings. Primary includes health care, security, command center, lost and found, volunteers and the volunteer captain. Secondary includes NDRF and media houses. Tertiary includes mela authorities and animal shelters." width="1400" height="788" loading="lazy"></div><figcaption>Stakeholders in three rings, with the volunteer captain at the edge of the primary ring.</figcaption></figure>
-<p>Four constraints came out of it and stayed with us to the end:</p>
+<p><strong class="hl">Four constraints</strong> came out of it and stayed with us to the end:</p>
 <ul class="tick">
 <li><b>Anyone should be able to use it.</b> Captains and volunteers may not be comfortable with phones.</li>
 <li><b>Battery has to last a shift.</b> There's nowhere to charge in the middle of a crowd.</li>
@@ -168,7 +169,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="scenarios">
 <span class="k">Scenarios and tasks · my part</span>
 <h2>Turning a day at Kumbh into tasks we could design for</h2>
-<p>Once the empathy map was up, I took on scenario mapping. I wrote out everything that could happen to a captain in a day: a medical emergency at the riverbank, a lost child at a help desk, a gate closed for congestion, a volunteer who's late because of traffic diversions, barricades that need moving. Then I sorted them by when in the day they happen.</p>
+<p>Once the empathy map was up, I took on <strong class="hl">scenario mapping</strong>. I wrote out everything that could happen to a captain in a day: a medical emergency at the riverbank, a lost child at a help desk, a gate closed for congestion, a volunteer who's late because of traffic diversions, barricades that need moving. Then I <strong class="hl">sorted them by when in the day they happen</strong>.</p>
 <div class="day" aria-label="A captain's day, as mapped on the wall">
 <div><b>Start of the day</b><p>Roll call, briefings, who is where</p></div>
 <div><b>Live monitoring and incidents</b><p>Crowd surges, medical help, lost people</p></div>
@@ -176,7 +177,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <div><b>Information and communication</b><p>Command center, other captains, volunteers</p></div>
 <div><b>End of shift</b><p>Closing tasks, handover, reports</p></div>
 </div>
-<p>From those scenarios I pulled out the tasks a captain actually performs, and grouped situations that call for the same response. A stampede risk and a closed gate are different events, but both mean "move people to a zone, fast." That grouping is why the app has a handful of task types and not a long menu of incidents. We then ranked the tasks from Priority 1, high frequency, to Priority 4, rare.</p>
+<p>From those scenarios I pulled out the tasks a captain actually performs, and <strong class="hl">grouped situations that call for the same response</strong>. A stampede risk and a closed gate are different events, but both mean "move people to a zone, fast." That grouping is why the app has <strong class="hl">a handful of task types and not a long menu of incidents</strong>. We then ranked the tasks from Priority 1, high frequency, to Priority 4, rare.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/scenarios.webp"><img src="../assets/teerth/scenarios.webp" alt="Two photos of sticky notes on glass. Left: tasks in rows from Priority 1 high frequency to Priority 4 low frequency. Right: scenarios in columns from start of the day to end of shift." width="1200" height="675" loading="lazy"></div><figcaption>Left: tasks ranked by how often they happen. Right: scenarios across a captain's day.</figcaption></figure>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/methods.webp"><img src="../assets/teerth/methods.webp" alt="Five wall boards layered in sequence: stakeholder map, empathy map, scenario mapping, task identification and feature list" width="1400" height="788" loading="lazy"></div><figcaption>The whole chain, from stakeholders to empathy, scenarios, tasks and features. Each board fed the next.</figcaption></figure>
 </section>
@@ -184,9 +185,9 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="priorities">
 <span class="k">Choosing what to build</span>
 <h2>Plotted by impact and how often she'd need it</h2>
-<p>With two days, we couldn't build everything. We put every feature idea on an impact × frequency wall and built from the top: the things Priya would use constantly and that would change her day the most.</p>
+<p>With two days, we couldn't build everything. We put every feature idea on an <strong class="hl">impact × frequency wall</strong> and built from the top: the things Priya would use constantly and that would change her day the most.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/matrix.webp"><img src="../assets/teerth/matrix.webp" alt="Sticky notes on a red board plotted by impact against frequency, with quadrants labelled quick wins, major projects, fill-ins and time wasters" width="1000" height="563" loading="lazy"></div><figcaption>The prioritisation wall. Ideas on it included priority alerts for missing people, AI volunteer selection and crowd prediction for the day.</figcaption></figure>
-<p>That left three goals for the product:</p>
+<p>That left <strong class="hl">three goals</strong> for the product:</p>
 <div class="cards">
 <div class="card"><b>A task system</b><p>Clear, prioritised tasks Priya can hand out and track even at peak crowd.</p></div>
 <div class="card"><b>Live location</b><p>Volunteers, crowd density and critical zones on one map, for fast, safe calls.</p></div>
@@ -197,13 +198,13 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="flows">
 <span class="k">Flows and structure</span>
 <h2>Designing for the moment two zones need help at once</h2>
-<p>The hardest flow wasn't a happy path. It was what happens when a captain runs out of people. We mapped it across three roles: volunteer, volunteer captain and supervisor.</p>
+<p>The hardest flow wasn't a happy path. It was <strong class="hl">what happens when a captain runs out of people</strong>. We mapped it across three roles: volunteer, volunteer captain and supervisor.</p>
 <div class="esc" aria-label="Escalation chain">
 <span>Volunteer reports an issue</span><em>→</em><span>Alerts grouped by zone</span><em>→</em><span>Captain assigns her own people</span><em>→</em><span>Asks the next captain</span><em>→</em><span>Supervisor reallocates across zones</span>
 </div>
-<p>At each step we marked where stress would break things (in yellow) and what the system should do about it (in green). Volunteers send duplicate, messy alerts, so the app asks for structured fields and groups alerts by zone and type. Captains have seconds to judge, so the dashboard shows zone load and suggests safe reassignments. Supervisors get flooded with fragmented requests, so only grouped alerts that failed locally escalate, each with a clear priority.</p>
+<p>At each step we marked where stress would break things (in yellow) and what the system should do about it (in green). Volunteers send duplicate, messy alerts, so the app asks for structured fields and <strong class="hl">groups alerts by zone and type</strong>. Captains have seconds to judge, so the dashboard shows zone load and <strong class="hl">suggests safe reassignments</strong>. Supervisors get flooded with fragmented requests, so <strong class="hl">only grouped alerts that failed locally escalate</strong>, each with a clear priority.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/stress-flow.webp"><img src="../assets/teerth/stress-flow.webp" alt="Flow diagram titled Experience under stress, with swimlanes for volunteer, volunteer captain and supervisor volunteer, yellow notes for pain points and green notes for system responses" width="1200" height="675" loading="lazy"></div><figcaption>Experience under stress. Select to enlarge.</figcaption></figure>
-<p>The information architecture kept the bottom bar to four places, Home, Tasks, Messages and Settings, and pushed depth into task details: zones, priority, the map, assigned volunteers and each volunteer's profile.</p>
+<p>The information architecture kept the bottom bar to <strong class="hl">four places</strong>, Home, Tasks, Messages and Settings, and pushed depth into task details: zones, priority, the map, assigned volunteers and each volunteer's profile.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/ia.webp"><img src="../assets/teerth/ia.webp" alt="Information architecture tree from Home to navigation bar, alerts, new task, daily update, tasks, messages and settings, with task information branching into maps and volunteer profiles" width="1400" height="788" loading="lazy"></div><figcaption>Information architecture.</figcaption></figure>
 <p>We sketched the screens on paper first, before opening Figma.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/paper.webp"><img src="../assets/teerth/paper.webp" alt="Paper prototype sketches of task lists, volunteer profiles and chat screens, with photos of the team sketching" width="1000" height="563" loading="lazy"></div><figcaption>Paper prototypes.</figcaption></figure>
@@ -212,25 +213,25 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="ai">
 <span class="k">Where AI helps</span>
 <h2>Four places where the phone should do the thinking</h2>
-<p>We only used AI where it saved Priya time or attention, never just to have it.</p>
+<p>We <strong class="hl">only used AI where it saved Priya time or attention</strong>, never just to have it.</p>
 
 <div class="dec">
-<div><h3>1. Write a task the way you'd say it</h3><p>Filling in time, category, priority and headcount on a form takes too long when you're walking. Priya types or says one sentence, "Today at 3 pm, there will be requirement of 4 people to handle crowd at a mid priority", and the app pulls out the time, type, priority and number of people as tags she can check before going on.</p><p class="ev">Brief: assign in under 30 seconds, minimal taps</p></div>
+<div><h3>1. Write a task the way you'd say it</h3><p>Filling in time, category, priority and headcount on a form takes too long when you're walking. <strong class="hl">Priya types or says one sentence</strong>, "Today at 3 pm, there will be requirement of 4 people to handle crowd at a mid priority", and the app pulls out the time, type, priority and number of people as tags she can check before going on.</p><p class="ev">Brief: assign in under 30 seconds, minimal taps</p></div>
 <div class="pair"><div class="phone sm tall" tabindex="0" aria-label="Task creation sequence, scrollable"><img src="../assets/teerth/ai-sequence.webp" alt="Seven steps of the task sheet: empty, typing a sentence, the sentence parsed into coloured tags, then a Crowd Handling task with AI recommended volunteers" width="520" height="2799" loading="lazy"></div></div>
 </div>
 
 <div class="dec">
-<div><h3>2. Suggest who should go</h3><p>The next screen recommends volunteers for the task. It draws on what each profile holds: where they are, their skills (first aid, multilingual, coordination), their limitations (limited mobility, heat sensitivity) and their energy level. Priya sees the suggestion before she taps Create.</p><p class="ev">Brief: know who is free vs already assigned</p></div>
+<div><h3>2. Suggest who should go</h3><p>The next screen <strong class="hl">recommends volunteers for the task</strong>. It draws on what each profile holds: where they are, their skills (first aid, multilingual, coordination), their limitations (limited mobility, heat sensitivity) and their energy level. Priya sees the suggestion before she taps Create.</p><p class="ev">Brief: know who is free vs already assigned</p></div>
 <div class="pair"><div class="phone sm"><img src="../assets/teerth/task-ai.webp" alt="Crowd Handling task in Zone A for 4 people at 15:00, with AI recommended allocation: Kavita, Priya, Rahul and Amit Gupta" width="786" height="1000" loading="lazy"></div></div>
 </div>
 
 <div class="dec">
-<div><h3>3. See the crowd before it peaks</h3><p>The map layers crowd density from camera feeds over the zones, with volunteers and events as separate tabs. The brief offered 30-minute density predictions, so the goal is to place people before a surge, not after.</p><p class="ev">Brief: spot high density with no volunteers nearby</p></div>
+<div><h3>3. See the crowd before it peaks</h3><p>The map layers crowd density from camera feeds over the zones, with volunteers and events as separate tabs. The brief offered 30-minute density predictions, so the goal is to <strong class="hl">place people before a surge, not after</strong>.</p><p class="ev">Brief: spot high density with no volunteers nearby</p></div>
 <div class="pair"><div class="phone sm"><img src="../assets/teerth/map-volunteers.webp" alt="Map with coloured zones A to G and black dots for each volunteer" width="511" height="1108" loading="lazy"></div></div>
 </div>
 
 <div class="dec">
-<div><h3>4. Look after the volunteers</h3><p>Each volunteer has an energy level, estimated from the number of tasks they've done, stress and time on duty. It keeps the same few reliable people from being sent out again and again.</p><p class="ev">Deck: energy tracked from tasks, stress and duty time</p></div>
+<div><h3>4. Look after the volunteers</h3><p>Each volunteer has an <strong class="hl">energy level</strong>, estimated from the number of tasks they've done, stress and time on duty. It keeps the same few reliable people from being sent out again and again.</p><p class="ev">Deck: energy tracked from tasks, stress and duty time</p></div>
 <div class="pair"><div class="phone sm"><img src="../assets/teerth/volunteer.webp" alt="Volunteer profile for Ramesh Sharma, 32, in Zone A near the river front, with an energy bar at four of five, skills, limitations and allocated tasks" width="786" height="1704" loading="lazy"></div></div>
 </div>
 </section>
@@ -238,7 +239,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="ui">
 <span class="k">The interface</span>
 <h2>A home screen that changes its headline, not its layout</h2>
-<p>Priya glances at her phone between conversations. So the top of Home says one thing, the most important thing right now, and the rest stays where her thumb expects it. The background shifts colour with the message: green when all is calm, red when a priority alert is waiting.</p>
+<p>Priya glances at her phone between conversations. So the top of Home says one thing, <strong class="hl">the most important thing right now</strong>, and the rest stays where her thumb expects it. The background shifts colour with the message: <strong class="hl">green when all is calm, red when a priority alert is waiting</strong>.</p>
 <div class="gal">
 <figure><div class="phone sm"><img src="../assets/teerth/home-clear.webp" alt="Home screen reading Awesome! Nothing new came up. You're all sorted." width="786" height="1704" loading="lazy"></div><figcaption>Nothing new</figcaption></figure>
 <figure><div class="phone sm"><img src="../assets/teerth/home-alert.webp" alt="Home screen reading Priority Alert waiting with a View details button" width="786" height="1704" loading="lazy"></div><figcaption>Priority alert waiting</figcaption></figure>
@@ -257,22 +258,22 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="identity">
 <span class="k">Visual identity and design system</span>
 <h2>Colours chosen not to add stress</h2>
-<p>The palette, East Bay indigo, Mariner blue and Tan, was picked to stay calm under pressure. Text passes WCAG 2.1 AAA at 7:1, objects reach 4.52:1, and nothing is smaller than 16px. We set it in Noto Sans and Noto Sans Devanagari so Hindi and English sit together. We drew four motifs, Kamal, Shine, Courtyard and Petal, and the logo is two hands holding: a saathi, a companion.</p>
+<p>The palette, East Bay indigo, Mariner blue and Tan, was picked to stay calm under pressure. Text passes <strong class="hl">WCAG 2.1 AAA at 7:1</strong>, objects reach 4.52:1, and nothing is smaller than 16px. We set it in Noto Sans and Noto Sans Devanagari so Hindi and English sit together. We drew four motifs, Kamal, Shine, Courtyard and Petal, and the logo is two hands holding: <strong class="hl">a saathi, a companion</strong>.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/identity.webp"><img src="../assets/teerth/identity.webp" alt="Visual identity: WCAG AAA contrast notes, four motifs, the Teerth Saathi logo of two hands, a four-colour palette and Noto Sans typefaces" width="1200" height="675" loading="lazy"></div><figcaption>Visual identity.</figcaption></figure>
-<p>We built the components with atomic design, scoped every variant (size, state, content, icons) and set them up so developers could read tokens and layout straight from the file.</p>
+<p>We built the components with <strong class="hl">atomic design</strong>, scoped every variant (size, state, content, icons) and set them up so developers could read tokens and layout straight from the file.</p>
 <figure class="fig"><div class="wide zoom" data-full="../assets/teerth/design-system.webp"><img src="../assets/teerth/design-system.webp" alt="Design system slide showing atomic design, exhaustive component scoping on a button, and developer handoff with tokens and CSS" width="1200" height="675" loading="lazy"></div><figcaption>Design system.</figcaption></figure>
 </section>
 
 <section class="sec" id="reflection">
 <span class="k">Looking back</span>
 <h2>What two days taught me about designing for a crowd</h2>
-<p>The most useful hour of the hackathon was the one spent on scenarios. Once a day at Kumbh was on the wall as tasks and groups of situations, the features almost chose themselves, and the team could split work without losing the thread.</p>
+<p><strong class="hl">The most useful hour of the hackathon was the one spent on scenarios</strong>. Once a day at Kumbh was on the wall as tasks and groups of situations, the features almost chose themselves, and the team could split work without losing the thread.</p>
 <p>With more time, I'd want to:</p>
 <ul class="tick">
-<li>Test the one-sentence task with real captains, in Hindi and in noise, to see where the parsing breaks.</li>
-<li>Design the offline states properly: what Priya sees when a report is queued, and when it finally sends.</li>
-<li>Show why the AI picked each volunteer, so a captain can trust or override it quickly.</li>
-<li>Build the volunteer's side of the app, since every captain flow depends on it.</li>
+<li><strong class="hl">Test the one-sentence task with real captains</strong>, in Hindi and in noise, to see where the parsing breaks.</li>
+<li><strong class="hl">Design the offline states properly</strong>: what Priya sees when a report is queued, and when it finally sends.</li>
+<li><strong class="hl">Show why the AI picked each volunteer</strong>, so a captain can trust or override it quickly.</li>
+<li><strong class="hl">Build the volunteer's side of the app</strong>, since every captain flow depends on it.</li>
 </ul>
 </section>
 </main>
@@ -295,5 +296,6 @@ x.addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
 }
 </script>
+<script src="../js/case.js" defer></script>
 </body>
 </html>

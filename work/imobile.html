@@ -284,6 +284,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 .tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
 .tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
+<link rel="stylesheet" href="../css/case.css">
 </head>
 <body>
 <header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
@@ -315,21 +316,21 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="problem">
 <span class="k">Problem statement</span>
 <h2>Fragmented journeys were costing iMobile its investors</h2>
-<p>I joined ICICI Bank's product team as a UX intern, and the brief came from them. iMobile is the bank's main app, and mutual funds are one section inside it.</p>
+<p>I joined ICICI Bank's product team as a <strong class="hl">UX intern</strong>, and the brief came from them. iMobile is the bank's main app, and mutual funds are one section inside it.</p>
 <p class="quote">Digital investment platforms often face structural friction and fragmented user journeys that limit customer engagement and long-term investor retention.</p>
-<p>The goal was to simplify fund discovery, evaluation and portfolio management, and to add features that match how investors really behave.</p>
+<p>The goal was to <strong class="hl">simplify fund discovery, evaluation and portfolio management</strong>, and to add features that match how investors really behave.</p>
 <div class="notes">
 <div class="nt g"><span class="k">Kick-off objective, 18 May</span>Make the customer journey efficient and help retain users.</div>
 <div class="nt y"><span class="k">The team's advice</span>Start with behaviour. Test with users of different ages, genders and knowledge, regular and new. Ask how they find funds, why they invest, where they drop off, and what brings them back.</div>
 <div class="nt p"><span class="k">My first three tasks</span>Learn mutual funds as a system. Map iMobile's current flows. Study Groww, INDmoney, ET Money, Kuvera and Kotak Cherry.</div>
 </div>
-<p>A later review sharpened the method: pick competitors by user numbers, lead survey results with counts, back every suggestion with data, and design separately for first-time and regular users. Each of those shows up below.</p>
+<p>A later review sharpened the method: pick competitors by user numbers, lead survey results with counts, <strong class="hl">back every suggestion with data</strong>, and <strong class="hl">design separately for first-time and regular users</strong>. Each of those shows up below.</p>
 </section>
 
 <section class="sec" id="methods">
 <span class="k">Research methods</span>
 <h2>Six methods, each for a question the others couldn't answer</h2>
-<p>Four weeks, 30 May to 30 June. Desk research and benchmarking showed what the market does, the audit showed where iMobile breaks, the survey and interviews showed why investors behave as they do, and analytics showed what iMobile users actually do.</p>
+<p>Four weeks, 30 May to 30 June. Desk research and benchmarking showed what the market does, the audit showed <strong class="hl">where iMobile breaks</strong>, the survey and interviews showed why investors behave as they do, and analytics showed <strong class="hl">what iMobile users actually do</strong>.</p>
 <div class="tw"><table>
 <thead><tr><th>Method</th><th>Why</th><th>Sample</th></tr></thead>
 <tbody>
@@ -346,9 +347,9 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="market">
 <span class="k">Secondary research and benchmarking</span>
 <h2>What the market does, and where nobody is</h2>
-<p>A 2025 IJRSI paper showed platforms shape behaviour: Groww users made more SIPs, ET Money users invested by goal. Forums added the bank-app view. Users believe banks push higher-cost regular plans and their own fund house, and they ask for apps that track separate goals.</p>
+<p>A 2025 IJRSI paper showed <strong class="hl">platforms shape behaviour</strong>: Groww users made more SIPs, ET Money users invested by goal. Forums added the bank-app view. Users believe <strong class="hl">banks push higher-cost regular plans and their own fund house</strong>, and they ask for apps that track separate goals.</p>
 <div class="chart"><h4>Share investing regularly, by platform</h4><span class="sub">IJRSI 2025 sample. Hover for sample size and the behaviour noted.</span><div class="bars" id="cPlat"></div></div>
-<p>I scored six competitors on five weighted criteria. Sort by any column, or open an app for its sub-scores.</p>
+<p>I scored <strong class="hl">six competitors on five weighted criteria</strong>. Sort by any column, or open an app for its sub-scores.</p>
 <div class="tw"><table class="hm" id="hm"></table></div>
 <div class="scale"><span>1</span><i></i><span>5</span><span style="margin-left:12px">Cell = mean of sub-scores. Weighted total is calculated from the board's scores and weights.</span></div>
 <p style="margin-top:28px">Then 22 features across all eight competitors and iMobile. Discovery, transactions and baskets are crowded; goal-based tracking is offered by none.</p>
@@ -360,14 +361,14 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="audit">
 <span class="k">Auditing the current app</span>
 <h2>Many doors on one page, and the first one locks new users out</h2>
-<p>I mapped every flow by intent and asked of each, "Why are there multiple options for the same action?"</p>
+<p>I mapped every flow by intent and asked of each, <strong class="hl">"Why are there multiple options for the same action?"</strong></p>
 <div class="pills" id="epF" role="group" aria-label="Entry points"><button aria-pressed="true" data-v="now">Current entry points</button><button aria-pressed="false" data-v="new">Proposed</button></div>
 <div class="paths" id="ep" aria-live="polite"></div>
 <h3>Onboarding as a gate</h3>
 <p>Dashed steps are where my heuristic review found problems. Select a step.</p>
 <div class="track" id="ob" role="group" aria-label="Current onboarding steps"></div>
 <div class="panel" id="obp" aria-live="polite"></div>
-<p>Fund search had its own issues: "Start investing" without context, low and high risk funds that look the same, filters hidden in a carousel, too many ungrouped tools, three or four scrolls to the calculator, and "Fund fact" and "Fund details" used for the same thing.</p>
+<p>Fund search had its own issues: "Start investing" without context, low and high risk funds that look the same, <strong class="hl">filters hidden in a carousel</strong>, too many ungrouped tools, <strong class="hl">three or four scrolls to the calculator</strong>, and "Fund fact" and "Fund details" used for the same thing.</p>
 </section>
 
 <section class="sec" id="primary">
@@ -376,7 +377,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <p>The survey reached mostly investors aged 25 to 35. Not everyone answered every question, so each chart shows its own count. Pick a question.</p>
 <div class="pills" id="svF" role="group" aria-label="Survey question"></div>
 <div class="chart" style="margin-top:0"><h4 id="svT"></h4><span class="sub" id="svN"></span><div class="bars" id="svB"></div><p class="cap" id="svC"></p></div>
-<p>In each interview I asked people to open their preferred app and walk me through investing ₹10,000, so I could watch where they validate and where they hesitate.</p>
+<p>In each interview I asked people to open their preferred app and <strong class="hl">walk me through investing ₹10,000</strong>, so I could watch where they validate and where they hesitate.</p>
 <div class="chart"><h4>What the 12 participants did</h4><span class="sub">Each circle is one participant</span><div class="dots" id="iv"></div></div>
 <div class="persona">
 <div><span class="k">Persona</span><h4>Rohan Sharma, 24</h4><p style="font-size:15px;margin:6px 0 0">The new investor · 8 months in · uses Groww</p>
@@ -388,7 +389,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="analytics">
 <span class="k">Usage analytics</span>
 <h2>Real usage data arrived late and reshaped the home page</h2>
-<p>Usage analytics reached me on 20 June, as photos of a screen, while I was already wireframing. The numbers are under NDA, but the pattern was clear: nearly every visit came from a phone, people checked their portfolio far more often than they bought, and the cart was barely used.</p>
+<p>Usage analytics reached me on 20 June, as photos of a screen, while I was already wireframing. The numbers are under NDA, but the pattern was clear: nearly every visit came from a phone, people <strong class="hl">checked their portfolio far more often than they bought</strong>, and the <strong class="hl">cart was barely used</strong>.</p>
 <div class="two">
 <div class="chart"><h4>Where people dropped off</h4><p class="cap">The mandatory risk assessment, which has no skip, lost far more people than any other step of onboarding.</p></div>
 <div class="chart"><h4>Who found the calculator</h4><p class="cap">Only a tiny share of visitors ever reached it, three or four scrolls down the landing page.</p></div>
@@ -398,7 +399,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="insights">
 <span class="k">Research insights</span>
 <h2>Three sources, four findings that changed the brief</h2>
-<p>I put all 36 pain points on one wall, by source, and read the columns side by side.</p>
+<p>I put <strong class="hl">all 36 pain points on one wall</strong>, by source, and read the columns side by side.</p>
 <div class="tw"><table>
 <thead><tr><th>Finding</th><th>Audit and secondary research</th><th>Primary research</th></tr></thead>
 <tbody>
@@ -417,11 +418,11 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <span class="k">Constraints and trade-offs</span>
 <h2>What I couldn't change, and what I chose not to build</h2>
 <div class="cards">
-<div class="card"><b>A bank sells regular plans</b><p>Users distrust that. I couldn't change what the bank sells, so expense ratio and an independent Value Research rating sit at the top of fund details.</p></div>
-<div class="card"><b>KYC and an account come first</b><p>Regulation requires both. I couldn't remove them, so I moved the risk check out of the gate to where a recommendation needs it, with "Skip for later".</p></div>
-<div class="card"><b>Late data, four weeks</b><p>Analytics came in week 3, so I used it to re-rank the home page rather than restart, and ranked every feature by impact and effort before designing.</p></div>
+<div class="card"><b>A bank sells regular plans</b><p>Users distrust that. I couldn't change what the bank sells, so <strong class="hl">expense ratio and an independent Value Research rating</strong> sit at the top of fund details.</p></div>
+<div class="card"><b>KYC and an account come first</b><p>Regulation requires both. I couldn't remove them, so I <strong class="hl">moved the risk check out of the gate</strong> to where a recommendation needs it, with "Skip for later".</p></div>
+<div class="card"><b>Late data, four weeks</b><p>Analytics came in week 3, so I used it to re-rank the home page rather than restart, and <strong class="hl">ranked every feature by impact and effort</strong> before designing.</p></div>
 </div>
-<p>I grouped recommendations into interface fixes, better existing journeys, and new features, then placed fourteen on an impact and effort grid. Outlined ones made it into the final screens.</p>
+<p>I grouped recommendations into interface fixes, better existing journeys, and new features, then placed fourteen on an <strong class="hl">impact and effort grid</strong>. Outlined ones made it into the final screens.</p>
 <div class="mx" role="img" aria-label="Impact and effort grid of fourteen features">
 <div class="ax y" style="grid-row:1/3">impact →</div>
 <div class="q win"><span class="k">Low effort, high impact</span><span class="ship">Filters and sorting</span><span class="ship">Clickable fund cards</span><span class="ship">Quick actions on dashboard</span><span class="ship">Order status on dashboard</span><span class="ship">Search bar moved</span></div>
@@ -435,7 +436,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="ia">
 <span class="k">Information architecture</span>
 <h2>Two homes for two jobs</h2>
-<p>Regular investors land on a Portfolio dashboard; new investors land on Explore. Open the branches.</p>
+<p><strong class="hl">Regular investors land on a Portfolio dashboard</strong>; <strong class="hl">new investors land on Explore</strong>. Open the branches.</p>
 <div class="two">
 <div class="tree"><h4>Dashboard</h4><ul>
 <li>Portfolio value and health</li><li>Search</li>
@@ -453,31 +454,31 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <h2>Seven decisions, each tied to what I found</h2>
 <p class="locked">Screens are unedited exports from the design file. Screens used in the prototypes open there.</p>
 <div class="dec">
-<div><h3>1. Explore and Dashboard as two tabs</h3><p>Monitoring is frequent and quick, buying is rare, so each gets its own home.</p><p class="ev">11 of 12 monitor · gave up one home page for everyone</p></div>
+<div><h3>1. Explore and Dashboard as two tabs</h3><p>Monitoring is frequent and quick, buying is rare, so <strong class="hl">each gets its own home</strong>.</p><p class="ev">11 of 12 monitor · gave up one home page for everyone</p></div>
 <div class="jl"><button class="tap o" data-jump="sip:dash">Dashboard in the prototype ↓</button><button class="tap o" data-jump="sip:explore">Explore in the prototype ↓</button></div>
 </div>
 <div class="dec">
-<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. The separate Invest Now screen is gone, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · almost nobody found the calculator</p></div>
+<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. <strong class="hl">The separate Invest Now screen is gone</strong>, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · almost nobody found the calculator</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-compare.webp" alt="Compare two funds side by side" width="360" height="1316" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="sip:fund">Fund details in the prototype ↓</button></div></div>
 </div>
 <div class="dec">
-<div><h3>3. Filters people can see</h3><p>Risk, category and fund house as chips, with a sheet for detail. Risk is labelled on every card.</p><p class="ev">Filters were hidden; every fund looked equally risky</p></div>
+<div><h3>3. Filters people can see</h3><p>Risk, category and fund house as chips, with a sheet for detail. <strong class="hl">Risk is labelled on every card</strong>.</p><p class="ev">Filters were hidden; every fund looked equally risky</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-filters.webp" alt="Filter sheet" width="360" height="800" loading="lazy"></div></div>
 </div>
 <div class="dec">
-<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears when a recommendation needs it, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">Most drop-off happened at the mandatory check · gave up a profile for everyone on day one</p></div>
+<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears <strong class="hl">when a recommendation needs it</strong>, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">Most drop-off happened at the mandatory check · gave up a profile for everyone on day one</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-risk-profile.webp" alt="Risk profile result" width="360" height="867" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="goal:risk">Risk sheet in the prototype ↓</button></div></div>
 </div>
 <div class="dec">
-<div><h3>5. A shorter SIP</h3><p>One form with amount chips, optional step-up and no instalment count. Every SIP lives under Systematic plans.</p><p class="ev">Most SIPs are open-ended · 12 steps and fields down to 7</p></div>
+<div><h3>5. A shorter SIP</h3><p>One form with amount chips, optional step-up and <strong class="hl">no instalment count</strong>. Every SIP lives under Systematic plans.</p><p class="ev">Most SIPs are open-ended · 12 steps and fields down to 7</p></div>
 <div class="jl"><button class="tap o" data-jump="sip:sipform">SIP form in the prototype ↓</button></div>
 </div>
 <div class="dec">
-<div><h3>6. Each investment against its benchmark</h3><p>Value, returns, XIRR and whether it beats its benchmark, with switch, sell and stop one tap away.</p><p class="ev">5 of 12 review allocation</p></div>
+<div><h3>6. Each investment against its benchmark</h3><p>Value, returns, XIRR and <strong class="hl">whether it beats its benchmark</strong>, with switch, sell and stop one tap away.</p><p class="ev">5 of 12 review allocation</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/d-my-investment.webp" alt="Single investment detail" width="360" height="1178" loading="lazy"></div></div>
 </div>
 <div class="dec">
-<div><h3>7. Goal Pilot</h3><p>Name a goal, see it adjusted for inflation, get a phased plan and SIP options, then track it on the dashboard.</p><p class="ev">No competitor tracks goals · goal questions answered by 6, so a direction to test · gave up the AI assistant</p></div>
+<div><h3>7. Goal Pilot</h3><p>Name a goal, <strong class="hl">see it adjusted for inflation</strong>, get a phased plan and SIP options, then <strong class="hl">track it on the dashboard</strong>.</p><p class="ev">No competitor tracks goals · goal questions answered by 6, so a direction to test · gave up the AI assistant</p></div>
 <div class="jl"><button class="tap o" data-jump="goal:gsetup">Goal Pilot in the prototype ↓</button></div>
 </div>
 </section>
@@ -499,15 +500,15 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="outcome">
 <span class="k">Outcome</span>
 <h2>Where it landed</h2>
-<p>I presented the proposal to the product team on 15 July 2026. If it goes further, the research points to three measures: drop-off at the risk step, calculator use, and how many investors create a goal and keep it.</p>
+<p>I presented the proposal to the product team on 15 July 2026. If it goes further, the research points to <strong class="hl">three measures</strong>: drop-off at the risk step, calculator use, and how many investors create a goal and keep it.</p>
 </section>
 
 <section class="sec" id="reflection">
 <span class="k">Reflection</span>
 <h2>What working inside a bank taught me</h2>
-<p>Design was a new team at the bank, so I had the freedom to choose my own research methods. That freedom came with a lesson: however good your design intuition is, what convinces the people above you is empirical data and research on the ground. Every decision on this page had to point back to something I'd found.</p>
-<p>I also learned that public bias can work against the obvious business move. Management wanted people to invest in the bank's own funds and wondered why the numbers stayed low. The research said why: investors are sceptical of a bank that promotes its own funds. Showing cost and an independent rating up front does more for trust than pushing harder.</p>
-<p>At the final review I was asked a hard question. If most people research funds outside the app and only come to invest, why not drop Explore and analysis and keep a plain investing section? It would be the simplest path. But to raise numbers and cut drop-off, iMobile has to stand level with other investment platforms and offer at least one reason to stay, whether that's finding the right fund or the easiest way to invest. Which one should be tested and validated with real users over time, not decided in a meeting.</p>
+<p>Design was a new team at the bank, so I had the freedom to choose my own research methods. That freedom came with a lesson: however good your design intuition is, <strong class="hl">what convinces the people above you is empirical data and research on the ground</strong>. Every decision on this page had to point back to something I'd found.</p>
+<p>I also learned that public bias can work against the obvious business move. Management wanted people to invest in the bank's own funds and wondered why the numbers stayed low. The research said why: <strong class="hl">investors are sceptical of a bank that promotes its own funds</strong>. <strong class="hl">Showing cost and an independent rating up front does more for trust</strong> than pushing harder.</p>
+<p>At the final review I was asked a hard question. If most people research funds outside the app and only come to invest, why not drop Explore and analysis and keep a plain investing section? It would be the simplest path. But to raise numbers and cut drop-off, iMobile has to <strong class="hl">stand level with other investment platforms and offer at least one reason to stay</strong>, whether that's finding the right fund or the easiest way to invest. Which one should be <strong class="hl">tested and validated with real users over time</strong>, not decided in a meeting.</p>
 </section>
 </main>
 </div>
@@ -685,5 +686,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if
 }
 
 </script>
+<script src="../js/case.js" defer></script>
 </body>
 </html>
