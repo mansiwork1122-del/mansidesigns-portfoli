@@ -298,7 +298,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <li><span class="k">Timeline</span>18 May to 15 July 2026</li>
 <li><span class="k">Research</span>30-person survey, 12 interviews with app testing, benchmarking, heuristic review, analytics</li>
 </ul>
-<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>Mutual funds on iMobile put checking investments and buying new ones on one long page, and a mandatory risk check stopped most new investors before they began.</dd></div><div><dt>My part</dt><dd>UX intern with ICICI Bank's product team. I ran the research and synthesis, and designed the information architecture, screens and prototypes.</dd></div><div><dt>What I did</dt><dd>A 30-person survey, 12 interviews with app testing, a flow audit, benchmarks of 6 apps and analytics on 1.2M visits. Then seven design decisions, each tied to a finding.</dd></div><div><dt>Outcome</dt><dd>Separate homes for monitoring and buying, one decision page per fund, a 7-step SIP and Goal Pilot. Presented to the product team in July 2026, with three measures for a pilot.</dd></div></dl></section>
+<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>Mutual funds on iMobile put checking investments and buying new ones on one long page, and a mandatory risk check stopped most new investors before they began.</dd></div><div><dt>My part</dt><dd>UX intern with ICICI Bank's product team. I ran the research and synthesis, and designed the information architecture, screens and prototypes.</dd></div><div><dt>What I did</dt><dd>A 30-person survey, 12 interviews with app testing, a flow audit, benchmarks of 6 apps and the app's usage analytics. Then seven design decisions, each tied to a finding.</dd></div><div><dt>Outcome</dt><dd>Separate homes for monitoring and buying, one decision page per fund, a 7-step SIP and Goal Pilot. Presented to the product team in July 2026, with three measures for a pilot.</dd></div></dl></section>
 
 <div class="hero" aria-label="Before and after">
 <figure><div class="shot" tabindex="0" aria-label="Current app landing, scrollable"><img src="../assets/imobile/old-landing.webp" alt="Current iMobile mutual funds landing page with banner, KYC prompt, search, categories, callback, fund carousels and a long tools list" width="360" height="2305"></div><figcaption>Before: one long landing page</figcaption></figure>
@@ -309,7 +309,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 
 <div class="body">
 <ul class="toc" id="toc">
-<li><a href="#problem">Problem and brief</a></li><li><a href="#methods">Research methods</a></li><li><a href="#market">Market</a></li><li><a href="#audit">Current app</a></li><li><a href="#primary">Primary research</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#insights">Insights</a></li><li><a href="#constraints">Constraints and trade-offs</a></li><li><a href="#ia">Information architecture</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#sip">Prototype: SIP</a></li><li><a href="#goal">Prototype: Goal Pilot</a></li><li><a href="#outcome">Outcome</a></li>
+<li><a href="#problem">Problem and brief</a></li><li><a href="#methods">Research methods</a></li><li><a href="#market">Market</a></li><li><a href="#audit">Current app</a></li><li><a href="#primary">Primary research</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#insights">Insights</a></li><li><a href="#constraints">Constraints and trade-offs</a></li><li><a href="#ia">Information architecture</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#sip">Prototype: SIP</a></li><li><a href="#goal">Prototype: Goal Pilot</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#reflection">Reflection</a></li>
 </ul>
 <main>
 <section class="sec" id="problem">
@@ -338,7 +338,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <tr><td>Competitive benchmarking</td><td>Set a baseline and find gaps nobody had filled</td><td>6 apps scored, 9 in a feature matrix</td></tr>
 <tr><td>Survey (Google Form)</td><td>Behaviour patterns across many investors, quickly</td><td>30 investors</td></tr>
 <tr><td>Interviews with app testing</td><td>The reasons behind behaviour, watched on each person's own app</td><td>12 investors, 20–25 min</td></tr>
-<tr><td>Adobe Analytics</td><td>Real iMobile behaviour at scale; arrived late, in week 3</td><td>1.2M visits</td></tr>
+<tr><td>Adobe Analytics</td><td>Real iMobile behaviour at scale; arrived late, in week 3</td><td>Under NDA</td></tr>
 </tbody></table></div>
 <p class="note">Participants ranged from beginners (under 2 years) to experienced investors (over 5 years).</p>
 </section>
@@ -388,10 +388,10 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="analytics">
 <span class="k">Usage analytics</span>
 <h2>Real usage data arrived late and reshaped the home page</h2>
-<p>Adobe Analytics reached me on 20 June, as photos of a screen, while I was already wireframing. 1.2M visits since 24 May, 380K unique visitors, 99.5% on mobile. Portfolio visits averaged about 25 seconds and outnumbered purchases; the cart was barely used.</p>
+<p>Usage analytics reached me on 20 June, as photos of a screen, while I was already wireframing. The numbers are under NDA, but the pattern was clear: nearly every visit came from a phone, people checked their portfolio far more often than they bought, and the cart was barely used.</p>
 <div class="two">
-<div class="chart"><h4>Where people dropped off</h4><span class="sub">Share lost at each step, reported separately</span><div class="drop" id="dr"></div></div>
-<div class="chart"><h4>Who found the calculator</h4><span class="sub">Calculator users against unique visitors</span><div class="drop" id="calc"></div><p class="cap">About 0.8%, calculated from 3K of 380K.</p></div>
+<div class="chart"><h4>Where people dropped off</h4><p class="cap">The mandatory risk assessment, which has no skip, lost far more people than any other step of onboarding.</p></div>
+<div class="chart"><h4>Who found the calculator</h4><p class="cap">Only a tiny share of visitors ever reached it, three or four scrolls down the landing page.</p></div>
 </div>
 </section>
 
@@ -457,7 +457,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <div class="jl"><button class="tap o" data-jump="sip:dash">Dashboard in the prototype ↓</button><button class="tap o" data-jump="sip:explore">Explore in the prototype ↓</button></div>
 </div>
 <div class="dec">
-<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. The separate Invest Now screen is gone, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · calculator found by ~3K</p></div>
+<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. The separate Invest Now screen is gone, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · almost nobody found the calculator</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-compare.webp" alt="Compare two funds side by side" width="360" height="1316" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="sip:fund">Fund details in the prototype ↓</button></div></div>
 </div>
 <div class="dec">
@@ -465,7 +465,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-filters.webp" alt="Filter sheet" width="360" height="800" loading="lazy"></div></div>
 </div>
 <div class="dec">
-<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears when a recommendation needs it, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">70% dropped off at the mandatory check · gave up a profile for everyone on day one</p></div>
+<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears when a recommendation needs it, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">Most drop-off happened at the mandatory check · gave up a profile for everyone on day one</p></div>
 <div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-risk-profile.webp" alt="Risk profile result" width="360" height="867" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="goal:risk">Risk sheet in the prototype ↓</button></div></div>
 </div>
 <div class="dec">
@@ -499,7 +499,15 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <section class="sec" id="outcome">
 <span class="k">Outcome</span>
 <h2>Where it landed</h2>
-<p>I presented the proposal to the product team on 15 July 2026. If it goes further, the research points to three measures: drop-off at the risk step (70% today), calculator use (about 3K users), and how many investors create a goal and keep it.</p>
+<p>I presented the proposal to the product team on 15 July 2026. If it goes further, the research points to three measures: drop-off at the risk step, calculator use, and how many investors create a goal and keep it.</p>
+</section>
+
+<section class="sec" id="reflection">
+<span class="k">Reflection</span>
+<h2>What working inside a bank taught me</h2>
+<p>Design was a new team at the bank, so I had the freedom to choose my own research methods. That freedom came with a lesson: however good your design intuition is, what convinces the people above you is empirical data and research on the ground. Every decision on this page had to point back to something I'd found.</p>
+<p>I also learned that public bias can work against the obvious business move. Management wanted people to invest in the bank's own funds and wondered why the numbers stayed low. The research said why: investors are sceptical of a bank that promotes its own funds. Showing cost and an independent rating up front does more for trust than pushing harder.</p>
+<p>At the final review I was asked a hard question. If most people research funds outside the app and only come to invest, why not drop Explore and analysis and keep a plain investing section? It would be the simplest path. But to raise numbers and cut drop-off, iMobile has to stand level with other investment platforms and offer at least one reason to stay, whether that's finding the right fund or the easiest way to invest. Which one should be tested and validated with real users over time, not decided in a meeting.</p>
 </section>
 </main>
 </div>
@@ -554,7 +562,7 @@ const epR=v=>{$('#ep').innerHTML=EP[v].map(p=>{const note=p[p.length-1];const mi
 $('#epF').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#epF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));epR(b.dataset.v)};epR('now');
 
 /* onboarding */
-const OB=[["Investment account","Account selection, mode of holding, primary holder PAN, mobile and email with relationship.","You can't browse funds without an account and KYC, and the app doesn't explain why KYC is needed. Other platforms verify KYC through the bank account and PAN without a separate investment account.",1],["Account created","A success screen.",""],["Choose account","Pick the linked savings account and confirm.",""],["Risk questions","Income, share of income saved, reaction to a 10% gain (sell, hold or buy), acceptable loss of principal, and age.","It jumps straight to risk with no context, with no skip, no way back and no undo. The questions don't gauge goals, interests or capacity. Analytics later showed 70% dropping off here.",1],["Know your personality","An interstitial before the result.",""],["Risk profile","Risk types, description and suggested allocation, with Retake and Start investing.","The profile doesn't lead to funds that match it: \"How am I supposed to choose funds based on my risk profile?\"",1],["Landing page","Finally, the funds.",""]];
+const OB=[["Investment account","Account selection, mode of holding, primary holder PAN, mobile and email with relationship.","You can't browse funds without an account and KYC, and the app doesn't explain why KYC is needed. Other platforms verify KYC through the bank account and PAN without a separate investment account.",1],["Account created","A success screen.",""],["Choose account","Pick the linked savings account and confirm.",""],["Risk questions","Income, share of income saved, reaction to a 10% gain (sell, hold or buy), acceptable loss of principal, and age.","It jumps straight to risk with no context, with no skip, no way back and no undo. The questions don't gauge goals, interests or capacity. Analytics later showed this was where most people dropped off.",1],["Know your personality","An interstitial before the result.",""],["Risk profile","Risk types, description and suggested allocation, with Retake and Start investing.","The profile doesn't lead to funds that match it: \"How am I supposed to choose funds based on my risk profile?\"",1],["Landing page","Finally, the funds.",""]];
 const obR=i=>{$('#ob').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const o=OB[i];$('#obp').innerHTML=`<span class="k">Step ${i+1} of 7 · ${esc(o[0])}</span><p>${esc(o[1])}</p>${o[2]?`<p style="margin-top:8px"><b>Problem:</b> ${esc(o[2])}</p>`:''}`};
 $('#ob').innerHTML=OB.map((o,i)=>`${i?'<em aria-hidden="true">→</em>':''}<button class="${o[3]?'flag':''}" aria-pressed="false">${esc(o[0])}</button>`).join('');
 $('#ob').onclick=e=>{const b=e.target.closest('button');if(b)obR([...$('#ob').querySelectorAll('button')].indexOf(b))};obR(3);
@@ -584,8 +592,6 @@ $('#jr').innerHTML=JR.map((j,i)=>`<button aria-pressed="false"><b>0${i+1}</b>${j
 $('#jr').onclick=e=>{const b=e.target.closest('button');if(b)jrR([...$('#jr').children].indexOf(b))};jrR(0);
 
 /* analytics */
-$('#dr').innerHTML=[["Investment account selection to dashboard",4],["Risk assessment, which has no skip",70]].map(([l,p])=>`<div class="row2" tabindex="0" data-tip="${l}: ${p}% dropped off"><span>${l}</span><u aria-hidden="true"><s class="l" style="width:${p}%"></s></u><em>${p}%</em></div>`).join('');
-$('#calc').innerHTML=[["Unique visitors",380000,"380K"],["Used the calculator",3000,"~3K"]].map(([l,n,t])=>`<div class="row2" tabindex="0" data-tip="${l}: ${t}"><span>${l}</span><u aria-hidden="true"><s style="width:${Math.max(n/380000*100,0.8)}%"></s></u><em>${t}</em></div>`).join('');
 
 /* pain points */
 const PP=[["A","Other platforms don't ask for an investment account. They verify KYC through the bank account, PAN and similar details."],["A","There are no curated or personalised options based on what the user wants."],["A","Starting an SIP takes more than three steps and is an extremely long journey."],["A","FATCA and nominee details are points of friction and possible drop-offs when starting an SIP."],["A","Why are fund details and investing in the fund separate screens? The button could be \"Start an SIP or One time\" instead of Invest Now."],["A","Order history and SIPs are hidden in the overflow menu, so users can't find them."],["A","Users have to go back from the investing page to the home page to calculate returns."],["S","Bank apps are believed to show regular funds with higher expense ratios than the direct funds on third-party apps."],["S","Bank apps are believed to nudge users towards their own AMC's funds."],["S","There is no goal-based tagging or tracking of investments."],["S","One SIP can't be split across several goals."],["S","People trust their own research on sites like Morningstar and Value Research before investing."],["S","Switching from regular to direct funds is a major pain point."],["S","Apps don't let users compare funds, so they compare by hand."],["A","Fund collections aren't ordered by user priority or curated, which may lower retention."],["A","Few ways to sort and filter funds, such as by risk, popularity, AUM, SIP amount or returns."],["A","Imported funds don't show on the main page, so users import every time."],["A","Users can't compare two funds and their returns."],["A","Users may skip crucial information on the long fund details page."],["A","The SIP calculator has too many input fields."],["A","Why is download report at the bottom of the landing page and not with portfolio tracking?"],["A","The risk questions don't gauge goals, interests or capacity; they ask whether a user would hold or sell a fund."],["A","\"How am I supposed to choose funds based on my risk profile and allocation?\""],["P","Extracting statements and reports is annoying, especially tax statements and CSV files."],["P","When evaluating a fund, users combine high historical returns (3 or 5 years) with a low expense ratio."],["P","Sector funds are of great interest to regular investors."],["P","Very few take financial advice; most rely on online research, friends and family."],["P","For ages 36 to 50, the main goals are retirement and children's education."],["P","For 35 and under, the main goals are wealth, tax saving and an emergency fund."],["P","Analytical tools help people find the right fund: SIP calculator, comparison, performance graph."],["P","Fund details and documents lack clarity."],["P","People like Groww for its clean, simple interface and INDmoney for its analytical tools."],["P","Users like ET Money's fund selection based on their risk and reward."],["P","People find it seamless to start, modify and end an SIP on their preferred apps."],["P","Groww shows only the information needed, which people of all ages can understand."],["P","Younger users trust top-rated lists less and look for functional categories like tax saving or sector funds."]];
@@ -637,7 +643,7 @@ info:{explore:['Explore','Goal Pilot sits with the tools','Scroll down to Tools 
 gsetup:['Set a goal','A goal in plain words','Type of goal, name, amount and tenure, with the amount adjusted for inflation.','Feature matrix: no app tracks goals'],
 gstrat:['Strategy','A plan in phases','Phase 1 splits money across equity, debt and hybrid funds.','Phases 2 and 3 were not designed'],
 gfunds:['Funds in the plan','What the money buys','The funds for phase 1 with their share of the plan.','From the design file'],
-risk:['Optional risk check','Asked when it matters, skippable','The questionnaire comes up only now, as a sheet with Skip for later.','Analytics: 70% dropped off at the mandatory check'],
+risk:['Optional risk check','Asked when it matters, skippable','The questionnaire comes up only now, as a sheet with Skip for later.','Analytics: most drop-off happened at the mandatory check'],
 gplans:['Recommended plans','Two ways to get there','Each plan is a monthly SIP with a yearly step-up.','Survey: 2 of 6 wanted goal-driven recommendations'],
 gedit:['Edit plan','Adjust before committing','Amount, start date, frequency and step-up.','From the design file'],
 greview:['Review','Check, then confirm','The goal and the plan on one screen.','From the design file'],

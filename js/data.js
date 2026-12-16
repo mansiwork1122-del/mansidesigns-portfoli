@@ -2,10 +2,10 @@
 // Placeholder art is drawn in SVG until real images go in /assets (set `image` to a path to use one).
 
 window.SITE = {
-  email: "hello@mansiyadav.design", // placeholder: replace with the real address
+  email: "mansiwork1122@gmail.com",
   links: [
-    // TODO(Mansi): put your profile URL here, and add ["Resume (PDF)", "assets/resume.pdf"] once the file is in /assets
-    ["LinkedIn", "https://www.linkedin.com/"]
+    ["LinkedIn", "https://www.linkedin.com/in/mansi2003/"],
+    ["Resume (PDF)", "assets/resume.pdf"]
   ],
 
   projects: [
