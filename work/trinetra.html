@@ -208,33 +208,13 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <span class="k">Design decisions</span>
 <h2>What made it work for non-experts</h2>
 
-<div class="dec">
-<div><h3>Every answer shows up on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. <strong class="hl">Each kind of finding becomes a tab in Results</strong>, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-1-count.webp" alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Suggested questions, so nobody faces a blank box</h3><p><strong class="hl">Non-experts often don't know what they can ask</strong>. After each answer the chat <strong class="hl">offers next questions</strong> that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-2-crops.webp" alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Context you can trust</h3><p><strong class="hl">A number means little without its scale</strong>. A metadata strip is always visible with the area covered, place name, image type (optical or SAR), resolution, corner coordinates and capture date.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-4-change.webp" alt="Two dates of the same farmland side by side, a radar chart comparing them, and a metadata strip with area, place, image type, resolution, coordinates and date" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Charts when numbers matter</h3><p><strong class="hl">Some answers work better as visuals than as sentences</strong>. Farms are compared on a radar chart, change over the years appears as two images side by side, flood risk is a donut chart, and area measurements come with an accuracy figure so people know how far to trust them.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/flood-sar.webp" alt="A SAR radar image of a river and farmland after a flood, with a donut chart of crop risk: 38% severe, 42% moderate, 20% mild" width="1451" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Every state, not just the happy path</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and <strong class="hl">the image stays visible</strong>, so people keep their bearings.</p></div>
-<div class="gal" style="margin:0;grid-template-columns:1fr 1fr;gap:12px">
-<figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/state-empty.webp" alt="Empty state with an illustration in the chat and a drop zone for the image" width="1440" height="1024" loading="lazy"></div></div><figcaption>Empty</figcaption></figure>
-<figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/state-thinking.webp" alt="Thinking state: the question is sent and the chat shows Thinking" width="1440" height="1024" loading="lazy"></div></div><figcaption>Thinking</figcaption></figure>
-</div>
-</div>
+<div class="fx" data-frame="browser"><div class="fx-list">
+<div class="fx-i" data-src="../assets/trinetra/farm-1-count.webp" data-w="1440" data-h="1024" data-alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" data-pins='[[70, 0.31, "Farms boxed on the image"], [20, 0.76, "The answer: 27 farms"], [50, 0.72, "A Farms tab with cropped previews"]]'><h3>Every answer shows up on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. <strong class="hl">Each kind of finding becomes a tab in Results</strong>, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-2-crops.webp" data-w="1440" data-h="1024" data-alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" data-pins='[[25, 0.855, "Next questions that fit the image"], [70, 0.31, "The answer drawn on the image"], [63, 0.72, "A new Crops tab beside Farms"]]'><h3>Suggested questions, so nobody faces a blank box</h3><p><strong class="hl">Non-experts often don't know what they can ask</strong>. After each answer the chat <strong class="hl">offers next questions</strong> that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-4-change.webp" data-w="1440" data-h="1024" data-alt="Two dates of the same farmland side by side, a radar chart comparing them, and a metadata strip" data-pins='[[60, 0.9, "Metadata: area, place, type, resolution, corners, date"], [70, 0.33, "The same place on two dates"]]'><h3>Context you can trust</h3><p><strong class="hl">A number means little without its scale</strong>. A metadata strip is always visible with the area covered, place name, image type (optical or SAR), resolution, corner coordinates and capture date.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/flood-sar.webp" data-w="1451" data-h="1024" data-alt="A SAR radar image after a flood, with a donut chart of crop risk" data-pins='[[20, 0.72, "Flood risk as a donut chart"], [70, 0.33, "A SAR image, named as one"], [60, 0.66, "Findings sorted into tabs"]]'><h3>Charts when numbers matter</h3><p><strong class="hl">Some answers work better as visuals than as sentences</strong>. Farms are compared on a radar chart, change over the years appears as two images side by side, flood risk is a donut chart, and area measurements come with an accuracy figure so people know how far to trust them.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/state-empty.webp" data-w="1440" data-h="1024" data-alt="Empty state with an illustration in the chat and a drop zone for the image" data-pins='[[70, 0.31, "A drop zone instead of a blank canvas"], [12, 0.45, "The chat explains itself"]]'><h3>Every state, not just the happy path</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and <strong class="hl">the image stays visible</strong>, so people keep their bearings.</p></div>
+</div></div>
 </section>
 
 <section class="sec" id="prototypes">

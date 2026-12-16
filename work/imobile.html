@@ -437,50 +437,23 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <span class="k">Information architecture</span>
 <h2>Two homes for two jobs</h2>
 <p><strong class="hl">Regular investors land on a Portfolio dashboard</strong>; <strong class="hl">new investors land on Explore</strong>. Open the branches.</p>
-<div class="two">
-<div class="tree"><h4>Dashboard</h4><ul>
-<li>Portfolio value and health</li><li>Search</li>
-<li><details><summary>Profile</summary><ul><li>Details</li><li>Risk profile</li><li>Service request</li><li>FATCA</li><li>Knowledge centre</li><li>Request callback</li></ul></details></li>
-<li><details open><summary>Quick actions</summary><ul><li>My SIPs</li><li>Order history</li><li>Import funds</li><li>Goal progress</li></ul></details></li>
-<li>My investments</li><li>Portfolio insights</li><li>Distribution</li></ul></div>
-<div class="tree"><h4>Explore</h4><ul>
-<li>Portfolio value (zero for new investors)</li><li>Search</li><li>Import external funds</li><li>Market insights</li><li>Explore funds and top funds</li><li>Tools and services</li>
-<li><details open><summary>Goal Pilot</summary><ul><li>Home, trip, education or custom goal</li><li>Amount, tenure, existing savings, inflation-adjusted total</li><li>Phase-wise plan and allocation</li><li>Recommended SIP plans</li></ul></details></li></ul></div>
-</div>
+<div class="ft" aria-label="Information architecture, top to bottom"><script type="application/json">{"t": "Mutual funds on iMobile", "n": "one tap between the two homes", "lay": "row", "c": [{"t": "Dashboard", "n": "regular investors land here", "lay": "col", "c": [{"t": "Portfolio value and health"}, {"t": "Search"}, {"t": "Profile", "lay": "col", "open": false, "c": [{"t": "Details"}, {"t": "Risk profile"}, {"t": "Service request"}, {"t": "FATCA"}, {"t": "Knowledge centre"}, {"t": "Request callback"}]}, {"t": "Quick actions", "lay": "col", "c": [{"t": "My SIPs"}, {"t": "Order history"}, {"t": "Import funds"}, {"t": "Goal progress"}]}, {"t": "My investments"}, {"t": "Portfolio insights"}, {"t": "Distribution"}]}, {"t": "Explore", "n": "new investors land here", "lay": "col", "c": [{"t": "Portfolio value (zero for new investors)"}, {"t": "Search"}, {"t": "Import external funds"}, {"t": "Market insights"}, {"t": "Explore funds and top funds"}, {"t": "Tools and services"}, {"t": "Goal Pilot", "tint": true, "lay": "col", "c": [{"t": "Home, trip, education or custom goal"}, {"t": "Amount, tenure, existing savings, inflation-adjusted total"}, {"t": "Phase-wise plan and allocation"}, {"t": "Recommended SIP plans"}]}]}]}</script></div>
+<p class="note">Hover a box to trace it back to the top. Boxes with a minus or plus open and close their branch.</p>
 </section>
 
 <section class="sec" id="decisions">
 <span class="k">Design decisions</span>
 <h2>Seven decisions, each tied to what I found</h2>
 <p class="locked">Screens are unedited exports from the design file. Screens used in the prototypes open there.</p>
-<div class="dec">
-<div><h3>1. Explore and Dashboard as two tabs</h3><p>Monitoring is frequent and quick, buying is rare, so <strong class="hl">each gets its own home</strong>.</p><p class="ev">11 of 12 monitor · gave up one home page for everyone</p></div>
-<div class="jl"><button class="tap o" data-jump="sip:dash">Dashboard in the prototype ↓</button><button class="tap o" data-jump="sip:explore">Explore in the prototype ↓</button></div>
-</div>
-<div class="dec">
-<div><h3>2. Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. <strong class="hl">The separate Invest Now screen is gone</strong>, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · almost nobody found the calculator</p></div>
-<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-compare.webp" alt="Compare two funds side by side" width="360" height="1316" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="sip:fund">Fund details in the prototype ↓</button></div></div>
-</div>
-<div class="dec">
-<div><h3>3. Filters people can see</h3><p>Risk, category and fund house as chips, with a sheet for detail. <strong class="hl">Risk is labelled on every card</strong>.</p><p class="ev">Filters were hidden; every fund looked equally risky</p></div>
-<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-filters.webp" alt="Filter sheet" width="360" height="800" loading="lazy"></div></div>
-</div>
-<div class="dec">
-<div><h3>4. Risk check at the point of need</h3><p>A sheet that appears <strong class="hl">when a recommendation needs it</strong>, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">Most drop-off happened at the mandatory check · gave up a profile for everyone on day one</p></div>
-<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/p-risk-profile.webp" alt="Risk profile result" width="360" height="867" loading="lazy"></div><div class="jl"><button class="tap o" data-jump="goal:risk">Risk sheet in the prototype ↓</button></div></div>
-</div>
-<div class="dec">
-<div><h3>5. A shorter SIP</h3><p>One form with amount chips, optional step-up and <strong class="hl">no instalment count</strong>. Every SIP lives under Systematic plans.</p><p class="ev">Most SIPs are open-ended · 12 steps and fields down to 7</p></div>
-<div class="jl"><button class="tap o" data-jump="sip:sipform">SIP form in the prototype ↓</button></div>
-</div>
-<div class="dec">
-<div><h3>6. Each investment against its benchmark</h3><p>Value, returns, XIRR and <strong class="hl">whether it beats its benchmark</strong>, with switch, sell and stop one tap away.</p><p class="ev">5 of 12 review allocation</p></div>
-<div class="pair"><div class="shot sm" tabindex="0"><img src="../assets/imobile/d-my-investment.webp" alt="Single investment detail" width="360" height="1178" loading="lazy"></div></div>
-</div>
-<div class="dec">
-<div><h3>7. Goal Pilot</h3><p>Name a goal, <strong class="hl">see it adjusted for inflation</strong>, get a phased plan and SIP options, then <strong class="hl">track it on the dashboard</strong>.</p><p class="ev">No competitor tracks goals · goal questions answered by 6, so a direction to test · gave up the AI assistant</p></div>
-<div class="jl"><button class="tap o" data-jump="goal:gsetup">Goal Pilot in the prototype ↓</button></div>
-</div>
+<div class="fx" data-frame="phone"><div class="fx-list">
+<div class="fx-i" data-src="../assets/imobile/new-dashboard.webp" data-w="360" data-h="1323" data-alt="Dashboard tab with portfolio value, goals and quick access" data-pins='[[50, 0.1, "Explore and Dashboard, one tap apart"], [30, 0.37, "Goals tracked on the dashboard"], [50, 0.59, "Quick access to SIPs, goals, orders and cart"]]'><h3>Explore and Dashboard as two tabs</h3><p>Monitoring is frequent and quick, buying is rare, so <strong class="hl">each gets its own home</strong>.</p><p class="ev">11 of 12 monitor · gave up one home page for everyone</p><div class="ctl"><button class="tap o" data-jump="sip:dash">Dashboard in the prototype ↓</button><button class="tap o" data-jump="sip:explore">Explore in the prototype ↓</button></div></div>
+<div class="fx-i" data-src="../assets/imobile/p-compare.webp" data-w="360" data-h="1316" data-alt="Two funds compared side by side" data-pins='[[50, 0.16, "Two funds side by side"], [50, 0.37, "Returns against time"], [50, 0.53, "Cost: expense ratio for each"]]'><h3>Fund details as the one decision page</h3><p>Returns, benchmark comparison, cost, then a calculator, with SIP and One time buttons at the bottom. <strong class="hl">The separate Invest Now screen is gone</strong>, and two funds can be compared side by side.</p><p class="ev">8 of 12 compare · almost nobody found the calculator</p><div class="ctl"><button class="tap o" data-jump="sip:fund">Fund details in the prototype ↓</button></div></div>
+<div class="fx-i" data-src="../assets/imobile/p-explore.webp" data-w="360" data-h="2247" data-alt="Explore screen with risk chips on every fund card and filter chips" data-pins='[[22, 0.383, "Risk labelled on the card"], [60, 0.505, "Risk, category and fund house as chips"]]'><h3>Filters people can see</h3><p>Risk, category and fund house as chips, with a sheet for detail. <strong class="hl">Risk is labelled on every card</strong>.</p><p class="ev">Filters were hidden; every fund looked equally risky</p></div>
+<div class="fx-i" data-src="../assets/imobile/p-risk-profile.webp" data-w="360" data-h="867" data-alt="Risk profile result with allocation and fund recommendations" data-pins='[[50, 0.36, "The profile, in plain words"], [50, 0.47, "Retake after 90 days"], [50, 0.66, "Suggested allocation"], [50, 0.88, "Fund recommendations"]]'><h3>Risk check at the point of need</h3><p>A sheet that appears <strong class="hl">when a recommendation needs it</strong>, with "Skip for later". The profile suggests an allocation and funds.</p><p class="ev">Most drop-off happened at the mandatory check · gave up a profile for everyone on day one</p><div class="ctl"><button class="tap o" data-jump="goal:risk">Risk sheet in the prototype ↓</button></div></div>
+<div class="fx-i" data-src="../assets/imobile/p-sip-stepup.webp" data-w="360" data-h="1008" data-alt="SIP form with amount chips and automatic step-up" data-pins='[[50, 0.35, "Amount chips"], [20, 0.62, "Optional automatic step-up"], [30, 0.88, "Runs until cancelled, no instalment count"]]'><h3>A shorter SIP</h3><p>One form with amount chips, optional step-up and <strong class="hl">no instalment count</strong>. Every SIP lives under Systematic plans.</p><p class="ev">Most SIPs are open-ended · 12 steps and fields down to 7</p><div class="ctl"><button class="tap o" data-jump="sip:sipform">SIP form in the prototype ↓</button></div></div>
+<div class="fx-i" data-src="../assets/imobile/d-my-investment.webp" data-w="360" data-h="1178" data-alt="Single investment with value, returns, XIRR and benchmark" data-pins='[[50, 0.22, "Value, returns and XIRR"], [50, 0.34, "Against its benchmark"], [50, 0.7, "Switch, sell and stop"]]'><h3>Each investment against its benchmark</h3><p>Value, returns, XIRR and <strong class="hl">whether it beats its benchmark</strong>, with switch, sell and stop one tap away.</p><p class="ev">5 of 12 review allocation</p></div>
+<div class="fx-i" data-src="../assets/imobile/d-goal-setup.webp" data-w="360" data-h="890" data-alt="Goal Pilot setup with goal name, amount, duration and inflation-adjusted total" data-pins='[[30, 0.21, "Name the goal"], [50, 0.45, "Target duration"], [50, 0.75, "Adjusted for inflation"]]'><h3>Goal Pilot</h3><p>Name a goal, <strong class="hl">see it adjusted for inflation</strong>, get a phased plan and SIP options, then <strong class="hl">track it on the dashboard</strong>.</p><p class="ev">No competitor tracks goals · goal questions answered by 6, so a direction to test · gave up the AI assistant</p><div class="ctl"><button class="tap o" data-jump="goal:gsetup">Goal Pilot in the prototype ↓</button></div></div>
+</div></div>
 </section>
 
 <section class="sec" id="sip">
