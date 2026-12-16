@@ -126,17 +126,24 @@ window.CASE = (() => {
 })();
 
 /* Feature walkthrough: .fx > .fx-list > .fx-i[data-src,data-w,data-h,data-alt,data-pins]
-   One screen at a time; numbered pins mark each feature; plays through on its own until touched. */
+   One screen at a time. Each feature gets a short label with an arrow pointing at it:
+   beside the device when there is room, on the screen itself when there isn't.
+   Plays through on its own until touched. */
 (() => {
   const { reduce, esc } = window.CASE;
+  const NS = "http://www.w3.org/2000/svg";
   const DWELL = 2600, BARE = 4200;
+  let mk = 0;
   document.querySelectorAll(".fx").forEach((fx) => {
     const items = [...fx.querySelectorAll(".fx-i")];
     const stage = document.createElement("div"); stage.className = "fx-stage";
-    stage.innerHTML = `<div class="fx-dev"><div class="fx-vp" tabindex="0" aria-label="Screen, scrollable"></div></div>`;
+    stage.innerHTML = `<div class="fx-dev"><div class="fx-vp" tabindex="0" aria-label="Screen, scrollable"></div></div><div class="fx-ann" aria-hidden="true"><svg></svg></div>`;
     fx.appendChild(stage);
-    const vp = stage.querySelector(".fx-vp");
-    const S = items.map((it, i) => {
+    const vp = stage.querySelector(".fx-vp"), ann = stage.querySelector(".fx-ann"), svg = ann.querySelector("svg");
+    const id = "fxa" + mk++;
+    svg.innerHTML = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z"/></marker></defs><g></g>`;
+    const g = svg.querySelector("g");
+    const S = items.map((it) => {
       const h3 = it.querySelector("h3");
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "fx-h"; btn.innerHTML = h3.innerHTML + '<span class="fx-pr"><i></i></span>';
@@ -145,55 +152,87 @@ window.CASE = (() => {
       const wrap = document.createElement("div");
       [...it.childNodes].filter((n) => n !== h3).forEach((n) => wrap.appendChild(n));
       body.appendChild(wrap); it.appendChild(body);
-      const id = `fx${Math.random().toString(36).slice(2, 7)}`;
-      btn.setAttribute("aria-controls", id); body.id = id;
       const pins = JSON.parse(it.dataset.pins || "[]");
       const scr = document.createElement("div"); scr.className = "fx-scr";
       scr.innerHTML = `<img src="${it.dataset.src}" alt="${esc(it.dataset.alt || "")}" width="${it.dataset.w}" height="${it.dataset.h}" loading="lazy">` +
-        pins.map((p, k) => `<button type="button" class="fx-pin" style="left:${p[0]}%;top:${p[1] * 100}%" aria-label="${esc(p[2])}">${k + 1}</button>`).join("");
+        pins.map((p) => `<i class="fx-pt" style="left:${p[0]}%;top:${p[1] * 100}%"></i>`).join("");
       vp.appendChild(scr);
-      let notes = [];
-      if (pins.length) {
-        const ol = document.createElement("ol"); ol.className = "fx-notes";
-        ol.innerHTML = pins.map((p, k) => `<li><button type="button"><b>${k + 1}</b><span>${esc(p[2])}</span></button></li>`).join("");
-        const ev = wrap.querySelector(".ev");
-        ev ? wrap.insertBefore(ol, ev) : wrap.appendChild(ol);
-        notes = [...ol.querySelectorAll("button")];
-      }
-      return { it, btn, scr, pins, pinEls: [...scr.querySelectorAll(".fx-pin")], notes, bar: btn.querySelector(".fx-pr i") };
+      const labels = pins.map((p) => { const l = document.createElement("button"); l.type = "button"; l.className = "fx-lab"; l.textContent = p[2]; l.tabIndex = -1; ann.appendChild(l); return l; });
+      // the labels are drawn for sighted readers; give screen readers the same list in the text
+      if (pins.length) { const ul = document.createElement("ul"); ul.className = "fx-sr"; ul.innerHTML = pins.map((p) => `<li>${esc(p[2])}</li>`).join(""); wrap.appendChild(ul); }
+      return { it, btn, scr, pins, pts: [...scr.querySelectorAll(".fx-pt")], labels, bar: btn.querySelector(".fx-pr i") };
     });
-    let cur = -1, pin = -1, timer = 0, auto = !reduce, inView = false, t0 = 0, total = 0, raf = 0;
+    let cur = -1, pin = -1, timer = 0, auto = !reduce, inView = false, t0 = 0, total = 0, raf = 0, lr = 0;
+
+    // place labels and draw arrows
+    const layout = () => {
+      cancelAnimationFrame(lr);
+      lr = requestAnimationFrame(() => {
+        const s = S[cur]; if (!s) return;
+        S.forEach((o) => o !== s && o.labels.forEach((l) => l.classList.remove("show", "on")));
+        const A = ann.getBoundingClientRect(), V = vp.getBoundingClientRect();
+        const side = fx.classList.contains("side");
+        const pts = s.pts.map((p, k) => { const r = p.getBoundingClientRect(); return { k, x: r.left + r.width / 2 - A.left, y: r.top + r.height / 2 - A.top, vis: r.top >= V.top - 2 && r.bottom <= V.bottom + 2 }; });
+        const vis = pts.filter((p) => p.vis);
+        s.labels.forEach((l, k) => l.classList.toggle("show", pts[k].vis));
+        let paths = "";
+        if (side) {
+          // stack labels in the gutter to the right of the device, in the order of their targets
+          const gx = V.right - A.left + 28; let floor = 0;
+          vis.sort((a, b) => a.y - b.y).forEach((p) => {
+            const l = s.labels[p.k], h = l.offsetHeight;
+            let y = Math.max(p.y - h / 2, floor); y = Math.min(y, A.height - h);
+            floor = y + h + 8;
+            l.style.left = gx + "px"; l.style.top = y + "px"; l.style.right = "auto";
+            const ly = y + h / 2, sx = gx - 4;
+            const d = `M${sx},${ly} C${sx - 24},${ly} ${p.x + 30},${p.y} ${p.x + 9},${p.y}`;
+            paths += `<path class="halo" d="${d}"/><path class="${p.k === pin ? "on" : ""}" d="${d}" marker-end="url(#${id})"/>`;
+          });
+        } else {
+          // put each label on the screen, just above its target, on the roomier side
+          vis.forEach((p) => {
+            const l = s.labels[p.k], w = l.offsetWidth, h = l.offsetHeight;
+            const left = p.x > A.width / 2;
+            let x = left ? p.x - w - 26 : p.x + 26; x = Math.max(6, Math.min(A.width - w - 6, x));
+            let y = p.y - h - 18; if (y < V.top - A.top + 4) y = p.y + 18;
+            l.style.left = x + "px"; l.style.top = y + "px"; l.style.right = "auto";
+            const ex = left ? x + w : x, ey = y + h / 2;
+            const d = `M${ex},${ey} Q${p.x},${ey} ${p.x},${p.y + (y < p.y ? -8 : 8)}`;
+            paths += `<path class="halo" d="${d}"/><path class="${p.k === pin ? "on" : ""}" d="${d}" marker-end="url(#${id})"/>`;
+          });
+        }
+        g.innerHTML = paths;
+      });
+    };
     const scrollTo = (y, smooth) => {
-      const s = S[cur]; const img = s.scr.querySelector("img");
+      const img = S[cur].scr.querySelector("img");
       const top = Math.max(0, y * img.offsetHeight - vp.clientHeight * 0.42);
       vp.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "auto" });
     };
     const setPin = (k, smooth = true) => {
       const s = S[cur]; pin = k;
-      s.pinEls.forEach((p, j) => p.classList.toggle("on", j === k));
-      s.notes.forEach((n, j) => n.classList.toggle("on", j === k));
+      s.pts.forEach((p, j) => p.classList.toggle("on", j === k));
+      s.labels.forEach((l, j) => l.classList.toggle("on", j === k));
       if (k >= 0) scrollTo(s.pins[k][1], smooth);
+      layout();
     };
     const show = (i, smooth = true) => {
       if (i === cur) return;
       cur = i;
       S.forEach((s, j) => { const on = j === i; s.it.classList.toggle("on", on); s.btn.setAttribute("aria-expanded", on); s.scr.classList.toggle("on", on); s.bar.style.transform = "scaleX(0)"; });
       vp.scrollTop = 0;
+      const img = S[i].scr.querySelector("img");
+      if (!img.complete) img.addEventListener("load", layout, { once: true });
       setPin(S[i].pins.length ? 0 : -1, false);
       if (S[i].pins.length) requestAnimationFrame(() => scrollTo(S[i].pins[0][1], smooth));
     };
     const stop = () => { auto = false; fx.classList.remove("auto"); clearTimeout(timer); cancelAnimationFrame(raf); S.forEach((s) => (s.bar.style.transform = "scaleX(0)")); };
-    const tick = () => {
-      const p = Math.min(1, (performance.now() - t0) / total);
-      S[cur].bar.style.transform = `scaleX(${p})`;
-      if (p < 1 && auto) raf = requestAnimationFrame(tick);
-    };
+    const tick = () => { const p = Math.min(1, (performance.now() - t0) / total); S[cur].bar.style.transform = `scaleX(${p})`; if (p < 1 && auto) raf = requestAnimationFrame(tick); };
     const step = () => {
       if (!auto || !inView) return;
       const s = S[cur];
       if (pin < s.pins.length - 1) { setPin(pin + 1); timer = setTimeout(step, DWELL); return; }
-      show((cur + 1) % S.length);
-      run();
+      show((cur + 1) % S.length); run();
     };
     const run = () => {
       if (!auto || !inView) return;
@@ -204,15 +243,17 @@ window.CASE = (() => {
     };
     S.forEach((s, i) => {
       s.btn.addEventListener("click", () => { stop(); show(i); });
-      s.notes.forEach((n, k) => { n.addEventListener("click", () => { stop(); setPin(k); }); n.addEventListener("pointerenter", () => { if (!auto) setPin(k); }); });
-      s.pinEls.forEach((p, k) => p.addEventListener("click", () => { stop(); setPin(k); }));
+      s.labels.forEach((l, k) => { l.addEventListener("click", () => { stop(); setPin(k); }); l.addEventListener("pointerenter", () => { if (!auto) setPin(k); }); });
     });
     ["pointerdown", "wheel", "keydown", "touchstart"].forEach((ev) => fx.addEventListener(ev, () => auto && stop(), { passive: true }));
+    vp.addEventListener("scroll", layout, { passive: true });
+    const fit = () => { fx.classList.toggle("side", fx.dataset.frame !== "browser" && fx.clientWidth >= 820); layout(); };
+    new ResizeObserver(fit).observe(fx);
     if (auto) fx.classList.add("auto");
-    show(0, false);
+    show(0, false); fit();
     new IntersectionObserver((es) => es.forEach((e) => {
       inView = e.isIntersecting;
-      if (inView) run(); else { clearTimeout(timer); cancelAnimationFrame(raf); }
+      if (inView) { layout(); run(); } else { clearTimeout(timer); cancelAnimationFrame(raf); }
     }), { threshold: 0.45 }).observe(fx);
   });
 })();

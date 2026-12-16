@@ -279,7 +279,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
 <h1>Teerth Saathi, a volunteer captain app for Kumbh</h1>
-<p class="lede">A two-day hackathon: how might one volunteer captain run fifty people inside a crowd of millions, from a phone she checks while walking?</p>
+<p class="lede">A two-day hackathon: helping one volunteer captain run fifty people in a crowd of millions, from a phone she checks on the move.</p>
 <ul class="meta">
 <li><span class="k">Brief</span>Design hackathon, Track D: Volunteer Captain App</li>
 <li><span class="k">Timeline</span>Two days, at college</li>
@@ -302,8 +302,8 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="brief">
 <span class="k">The brief</span>
-<h2>One captain, fifty volunteers, and a crowd she can't see over</h2>
-<p>Our track gave us Priya, a 34-year-old NGO coordinator working as a volunteer captain at Kumbh. She <strong class="hl">manages fifty volunteers on the ground</strong>, has to stay mobile, and <strong class="hl">can't sit at a desk</strong>. Her worry, in the brief's words: "I can't be everywhere. What if someone needs help and I don't know?"</p>
+<h2>One captain, fifty volunteers, no view over the crowd</h2>
+<p>Our track gave us Priya, 34, an NGO coordinator and volunteer captain at Kumbh. She <strong class="hl">manages fifty volunteers on the ground</strong>, is always moving, and <strong class="hl">can't sit at a desk</strong>. Her worry, in the brief's words: "I can't be everywhere. What if someone needs help and I don't know?"</p>
 <p>The brief split her job into <strong class="hl">three problems</strong>, each with its own constraints.</p>
 <div class="cards">
 <div class="card"><span class="k">D1</span><b>Knowing where to deploy</b><p>Which tasks are most urgent right now, and who is free? Assigning someone should take <strong class="hl">under 30 seconds, on a phone, while walking, on a patchy network</strong>.</p></div>
@@ -319,8 +319,8 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="system">
 <span class="k">Understanding the system</span>
-<h2>Before the screens, the people and pressures around her</h2>
-<p>The first brainstorm, which I was part of, was about <strong class="hl">the system Priya works inside rather than the app</strong>. We listed everyone a volunteer captain deals with, from the command center and lost and found to sanitation workers, cattle owners and the NDRF, and sorted them by how closely they touch her work.</p>
+<h2>The people and pressures around her</h2>
+<p>Our first brainstorm was about <strong class="hl">the system Priya works inside rather than the app</strong>. We listed everyone a captain deals with, from the command center to cattle owners and the NDRF, and sorted them by how closely they touch her work.</p>
 <div class="rings" id="rings">
 <div class="rings-art" role="group" aria-label="Pick a ring">
 <button type="button" data-r="3" class="r3"><span>Tertiary</span></button>
@@ -357,10 +357,10 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="scenarios">
 <span class="k">Scenarios and tasks · my part</span>
-<h2>Turning a day at Kumbh into tasks we could design for</h2>
-<p>Once the empathy map was up, I took on <strong class="hl">scenario mapping</strong>. I wrote out everything that could happen to a captain in a day: a medical emergency at the riverbank, a lost child at a help desk, a gate closed for congestion, a volunteer who's late because of traffic diversions, barricades that need moving. Then I <strong class="hl">sorted them by when in the day they happen</strong>.</p>
+<h2>A day at Kumbh, turned into tasks</h2>
+<p>Once the empathy map was up, I took on <strong class="hl">scenario mapping</strong>. I listed everything that could happen to a captain in a day, from a medical emergency at the riverbank to a lost child at a help desk, and <strong class="hl">sorted them by when in the day they happen</strong>.</p>
 <div class="day2" id="day2"><div class="day2-t" role="tablist" aria-label="A captain's day"><button type="button" role="tab" aria-selected="false" data-i="0"><i></i><b>Start of the day</b><p>Roll call, briefings, who is where</p></button><button type="button" role="tab" aria-selected="true" data-i="1"><i></i><b>Live monitoring and incidents</b><p>Crowd surges, medical help, lost people</p></button><button type="button" role="tab" aria-selected="false" data-i="2"><i></i><b>Resource assessment</b><p>Who is free, who is tired, what's needed</p></button><button type="button" role="tab" aria-selected="false" data-i="3"><i></i><b>Information and communication</b><p>Command center, other captains, volunteers</p></button><button type="button" role="tab" aria-selected="false" data-i="4"><i></i><b>End of shift</b><p>Closing tasks, handover, reports</p></button></div><div class="day2-p" aria-live="polite"></div></div><script type="application/json" id="dayData">[["A volunteer is late because of traffic diversions"], ["A medical emergency at the riverbank", "A lost child at a help desk", "A gate closed for congestion", "Barricades that need moving"], [], [], []]</script>
-<p>From those scenarios I pulled out the tasks a captain actually performs, and <strong class="hl">grouped situations that call for the same response</strong>. A stampede risk and a closed gate are different events, but both mean "move people to a zone, fast." That grouping is why the app has <strong class="hl">a handful of task types and not a long menu of incidents</strong>. We then ranked the tasks from Priority 1, high frequency, to Priority 4, rare.</p>
+<p>From those I pulled out the tasks a captain actually does, and <strong class="hl">grouped situations that call for the same response</strong>. A stampede risk and a closed gate both mean "move people to a zone, fast." So the app has <strong class="hl">a handful of task types and not a long menu of incidents</strong>. We ranked tasks from Priority 1 (frequent) to Priority 4 (rare).</p>
 <div class="merge" aria-label="Two events, one response"><span>Stampede risk</span><span>A closed gate</span><em aria-hidden="true">→</em><b>Move people to a zone, fast</b></div>
 <p>The whole chain, from stakeholders to empathy, scenarios, tasks and features. Each board fed the next.</p>
 <div class="chain" id="chain"><ol><li><button type="button" data-i="0" aria-pressed="true"><span>01</span>Stakeholder maps</button></li><li><button type="button" data-i="1" aria-pressed="false"><span>02</span>Empathy mapping</button></li><li><button type="button" data-i="2" aria-pressed="false"><span>03</span>Scenario mapping</button></li><li><button type="button" data-i="3" aria-pressed="false"><span>04</span>Task identification</button></li><li><button type="button" data-i="4" aria-pressed="false"><span>05</span>Feature list</button></li></ol><div class="chain-p"></div><button type="button" class="linkbtn zoom" data-full="../assets/teerth/methods.webp">See the five boards ↗</button></div><script type="application/json" id="chainData">[["The people and organisations volunteers deal with during their work.", "#rings"], ["What goes on in Priya&#39;s mind through her day.", "#pers"], ["Every task and scenario that could take place in a day.", "#day2"], ["The tasks Priya carries out every day as a volunteer captain at Kumbh.", "#day2"], ["The key features, how often she&#39;d use each, and the impact each would have.", "#mx"]]</script>
@@ -368,7 +368,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="priorities">
 <span class="k">Choosing what to build</span>
-<h2>Plotted by impact and how often she'd need it</h2>
+<h2>Ranked by impact and frequency</h2>
 <p>With two days, we couldn't build everything. We put every feature idea on an <strong class="hl">impact × frequency wall</strong> and built from the top: the things Priya would use constantly and that would change her day the most.</p>
 <div class="mx2" id="mx">
 <div class="pills" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-f="all">All ideas</button><button type="button" aria-pressed="false" data-f="ai">AI ideas</button><button type="button" aria-pressed="false" data-f="built">In the final app</button></div>
@@ -389,10 +389,10 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="flows">
 <span class="k">Flows and structure</span>
-<h2>Designing for the moment two zones need help at once</h2>
+<h2>When two zones need help at once</h2>
 <p>The hardest flow wasn't a happy path. It was <strong class="hl">what happens when a captain runs out of people</strong>. We mapped it across three roles: volunteer, volunteer captain and supervisor. Pick what happens to follow the path.</p>
 
-<p>At each step we marked where stress would break things (in yellow) and what the system should do about it (in green). Volunteers send duplicate, messy alerts, so the app asks for structured fields and <strong class="hl">groups alerts by zone and type</strong>. Captains have seconds to judge, so the dashboard shows zone load and <strong class="hl">suggests safe reassignments</strong>. Supervisors get flooded with fragmented requests, so <strong class="hl">only grouped alerts that failed locally escalate</strong>, each with a clear priority.</p>
+<p>At each step we marked where stress breaks things and what the system should do. Volunteers send messy duplicates, so the app asks for structured fields and <strong class="hl">groups alerts by zone and type</strong>. Captains have seconds, so the dashboard shows zone load and <strong class="hl">suggests safe reassignments</strong>. Supervisors get flooded, so <strong class="hl">only grouped alerts that failed locally escalate</strong>, each with a clear priority.</p>
 <div class="sf" id="sf">
 <div class="pills" role="group" aria-label="Pick what happens"><button type="button" aria-pressed="false" data-p="0">Not critical</button><button type="button" aria-pressed="false" data-p="1">She has the people</button><button type="button" aria-pressed="false" data-p="2">The next captain helps</button><button type="button" aria-pressed="true" data-p="3">The supervisor reallocates</button><button type="button" aria-pressed="false" data-p="4">No spare capacity anywhere</button></div>
 <div class="sf-lanes"><span>Volunteer</span><span>Volunteer captain</span><span>Supervisor</span></div>
@@ -410,12 +410,12 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="ai">
 <span class="k">Where AI helps</span>
-<h2>Four places where the phone should do the thinking</h2>
+<h2>Where the phone does the thinking</h2>
 <p>We <strong class="hl">only used AI where it saved Priya time or attention</strong>, never just to have it.</p>
 
 <div class="fx" data-frame="phone"><div class="fx-list">
-<div class="fx-i" data-src="../assets/teerth/ai-sequence.webp" data-w="520" data-h="2799" data-alt="Seven steps of the task sheet: empty, typing a sentence, the sentence parsed into coloured tags, then a Crowd Handling task with AI recommended volunteers" data-pins='[[50, 0.04, "An empty task sheet"], [50, 0.31, "One sentence, typed or spoken"], [50, 0.69, "Time, type, priority and people as tags"], [50, 0.87, "A task, ready to create"]]'><h3>Write a task the way you'd say it</h3><p>Filling in time, category, priority and headcount on a form takes too long when you're walking. <strong class="hl">Priya types or says one sentence</strong>, "Today at 3 pm, there will be requirement of 4 people to handle crowd at a mid priority", and the app pulls out the time, type, priority and number of people as tags she can check before going on.</p><p class="ev">Brief: assign in under 30 seconds, minimal taps</p></div>
-<div class="fx-i" data-src="../assets/teerth/task-ai.webp" data-w="786" data-h="1000" data-alt="Crowd Handling task in Zone A for 4 people at 15:00, with AI recommended allocation: Kavita, Priya, Rahul and Amit Gupta" data-pins='[[25, 0.13, "Zone and headcount from her sentence"], [50, 0.7, "AI recommended allocation"], [90, 0.04, "She still taps Create"]]'><h3>Suggest who should go</h3><p>The next screen <strong class="hl">recommends volunteers for the task</strong>. It draws on what each profile holds: where they are, their skills (first aid, multilingual, coordination), their limitations (limited mobility, heat sensitivity) and their energy level. Priya sees the suggestion before she taps Create.</p><p class="ev">Brief: know who is free vs already assigned</p></div>
+<div class="fx-i" data-src="../assets/teerth/ai-sequence.webp" data-w="520" data-h="2799" data-alt="Seven steps of the task sheet: empty, typing a sentence, the sentence parsed into coloured tags, then a Crowd Handling task with AI recommended volunteers" data-pins='[[50, 0.04, "An empty task sheet"], [50, 0.31, "One sentence, typed or spoken"], [50, 0.69, "Time, type, priority and people as tags"], [50, 0.87, "A task, ready to create"]]'><h3>Write a task the way you'd say it</h3><p>A form for time, category, priority and headcount is too slow on foot. <strong class="hl">Priya types or says one sentence</strong>, "Today at 3 pm, there will be requirement of 4 people to handle crowd at a mid priority", and the app turns it into tags she can check.</p><p class="ev">Brief: assign in under 30 seconds, minimal taps</p></div>
+<div class="fx-i" data-src="../assets/teerth/task-ai.webp" data-w="786" data-h="1000" data-alt="Crowd Handling task in Zone A for 4 people at 15:00, with AI recommended allocation: Kavita, Priya, Rahul and Amit Gupta" data-pins='[[25, 0.13, "Zone and headcount from her sentence"], [50, 0.7, "AI recommended allocation"], [90, 0.04, "She still taps Create"]]'><h3>Suggest who should go</h3><p>The next screen <strong class="hl">recommends volunteers for the task</strong>. It weighs location, skills, limitations and energy level, and Priya sees the pick before she taps Create.</p><p class="ev">Brief: know who is free vs already assigned</p></div>
 <div class="fx-i" data-src="../assets/teerth/map-heat.webp" data-w="511" data-h="1108" data-alt="Map with a crowd density heat layer over the zones" data-pins='[[62, 0.37, "Density from camera feeds"], [22, 0.93, "Crowd density, volunteers and events as tabs"]]'><h3>See the crowd before it peaks</h3><p>The map layers crowd density from camera feeds over the zones, with volunteers and events as separate tabs. The brief offered 30-minute density predictions, so the goal is to <strong class="hl">place people before a surge, not after</strong>.</p><p class="ev">Brief: spot high density with no volunteers nearby</p></div>
 <div class="fx-i" data-src="../assets/teerth/volunteer.webp" data-w="786" data-h="1704" data-alt="Volunteer profile for Ramesh Sharma, 32, in Zone A near the river front, with an energy bar at four of five, skills, limitations and allocated tasks" data-pins='[[50, 0.34, "Energy level"], [40, 0.53, "Skills"], [40, 0.65, "Limitations"]]'><h3>Look after the volunteers</h3><p>Each volunteer has an <strong class="hl">energy level</strong>, estimated from the number of tasks they've done, stress and time on duty. It keeps the same few reliable people from being sent out again and again.</p><p class="ev">Deck: energy tracked from tasks, stress and duty time</p></div>
 </div></div>
@@ -423,25 +423,25 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="ui">
 <span class="k">The interface</span>
-<h2>A home screen that changes its headline, not its layout</h2>
+<h2>Same layout, new headline</h2>
 <p>Priya glances at her phone between conversations. So the top of Home says one thing, <strong class="hl">the most important thing right now</strong>, and the rest stays where her thumb expects it. The background shifts colour with the message: <strong class="hl">green when all is calm, red when a priority alert is waiting</strong>.</p>
 <p>The other screens follow the brief's tasks closely.</p>
 <div class="fx" data-frame="phone"><div class="fx-list">
 <div class="fx-i" data-src="../assets/teerth/home-clear.webp" data-w="786" data-h="1704" data-alt="Home screen reading Awesome! Nothing new came up. You're all sorted." data-pins='[[50, 0.25, "One headline: nothing new"], [50, 0.45, "Alerts and New task, always in the same place"], [50, 0.64, "Volunteers and tasks for the day"]]'><h3>Nothing new</h3><p>When all is calm, Home says so in one line.</p></div>
 <div class="fx-i" data-src="../assets/teerth/home-alert.webp" data-w="786" data-h="1704" data-alt="Home screen reading Priority Alert waiting with a View details button" data-pins='[[50, 0.25, "The headline changes"], [50, 0.33, "View details"]]'><h3>Priority alert waiting</h3><p>The same layout, with a new headline and a red background.</p></div>
-<div class="fx-i" data-src="../assets/teerth/crowd-surge.webp" data-w="786" data-h="1704" data-alt="Full-screen red alert from the Command and Control Center: Crowd Surge, Zone A, with Assign Task and Ignore buttons" data-pins='[[30, 0.22, "Who sent it"], [50, 0.66, "What and where"], [50, 0.83, "Assign a task or ignore"]]'><h3>Priority alerts show over other apps</h3><p>A crowd surge from the command center takes the whole screen.</p></div>
-<div class="fx-i" data-src="../assets/teerth/tasks.webp" data-w="786" data-h="1704" data-alt="Tasks for Thursday 15 January, each with zone, headcount, ID, time, status and priority, with a coloured priority bar on the right" data-pins='[[60, 0.21, "Pick a day"], [20, 0.35, "Status in colour"], [97, 0.43, "Priority bar on the edge"]]'><h3>Tasks by day, with status and priority at a glance</h3><p>Each task shows zone, headcount, ID, time, status and priority.</p></div>
-<div class="fx-i" data-src="../assets/teerth/task-detail.webp" data-w="786" data-h="1704" data-alt="Task information for Assist in medical emergency, with chat, contact authority, request update and close task buttons, instructions and a map of the zone" data-pins='[[50, 0.42, "Act, check in or close"], [50, 0.56, "Instructions"], [50, 0.78, "The zone on a map"]]'><h3>One task: act, check in or close it</h3><p>Chat, contact an authority, request an update or close the task.</p></div>
+<div class="fx-i" data-src="../assets/teerth/crowd-surge.webp" data-w="786" data-h="1704" data-alt="Full-screen red alert from the Command and Control Center: Crowd Surge, Zone A, with Assign Task and Ignore buttons" data-pins='[[30, 0.22, "Who sent it"], [50, 0.66, "What and where"], [50, 0.83, "Assign a task or ignore"]]'><h3>Alerts over other apps</h3><p>A crowd surge from the command center takes the whole screen.</p></div>
+<div class="fx-i" data-src="../assets/teerth/tasks.webp" data-w="786" data-h="1704" data-alt="Tasks for Thursday 15 January, each with zone, headcount, ID, time, status and priority, with a coloured priority bar on the right" data-pins='[[60, 0.21, "Pick a day"], [20, 0.35, "Status in colour"], [97, 0.43, "Priority bar on the edge"]]'><h3>Tasks by day</h3><p>Each task shows zone, headcount, ID, time, status and priority.</p></div>
+<div class="fx-i" data-src="../assets/teerth/task-detail.webp" data-w="786" data-h="1704" data-alt="Task information for Assist in medical emergency, with chat, contact authority, request update and close task buttons, instructions and a map of the zone" data-pins='[[50, 0.42, "Act, check in or close"], [50, 0.56, "Instructions"], [50, 0.78, "The zone on a map"]]'><h3>Act on a task</h3><p>Chat, contact an authority, request an update or close the task.</p></div>
 <div class="fx-i" data-src="../assets/teerth/alerts.webp" data-w="590" data-h="1278" data-alt="Alerts list: medical request, security update, lost and found, public announcement, team update and resource update, each with a time" data-pins='[[30, 0.2, "Labelled by type"], [85, 0.25, "How long ago"]]'><h3>Alerts labelled by type</h3><p>Medical, security, lost and found, announcements, team and resource updates, each with a time.</p></div>
-<div class="fx-i" data-src="../assets/teerth/chats.webp" data-w="590" data-h="1278" data-alt="Chats with tabs for Volunteers, Groups and Authorities, and messages from volunteers about crowds, desks and barricades" data-pins='[[50, 0.19, "Volunteers, Groups, Authorities"], [50, 0.5, "Messages from the ground"]]'><h3>Chats split by who you're talking to</h3><p>Volunteers, groups and authorities each have a tab.</p></div>
+<div class="fx-i" data-src="../assets/teerth/chats.webp" data-w="590" data-h="1278" data-alt="Chats with tabs for Volunteers, Groups and Authorities, and messages from volunteers about crowds, desks and barricades" data-pins='[[50, 0.19, "Volunteers, Groups, Authorities"], [50, 0.5, "Messages from the ground"]]'><h3>Chats by audience</h3><p>Volunteers, groups and authorities each have a tab.</p></div>
 <div class="fx-i" data-src="../assets/teerth/map-zones.webp" data-w="511" data-h="1108" data-alt="Map divided into coloured zones A to G along the river" data-pins='[[30, 0.3, "Lettered zones along the river"]]'><h3>Zones as the shared language</h3><p>Every task, alert and volunteer is placed in a lettered zone.</p></div>
 </div></div>
 </section>
 
 <section class="sec" id="identity">
 <span class="k">Visual identity and design system</span>
-<h2>Colours chosen not to add stress</h2>
-<p>The palette, East Bay indigo, Mariner blue and Tan, was picked to stay calm under pressure. Text passes <strong class="hl">WCAG 2.1 AAA at 7:1</strong>, objects reach 4.52:1, and nothing is smaller than 16px. We set it in Noto Sans and Noto Sans Devanagari so Hindi and English sit together. We drew four motifs, Kamal, Shine, Courtyard and Petal, and the logo is two hands holding: <strong class="hl">a saathi, a companion</strong>.</p>
+<h2>Colours that don't add stress</h2>
+<p>East Bay indigo, Mariner blue and Tan stay calm under pressure. Text passes <strong class="hl">WCAG 2.1 AAA at 7:1</strong>, objects 4.52:1, and nothing is under 16px. Noto Sans and Noto Sans Devanagari let Hindi and English sit together. Four motifs, and a logo of two hands holding: <strong class="hl">a saathi, a companion</strong>.</p>
 <div class="vi" id="vi">
 <div class="vi-pal"><span class="k">Palette · pick a text and a background</span>
 <div class="vi-sw"><div class="sw" style="--c:#3271D7"><b>Mariner</b><code>#3271D7</code><span><button type="button" data-fg="#3271D7" aria-label="Mariner as text">Text</button><button type="button" data-bg="#3271D7" aria-label="Mariner as background">Bg</button></span></div><div class="sw" style="--c:#FFFFFF"><b>White</b><code>#FFFFFF</code><span><button type="button" data-fg="#FFFFFF" aria-label="White as text">Text</button><button type="button" data-bg="#FFFFFF" aria-label="White as background">Bg</button></span></div><div class="sw" style="--c:#40437D"><b>East Bay</b><code>#40437D</code><span><button type="button" data-fg="#40437D" aria-label="East Bay as text">Text</button><button type="button" data-bg="#40437D" aria-label="East Bay as background">Bg</button></span></div><div class="sw" style="--c:#D1B47E"><b>Tan</b><code>#D1B47E</code><span><button type="button" data-fg="#D1B47E" aria-label="Tan as text">Text</button><button type="button" data-bg="#D1B47E" aria-label="Tan as background">Bg</button></span></div></div>
@@ -469,7 +469,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 
 <section class="sec" id="reflection">
 <span class="k">Looking back</span>
-<h2>What two days taught me about designing for a crowd</h2>
+<h2>What two days taught me</h2>
 <p><strong class="hl">The most useful hour of the hackathon was the one spent on scenarios</strong>. Once a day at Kumbh was on the wall as tasks and groups of situations, the features almost chose themselves, and the team could split work without losing the thread.</p>
 <p>With more time, I'd want to:</p>
 <ul class="tick">

@@ -124,7 +124,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
 <h1>Trinetra, asking satellite images questions in plain language</h1>
-<p class="lede">A natural language interface that lets non-experts read satellite imagery, designed hand in hand with engineers for ISRO's challenge at Inter IIT Tech Meet 2025.</p>
+<p class="lede">A plain-language interface for reading satellite images, designed with engineers for ISRO's challenge at Inter IIT Tech Meet 2025.</p>
 <ul class="meta">
 <li><span class="k">Role</span>UX and interface designer</li>
 <li><span class="k">Year</span>2025</li>
@@ -146,8 +146,8 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="context">
 <span class="k">Context</span>
 <h2>Where this started</h2>
-<p>Every day, satellites capture more imagery of the Earth than anyone can look at. That imagery holds answers about crops, floods, ports and cities, but <strong class="hl">getting to them still takes GIS expertise, expensive software and often code</strong>. So the people who need those answers, like planners, officers and researchers, wait on a small pool of experts.</p>
-<p>At Inter IIT Tech Meet 2025, the <strong class="hl">Space Applications Centre (SAC) of ISRO</strong> asked teams to change that. The task was to build a working web platform where anyone could upload a satellite image and <strong class="hl">ask it questions in plain language</strong>. I was <strong class="hl">one of the few designers on a large team of engineers</strong>.</p>
+<p>Satellites capture more of the Earth each day than anyone can look at. The answers about crops, floods, ports and cities are in there, but <strong class="hl">getting to them still takes GIS expertise, expensive software and often code</strong>. So planners, officers and researchers wait on a small pool of experts.</p>
+<p>At Inter IIT Tech Meet 2025, the <strong class="hl">Space Applications Centre (SAC) of ISRO</strong> asked teams to change that: a working web platform where anyone can upload a satellite image and <strong class="hl">ask it questions in plain language</strong>. I was <strong class="hl">one of the few designers on a large team of engineers</strong>.</p>
 </section>
 
 <section class="sec" id="brief">
@@ -164,7 +164,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 
 <section class="sec" id="tech">
 <span class="k">Working with the tech team</span>
-<h2>Designing inside what the model can do</h2>
+<h2>Designing within the model's limits</h2>
 <p>A vision language model can't do everything a person might type, so the first job was to <strong class="hl">learn its limits before drawing anything</strong>. I sat with the engineers and worked through questions like these:</p>
 <ul class="tick">
 <li>What can the model handle right now, and what happens with a raw image?</li>
@@ -195,7 +195,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="evolution">
 <span class="k">Iterations</span>
 <h2>From a map to a workspace</h2>
-<p>My first version opened on a map, like Google Earth, where you could search a place, capture an area (minimum 100 m by 100 m) or upload an image. The next ones put the image, extracted information and a chat side by side. Testing these with the team showed that <strong class="hl">the map pulled attention away from the real task</strong>, which was asking questions about one image.</p>
+<p>My first version opened on a map, like Google Earth: search a place, capture an area (at least 100 m by 100 m) or upload an image. Later ones put the image, findings and a chat side by side. Testing with the team showed <strong class="hl">the map pulled attention away from the real task</strong>, which was asking questions about one image.</p>
 <div class="gal">
 <figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/v1-map.webp" alt="First version: a full-screen satellite map of central India with search, zoom, and buttons to upload an image or capture the map" width="1440" height="1024" loading="lazy"></div></div><figcaption>1. Map first: find a place, then capture it</figcaption></figure>
 <figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/v2-workspace.webp" alt="Second version: an airport image with three planes boxed, a layers list, and a chat column" width="1440" height="1024" loading="lazy"></div></div><figcaption>2. Image, layers and chat in three columns</figcaption></figure>
@@ -209,17 +209,17 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <h2>What made it work for non-experts</h2>
 
 <div class="fx" data-frame="browser"><div class="fx-list">
-<div class="fx-i" data-src="../assets/trinetra/farm-1-count.webp" data-w="1440" data-h="1024" data-alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" data-pins='[[70, 0.31, "Farms boxed on the image"], [20, 0.76, "The answer: 27 farms"], [50, 0.72, "A Farms tab with cropped previews"]]'><h3>Every answer shows up on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. <strong class="hl">Each kind of finding becomes a tab in Results</strong>, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
-<div class="fx-i" data-src="../assets/trinetra/farm-2-crops.webp" data-w="1440" data-h="1024" data-alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" data-pins='[[25, 0.855, "Next questions that fit the image"], [70, 0.31, "The answer drawn on the image"], [63, 0.72, "A new Crops tab beside Farms"]]'><h3>Suggested questions, so nobody faces a blank box</h3><p><strong class="hl">Non-experts often don't know what they can ask</strong>. After each answer the chat <strong class="hl">offers next questions</strong> that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-1-count.webp" data-w="1440" data-h="1024" data-alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" data-pins='[[70, 0.31, "Farms boxed on the image"], [20, 0.76, "The answer: 27 farms"], [50, 0.72, "A Farms tab with cropped previews"]]'><h3>Answers drawn on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. <strong class="hl">Each kind of finding becomes a tab in Results</strong>, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-2-crops.webp" data-w="1440" data-h="1024" data-alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" data-pins='[[25, 0.855, "Next questions that fit the image"], [70, 0.31, "The answer drawn on the image"], [63, 0.72, "A new Crops tab beside Farms"]]'><h3>No blank box</h3><p><strong class="hl">Non-experts often don't know what they can ask</strong>. After each answer the chat <strong class="hl">offers next questions</strong> that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
 <div class="fx-i" data-src="../assets/trinetra/farm-4-change.webp" data-w="1440" data-h="1024" data-alt="Two dates of the same farmland side by side, a radar chart comparing them, and a metadata strip" data-pins='[[60, 0.9, "Metadata: area, place, type, resolution, corners, date"], [70, 0.33, "The same place on two dates"]]'><h3>Context you can trust</h3><p><strong class="hl">A number means little without its scale</strong>. A metadata strip is always visible with the area covered, place name, image type (optical or SAR), resolution, corner coordinates and capture date.</p></div>
 <div class="fx-i" data-src="../assets/trinetra/flood-sar.webp" data-w="1451" data-h="1024" data-alt="A SAR radar image after a flood, with a donut chart of crop risk" data-pins='[[20, 0.72, "Flood risk as a donut chart"], [70, 0.33, "A SAR image, named as one"], [60, 0.66, "Findings sorted into tabs"]]'><h3>Charts when numbers matter</h3><p><strong class="hl">Some answers work better as visuals than as sentences</strong>. Farms are compared on a radar chart, change over the years appears as two images side by side, flood risk is a donut chart, and area measurements come with an accuracy figure so people know how far to trust them.</p></div>
-<div class="fx-i" data-src="../assets/trinetra/state-empty.webp" data-w="1440" data-h="1024" data-alt="Empty state with an illustration in the chat and a drop zone for the image" data-pins='[[70, 0.31, "A drop zone instead of a blank canvas"], [12, 0.45, "The chat explains itself"]]'><h3>Every state, not just the happy path</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and <strong class="hl">the image stays visible</strong>, so people keep their bearings.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/state-empty.webp" data-w="1440" data-h="1024" data-alt="Empty state with an illustration in the chat and a drop zone for the image" data-pins='[[70, 0.31, "A drop zone instead of a blank canvas"], [12, 0.45, "The chat explains itself"]]'><h3>Empty and loading states</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and <strong class="hl">the image stays visible</strong>, so people keep their bearings.</p></div>
 </div></div>
 </section>
 
 <section class="sec" id="prototypes">
 <span class="k">Prototypes</span>
-<h2>Walk through two conversations</h2>
+<h2>Try two conversations</h2>
 <p>Each prototype follows one conversation, screen by screen, as designed. Tap the highlighted chat box to send the next question, or jump to any step.</p>
 <div class="proto" id="pFarm"></div>
 <div class="proto" id="pPort"></div>
