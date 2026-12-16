@@ -100,10 +100,14 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 @media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
 @media(max-width:760px){.dec{grid-template-columns:minmax(0,1fr)}.pair{justify-content:flex-start}.day{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px;gap:8px}.phone{border-width:4px;border-radius:14px}.story{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.nav ul{display:none}.phone.sm{width:min(44vw,200px)}table{font-size:13.5px}th,td{padding:9px 10px}.hero figcaption{font-size:11px}}
+.tldr{margin:28px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 24px 6px}
+.tldr>.k{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
+.tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
 </head>
 <body>
-<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
 
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
@@ -115,6 +119,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <li><span class="k">Team</span>Five designers</li>
 <li><span class="k">My part</span>System brainstorming, scenario mapping, task identification and grouping, then everything we built together</li>
 </ul>
+<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>A volunteer captain at Kumbh runs fifty people inside a crowd of millions, from a phone, while walking, on a patchy network.</dd></div><div><dt>My part</dt><dd>One of five designers. I did the scenario mapping and task grouping that set the app's handful of task types, then designed with the team.</dd></div><div><dt>What we made</dt><dd>A task you can write as one sentence, suggested volunteers, a live crowd map, and a home screen that shows only what matters right now.</dd></div><div><dt>Outcome</dt><dd>Final screens, a flow for when zones run out of people across three roles, and a design system with AAA text contrast, all in two days.</dd></div></dl></section>
 
 <div class="hero" aria-label="Three screens from the final design">
 <figure><div class="phone"><img src="../assets/teerth/home-alert.webp" alt="Home screen with the headline Priority Alert waiting, a View details button, Alerts and New Task buttons, and counts of volunteers and remaining tasks" width="786" height="1704"></div><figcaption>Home that tells you what matters now</figcaption></figure>
@@ -261,8 +266,8 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 <section class="sec" id="reflection">
 <span class="k">Looking back</span>
 <h2>What two days taught me about designing for a crowd</h2>
-<p><mark class="f">Draft, add your own words.</mark> The most useful hour of the hackathon was the one spent on scenarios. Once a day at Kumbh was on the wall as tasks and groups of situations, the features almost chose themselves, and the team could split work without losing the thread.</p>
-<p><mark class="f">Draft, confirm or replace.</mark> With more time, I'd want to:</p>
+<p>The most useful hour of the hackathon was the one spent on scenarios. Once a day at Kumbh was on the wall as tasks and groups of situations, the features almost chose themselves, and the team could split work without losing the thread.</p>
+<p>With more time, I'd want to:</p>
 <ul class="tick">
 <li>Test the one-sentence task with real captains, in Hindi and in noise, to see where the parsing breaks.</li>
 <li>Design the offline states properly: what Priya sees when a report is queued, and when it finally sends.</li>
@@ -272,7 +277,7 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 </section>
 </main>
 </div>
-<footer class="foot"><span>© 2026 Mansi Yadav</span><a href="gambling-ecosystem.html">next case study: Mapping the gambling ecosystem of India →</a></footer>
+<footer class="foot"><span>© 2026 Mansi Yadav</span><a href="imobile.html">next case study: Redefining the mutual funds journey on iMobile →</a></footer>
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbx">Close</button><img alt="" id="lbi"></div>
 <script>

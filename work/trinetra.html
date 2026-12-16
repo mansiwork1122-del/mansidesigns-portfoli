@@ -111,10 +111,14 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 @media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
 @media(max-width:860px){.proto{grid-template-columns:minmax(0,1fr)}.dec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nav ul{display:none}.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.br .bar span{display:none}}
+.tldr{margin:28px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 24px 6px}
+.tldr>.k{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
+.tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
 </head>
 <body>
-<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
 
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
@@ -126,6 +130,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <li><span class="k">Brief from</span>Space Applications Centre, ISRO</li>
 <li><span class="k">Result</span>2nd overall</li>
 </ul>
+<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>Satellite images hold answers about crops, floods and ports, but reading them takes GIS skills that most people who need those answers don't have.</dd></div><div><dt>My part</dt><dd>UX and interface designer on a large engineering team. I mapped who depends on satellite data, chose four use cases with the engineers, and designed the workspace.</dd></div><div><dt>What I did</dt><dd>Three iterations, from a map-first tool to a chat-led workspace where every answer is drawn on the image, with suggested questions and the image's scale always in view.</dd></div><div><dt>Outcome</dt><dd>2nd overall in ISRO's challenge at Inter IIT Tech Meet 2025.</dd></div></dl></section>
 
 <div class="hero">
 <figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>trinetra · visakhapatnam port</span></div><div class="scr"><img src="../assets/trinetra/final-port-warehouse.webp" alt="Trinetra workspace: the chat on the left asks to find and measure the largest warehouse in a port, the image on the right has it boxed in yellow, and results and metadata sit below" width="1451" height="1024" fetchpriority="high"></div></figure>
@@ -245,8 +250,6 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <h2>What changed</h2>
 <div class="stats">
 <div class="stat"><b>2nd</b><span>overall in ISRO's challenge at Inter IIT Tech Meet 2025</span></div>
-<div class="stat"><b>4</b><span>use cases, across optical and SAR imagery</span></div>
-<div class="stat"><b>3</b><span>tasks in one place: describe, find and answer</span></div>
 </div>
 </section>
 
@@ -254,13 +257,12 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <span class="k">Reflection</span>
 <h2>Looking back</h2>
 <p>The interface only felt simple because the design and the model were shaped together. Knowing what the model could and couldn't do decided which use cases we picked, which questions we suggested, and how each answer was shown.</p>
-<p class="quote">UX for AI tools truly makes a difference when technical feasibility and design thinking go hand in hand.</p>
 </section>
 
 </main>
 </div>
 
-<a class="next" href="imobile.html"><span class="k">next case study</span><h2>Redefining the mutual funds journey on iMobile →</h2></a>
+<a class="next" href="gambling-ecosystem.html"><span class="k">next case study</span><h2>Mapping the gambling ecosystem of India →</h2></a>
 <div class="foot"><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></div>
 </div>
 

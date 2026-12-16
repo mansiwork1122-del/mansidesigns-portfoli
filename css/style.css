@@ -213,7 +213,9 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
 
 @media(max-width:1240px){.about{grid-template-columns:calc(var(--g)*7) minmax(0,1fr)}.tagzone{grid-column:2}}
 @media(max-width:1000px){.about{grid-template-columns:minmax(0,1fr)}.tagzone{grid-column:auto}.frame{width:calc(var(--g)*7)}}
-@media(max-width:900px){.links{display:none}}
+.hint .coarse{display:none}@media(hover:none){.hint .fine{display:none}.hint .coarse{display:inline}}
+@media(max-width:900px){.nav{gap:calc(var(--g)/2)}.links{gap:calc(var(--g)/2)}.links a{font-size:14px}}
+@media(max-width:600px){.links a[href="#beyond"],.links a[href="#contact"]{display:none}}
 @media(max-width:600px){:root{--g:24px}
   body{line-height:24px}small,.label,.timeline span,.bio p,.pill{line-height:24px}.pill{line-height:24px}
   .band{padding:calc(var(--g)*2) var(--g)}.nav,.hero .copy,footer{padding-left:var(--g);padding-right:var(--g)}.hint{left:var(--g)}

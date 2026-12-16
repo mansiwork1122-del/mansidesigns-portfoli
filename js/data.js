@@ -4,9 +4,8 @@
 window.SITE = {
   email: "hello@mansiyadav.design", // placeholder: replace with the real address
   links: [
-    ["LinkedIn", "https://www.linkedin.com/"],
-    ["Behance", "https://www.behance.net/"],
-    ["Resume (PDF)", "assets/resume.pdf"]
+    // TODO(Mansi): put your profile URL here, and add ["Resume (PDF)", "assets/resume.pdf"] once the file is in /assets
+    ["LinkedIn", "https://www.linkedin.com/"]
   ],
 
   projects: [
@@ -21,14 +20,14 @@ window.SITE = {
       image: "assets/thumbs/imobile.webp"
     },
     {
-      slug: "teerth-saathi",
-      title: "Teerth Saathi, a public service platform for Kumbh",
-      short: "Wayfinding, lost and found, and help desks for a city that exists for a few weeks.",
-      tags: ["Service design", "Public sector", "Research"],
+      slug: "trinetra",
+      title: "Trinetra, asking satellite images questions in plain language",
+      short: "A natural language interface for ISRO's satellite imagery challenge. 2nd overall at Inter IIT Tech Meet 2025.",
+      tags: ["AI interface", "Geospatial", "UX design"],
       year: "2025",
-      colour: "#c6ef5a",
-      art: "river",
-      image: "assets/thumbs/teerth-saathi.webp"
+      colour: "#e7ebd6",
+      art: "tiles",
+      image: "assets/thumbs/trinetra.webp"
     },
     {
       slug: "gambling-ecosystem",
@@ -41,20 +40,20 @@ window.SITE = {
       image: "assets/thumbs/gambling-ecosystem.webp"
     },
     {
-      slug: "trinetra",
-      title: "Trinetra, asking satellite images questions in plain language",
-      short: "A natural language interface for ISRO's satellite imagery challenge. 2nd overall at Inter IIT Tech Meet 2025.",
-      tags: ["AI interface", "Geospatial", "UX design"],
+      slug: "teerth-saathi",
+      title: "Teerth Saathi, a volunteer captain app for Kumbh",
+      short: "How one captain runs fifty volunteers inside a crowd of millions, from a phone she checks while walking. A two-day hackathon.",
+      tags: ["Service design", "Public sector", "Mobile app"],
       year: "2025",
-      colour: "#e7ebd6",
-      art: "tiles",
-      image: "assets/thumbs/trinetra.webp"
+      colour: "#c6ef5a",
+      art: "river",
+      image: "assets/thumbs/teerth-saathi.webp"
     }
   ],
 
   // Named dots on the home screen. kind: Project | Milestone | Image. `project` links the dot.
   dots: [
-    { word: "people", kind: "Project", text: "Teerth Saathi: wayfinding for millions at Kumbh", project: "teerth-saathi" },
+    { word: "people", kind: "Project", text: "Teerth Saathi: running volunteers at Kumbh", project: "teerth-saathi" },
     { word: "products", kind: "Project", text: "The mutual funds journey for iMobile", project: "imobile" },
     { word: "systems", kind: "Project", text: "Mapping the gambling ecosystem of India", project: "gambling-ecosystem" },
     { word: "maps", kind: "Project", text: "Trinetra: reading satellite imagery", project: "trinetra" },

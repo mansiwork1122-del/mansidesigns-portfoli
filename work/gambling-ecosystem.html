@@ -295,10 +295,14 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 @media(max-width:600px){.nav ul{display:none}.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.tl .era{grid-template-columns:minmax(0,1fr)}.ipl{grid-template-columns:minmax(0,1fr)}.posters{grid-template-columns:minmax(0,1fr)}.rev{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.rat{grid-template-columns:repeat(2,minmax(0,1fr))}.rat .grp{grid-column:span 2}.phones img{width:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}
  .helix{height:auto}.helix .stick{position:relative;top:0;height:auto}.helix .hx,.helix .meter{display:none}.helix .stick{grid-template-columns:minmax(0,1fr)}}
+.tldr{margin:28px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 24px 6px}
+.tldr>.k{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
+.tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
 </head>
 <body>
-<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
 
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
@@ -311,6 +315,7 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 <li><span class="k">Year</span>2025</li>
 <li><span class="k">Guided by</span>Prof. Vivek Kant</li>
 </ul>
+<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>India's 2025 ban on real money gaming didn't end the habit. It pushed an estimated 50 million players to offshore sites with no protection.</dd></div><div><dt>My part</dt><dd>Systems researcher in a team of three, guided by Prof. Vivek Kant at IIT Kanpur.</dd></div><div><dt>What we did</dt><dd>One giga-map built from secondary research: who holds power, where the money goes, how platforms shape behaviour, and how each rule in the ban was routed around.</dd></div><div><dt>Outcome</dt><dd>An IPL-timed campaign aimed at the illusion of control, with warnings at the UPI payment, posters and ad storyboards. The map was exhibited at RSD15.</dd></div></dl></section>
 
 <div class="explorer" id="explorer" aria-label="The full giga-map. Drag to pan, scroll or use the buttons to zoom, or jump to a panel.">
  <div class="stage"><img src="../assets/gambling/gigamap-preview.webp" alt="The full giga-map of India's gambling ecosystem, read left to right: stakeholder landscape, the helix of a gambler's point of view, the evolution and structure of gambling, gamblification, the regulatory landscape, gaps for intervention, and the campaign." draggable="false"></div>
@@ -558,7 +563,7 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 </main>
 </div>
 
-<a class="next" href="trinetra.html"><span class="k">next case study</span><h2>Trinetra, asking satellite images questions in plain language →</h2></a>
+<a class="next" href="teerth-saathi.html"><span class="k">next case study</span><h2>Teerth Saathi, a volunteer captain app for Kumbh →</h2></a>
 <div class="foot"><span>© 2026 Mansi Yadav</span><span>built on a 40px grid</span></div>
 </div>
 

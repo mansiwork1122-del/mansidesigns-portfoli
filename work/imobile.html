@@ -279,10 +279,14 @@ ul.tick{margin:0 0 18px;padding-left:20px;max-width:66ch}ul.tick li{margin-botto
 details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(--mono);color:var(--olive);padding:8px 0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hm1:#2c2d22;--hm5:#b9b75a}}
 
+.tldr{margin:28px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 24px 6px}
+.tldr>.k{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
+.tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
 </head>
 <body>
-<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
+<header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
 
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
@@ -294,6 +298,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 <li><span class="k">Timeline</span>18 May to 15 July 2026</li>
 <li><span class="k">Research</span>30-person survey, 12 interviews with app testing, benchmarking, heuristic review, analytics</li>
 </ul>
+<section class="tldr" aria-label="In short"><span class="k">In short</span><dl><div><dt>Problem</dt><dd>Mutual funds on iMobile put checking investments and buying new ones on one long page, and a mandatory risk check stopped most new investors before they began.</dd></div><div><dt>My part</dt><dd>UX intern with ICICI Bank's product team. I ran the research and synthesis, and designed the information architecture, screens and prototypes.</dd></div><div><dt>What I did</dt><dd>A 30-person survey, 12 interviews with app testing, a flow audit, benchmarks of 6 apps and analytics on 1.2M visits. Then seven design decisions, each tied to a finding.</dd></div><div><dt>Outcome</dt><dd>Separate homes for monitoring and buying, one decision page per fund, a 7-step SIP and Goal Pilot. Presented to the product team in July 2026, with three measures for a pilot.</dd></div></dl></section>
 
 <div class="hero" aria-label="Before and after">
 <figure><div class="shot" tabindex="0" aria-label="Current app landing, scrollable"><img src="../assets/imobile/old-landing.webp" alt="Current iMobile mutual funds landing page with banner, KYC prompt, search, categories, callback, fund carousels and a long tools list" width="360" height="2305"></div><figcaption>Before: one long landing page</figcaption></figure>
@@ -498,7 +503,7 @@ details.more2{margin-top:8px}details.more2 summary{cursor:pointer;font:13px var(
 </section>
 </main>
 </div>
-<footer class="foot"><span>© 2026 Mansi Yadav</span><a href="teerth-saathi.html">next case study: Teerth Saathi →</a></footer>
+<footer class="foot"><span>© 2026 Mansi Yadav</span><a href="trinetra.html">next case study: Trinetra →</a></footer>
 </div>
 <div class="tip" id="tip" role="status"></div>
 <script>
