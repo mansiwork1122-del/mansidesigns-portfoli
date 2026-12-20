@@ -94,8 +94,8 @@
         <div class="face-out" aria-hidden="true"><div class="fo-in"><img alt="" decoding="async"></div></div>
         ${B.slice(half).map(spine).join("")}
       </div><div class="plank" aria-hidden="true"><i></i><i></i></div></div></div>
-      <div class="now" aria-live="polite"><span class="label">off the shelf</span><h3></h3><p></p></div>
-      <img class="exlibris" src="${base}assets/beyond/stamp.png" alt="Stamp: This belongs to, Mansi" width="120" height="120">`;
+      <div class="now"><div class="cap"><div aria-live="polite"><span class="label">off the shelf</span><h3></h3><p></p></div>
+        <img class="exlibris" src="${base}assets/beyond/stamp.png" alt="Stamp: This belongs to, Mansi" width="120" height="120"></div></div>`;
     const fo = lib.querySelector(".face-out"), foIn = fo.querySelector(".fo-in"), img = fo.querySelector("img");
     const stamp = lib.querySelector(".exlibris"), now = lib.querySelector(".now"), spines = [...lib.querySelectorAll(".bk")];
     const prev = spines[half - 1]; if (prev) prev.classList.add("lean");
