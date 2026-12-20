@@ -67,19 +67,19 @@ window.SITE = {
          ["SERVICE DESIGN", "--peach"], ["MAPPING", "--lime"], ["ARCHITECTURE", "--sky"], ["PROTOTYPING", "--pink"]],
 
   // Beyond work: Mansi's bookshelf. Covers cropped from her reading list. h = spine height, w = spine width (px).
-  // type: serif | caps (serif capitals) | bold (sans capitals) | mono. "face" is the book shown face-out at first.
+  // status defaults to "finished". type: serif | caps (serif capitals) | bold (sans capitals) | mono. "face" is the book shown face-out at first.
   face: "mother-mary",
   books: [
-    { id: "alchemist", title: "The Alchemist", by: "Paulo Coelho", stars: 4, bg: "#e8501e", fg: "#ffd86b", type: "caps", h: 232, w: 40 },
     { id: "sense-sensibility", title: "Sense and Sensibility", by: "Jane Austen", stars: 5, bg: "#bde3f4", fg: "#d81b7f", type: "serif", h: 254, w: 34 },
     { id: "seven-husbands", title: "The Seven Husbands of Evelyn Hugo", by: "Taylor Jenkins Reid", stars: 4, bg: "#1e4f31", fg: "#ecc86a", type: "bold", h: 262, w: 46 },
+    { id: "women-without-men", title: "Women Without Men", by: "Shahrnush Parsipur", stars: 5, status: "currently reading", bg: "#2a2624", fg: "#f3eee8", type: "serif", h: 236, w: 34 },
     { id: "yellowface", title: "Yellowface", by: "R.F. Kuang", stars: 4, bg: "#f6d20f", fg: "#161616", type: "bold", h: 240, w: 38 },
     { id: "amrita-imroz", title: "Amrita and Imroz: In the Times of Love and Longing", short: "In the Times of Love and Longing", by: "Uma Trilok", stars: 4, bg: "#ede6d0", fg: "#7d2b2b", type: "serif", h: 222, w: 40 },
     { id: "mountains-echoed", title: "And the Mountains Echoed", by: "Khaled Hosseini", stars: 5, bg: "#585b9e", fg: "#f4efff", type: "serif", h: 250, w: 42 },
-    { id: "winter-trees", title: "Winter Trees", by: "Sylvia Plath", stars: 3, bg: "#fbfaf7", fg: "#c8102e", type: "mono", h: 214, w: 28 },
+    { id: "broken-republic", title: "Broken Republic", by: "Arundhati Roy", stars: 3, status: "currently reading", bg: "#e9e4d7", fg: "#2b2b2b", type: "caps", h: 228, w: 36 },
     { id: "katabasis", title: "Katabasis", by: "R.F. Kuang", stars: 5, bg: "#1c3a33", fg: "#dca848", type: "caps", h: 266, w: 48 },
     { id: "pride-prejudice", title: "Pride and Prejudice", by: "Jane Austen", stars: 4, bg: "#d3dfc4", fg: "#a8503a", type: "caps", h: 248, w: 36 },
-    { id: "kite-runner", title: "The Kite Runner", by: "Khaled Hosseini", stars: 5, bg: "#c2e1ef", fg: "#b3262b", type: "serif", h: 236, w: 40 },
+    { id: "forty-rules", title: "The Forty Rules of Love", by: "Elif Shafak", stars: 3, bg: "#d42a52", fg: "#fff3c4", type: "serif", h: 250, w: 42 },
     { id: "favourite-daughter", title: "Favourite Daughter", by: "Morgan Dick", stars: 4, bg: "#f4ecd4", fg: "#161616", band: "#2f9a5a", type: "bold", h: 228, w: 36 },
     { id: "library", title: "What You Are Looking For Is in the Library", by: "Michiko Aoyama", stars: 4, bg: "#f2cfc6", fg: "#2b2b2b", type: "serif", h: 246, w: 42 },
     { id: "silk-roads", title: "The Silk Roads", by: "Peter Frankopan", stars: 4, bg: "#2b3f8e", fg: "#f2e5c4", type: "caps", h: 270, w: 50 },

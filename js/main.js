@@ -94,15 +94,16 @@
         <div class="face-out" aria-hidden="true"><div class="fo-in"><img alt="" decoding="async"></div></div>
         ${B.slice(half).map(spine).join("")}
       </div><div class="plank" aria-hidden="true"><i></i><i></i></div></div></div>
-      <div class="now" aria-live="polite"><span class="label">off the shelf</span><h3></h3><p></p></div>`;
+      <div class="now" aria-live="polite"><span class="label">off the shelf</span><h3></h3><p></p></div>
+      <img class="exlibris" src="${base}assets/beyond/stamp.png" alt="Stamp: This belongs to, Mansi" width="120" height="120">`;
     const fo = lib.querySelector(".face-out"), foIn = fo.querySelector(".fo-in"), img = fo.querySelector("img");
-    const now = lib.querySelector(".now"), spines = [...lib.querySelectorAll(".bk")];
+    const stamp = lib.querySelector(".exlibris"), now = lib.querySelector(".now"), spines = [...lib.querySelectorAll(".bk")];
     const prev = spines[half - 1]; if (prev) prev.classList.add("lean");
     let cur = null, busy = 0;
     const paint = b => {
       img.src = base + "assets/beyond/books/" + b.id + ".webp";
       now.querySelector("h3").textContent = b.title;
-      now.querySelector("p").innerHTML = `${esc(b.by)} <span class="st" aria-label="rated ${b.stars} out of 5">${stars(b.stars)}</span> <span class="fin">finished</span>`;
+      now.querySelector("p").innerHTML = `${esc(b.by)} <span class="st" aria-label="rated ${b.stars} out of 5">${stars(b.stars)}</span> <span class="fin">${esc(b.status || "finished")}</span>`;
     };
     const pick = (id, first) => {
       if (id === cur) return;
@@ -112,6 +113,7 @@
       if (first || reduce) { paint(b); return; }
       clearTimeout(busy);
       foIn.classList.add("turn");
+      stamp.classList.remove("thunk"); void stamp.offsetWidth; setTimeout(() => stamp.classList.add("thunk"), 420);
       busy = setTimeout(() => { paint(b); foIn.classList.remove("turn"); foIn.classList.add("back"); requestAnimationFrame(() => requestAnimationFrame(() => foIn.classList.remove("back"))); }, 260);
       const sh2 = lib.querySelector(".shelf"); if (sh2.scrollWidth > sh2.clientWidth) sh2.scrollTo({ left: fo.offsetLeft + fo.offsetWidth / 2 - sh2.clientWidth / 2, behavior: "smooth" });
     };
