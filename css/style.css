@@ -191,8 +191,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .mail{display:inline-flex;align-items:center;gap:16px;margin-top:var(--g);font-size:clamp(20px,2.4vw,28px);line-height:var(--g);background:none;border:0;color:var(--ink);cursor:pointer;padding:0;font-family:var(--sans)}
 .mail .round{background:var(--lime);color:#161616}
 .mail:hover .round{transform:rotate(-12deg) scale(1.08)}
-.mail .copied{font:12px var(--mono);color:var(--olive);opacity:0;transition:opacity .3s}
-.mail.done .copied{opacity:1}
+/* write-to-me popup: a letter on the 40px grid */
+.write{border:0;padding:0;background:none;color:var(--ink);max-width:min(calc(var(--g)*15),calc(100vw - 32px));width:100%;overflow:visible}
+.write::backdrop{background:rgba(255,255,255,.72);backdrop-filter:blur(3px)}
+:root[data-theme=dark] .write::backdrop{background:rgba(18,19,17,.78)}
+.write[open]{animation:letter-in .45s cubic-bezier(.2,.8,.2,1.1)}
+@keyframes letter-in{from{opacity:0;transform:translateY(28px) rotate(-2deg) scale(.97)}to{opacity:1;transform:none}}
+.letter,.sent{position:relative;background:var(--card);box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.16);padding:var(--g);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--g) var(--g);background-position:-1px -1px}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--lime) 0 10px,transparent 10px 20px,var(--olive) 20px 30px,transparent 30px 40px)}
+.letter .stamp{position:absolute;right:calc(var(--g) + 36px);top:var(--g);width:var(--g);height:var(--g);display:grid;place-items:center;background:var(--lime);color:#161616;border-radius:50%;transform:rotate(-12deg)}
+.letter h2,.sent h2{font-size:48px;line-height:calc(var(--g)*1.5)}
+.letter .to{font:13px/20px var(--mono);color:var(--soft);margin:0 0 20px}
+.letter .to .addr{color:var(--ink)}
+.letter .copy{font:inherit;color:var(--olive);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.fields label{display:block;margin-bottom:20px}.fields .msg{grid-column:1/-1}
+.fields label span{display:block;font:12px/20px var(--mono);color:var(--olive);text-transform:uppercase}
+.fields input,.fields textarea{display:block;width:100%;box-sizing:border-box;font:16px/24px var(--sans);color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);border:0;border-bottom:1.5px solid var(--line);padding:8px 0;border-radius:0;outline:0;transition:border-color .25s,background-size .35s var(--ease);
+  background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px}
+.fields textarea{resize:vertical;min-height:calc(var(--g)*3);line-height:var(--g);background-image:linear-gradient(var(--lime),var(--lime)),repeating-linear-gradient(transparent 0 calc(var(--g) - 1px),var(--line) calc(var(--g) - 1px) var(--g));background-size:0 2px,100% 100%;background-position:0 100%,0 8px;background-attachment:local}
+.fields input:focus,.fields textarea:focus{border-color:var(--ink);background-size:100% 2px}
+.fields textarea:focus{background-size:100% 2px,100% 100%}
+.fields textarea::placeholder{color:var(--soft);opacity:.8}
+.fields .bad span{color:#b23a1e}.fields .bad input,.fields .bad textarea{border-color:#b23a1e}
+:root[data-theme=dark] .fields .bad span{color:#ff8a6b}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.status{min-height:20px;margin:0 0 12px;font:13px/20px var(--mono);color:var(--soft)}.status.err{color:#b23a1e}:root[data-theme=dark] .status.err{color:#ff8a6b}
+.status a{color:inherit}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:12px var(--g)}
+.send{display:inline-flex;align-items:center;gap:10px;height:var(--g);padding:0 20px;border:0;border-radius:999px;background:var(--lime);color:#161616;font:500 15px var(--sans);cursor:pointer;transition:transform .3s var(--ease)}
+.send:hover{transform:translateY(-2px)}.send:hover svg{transform:translateX(3px)}.send svg{transition:transform .3s var(--ease)}
+.send:disabled{opacity:.6;cursor:progress;transform:none}
+.busy .send svg{animation:nudge .8s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(5px)}}
+.acts .app{font:13px var(--mono);color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.acts .app:hover{color:var(--ink);border-color:var(--ink)}
+.write.away .letter{animation:fly .5s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes fly{to{opacity:0;transform:translate(40%,-60%) rotate(8deg) scale(.6)}}
+.sent{display:none;text-align:center;padding:calc(var(--g)*2) var(--g)}
+.sent p{margin:8px 0 var(--g);color:var(--soft)}
+.sent .done{font:13px var(--mono);background:none;border:1px solid var(--line);border-radius:999px;height:var(--g);padding:0 20px;color:var(--ink);cursor:pointer}.sent .done:hover{border-color:var(--ink)}
+.write.is-sent .letter{display:none}.write.is-sent .sent{display:block;animation:letter-in .45s cubic-bezier(.2,.8,.2,1.2)}
+.sent svg{display:block;margin:0 auto 20px}
+@media(max-width:600px){.write{max-width:calc(100vw - 16px)}.letter,.sent{padding:var(--g) 20px}.fields{grid-template-columns:1fr}.letter h2,.sent h2{font-size:36px;line-height:48px}.letter .stamp{right:56px;top:20px}}
 .elsewhere{display:flex;flex-wrap:wrap;gap:20px var(--g);margin-top:var(--g);list-style:none;padding:0}
 .elsewhere a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .3s}
 .elsewhere a:hover{border-color:var(--ink)}

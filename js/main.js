@@ -127,14 +127,68 @@
     addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("on")) close(); });
   }
 
-  /* contact: copy email */
-  const mail = $("#mail");
-  if (mail) {
-    mail.querySelector(".addr").textContent = S.email;
-    mail.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(S.email); mail.querySelector(".copied").textContent = "copied"; }
-      catch (e) { mail.querySelector(".copied").textContent = "select and copy: " + S.email; }
-      mail.classList.add("done"); setTimeout(() => mail.classList.remove("done"), 2200);
+  /* contact: write-to-me popup, opened by the nav mail icon and the email in Contact */
+  const dlg = $("#write");
+  if (dlg && dlg.showModal) {
+    const form = $("#letter"), status = dlg.querySelector(".status"), send = dlg.querySelector(".send"), app = dlg.querySelector(".app");
+    const KEY = "letter-draft";
+    let opener = null;
+    dlg.querySelector(".addr").textContent = S.email;
+    const mailto = () => {
+      const f = form.elements, body = f.message.value + (f.name.value ? `\n\n${f.name.value}` : "");
+      return `mailto:${S.email}?subject=${encodeURIComponent("Hello from your portfolio")}&body=${encodeURIComponent(body)}`;
+    };
+    try { const d = JSON.parse(sessionStorage.getItem(KEY) || "{}"); for (const k in d) if (form.elements[k]) form.elements[k].value = d[k]; } catch (e) {}
+    form.addEventListener("input", e => {
+      e.target.closest("label")?.classList.remove("bad");
+      try { sessionStorage.setItem(KEY, JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, message: form.elements.message.value })); } catch (e) {}
+    });
+    const open = e => {
+      e && e.preventDefault();
+      opener = document.activeElement;
+      dlg.classList.remove("is-sent", "away"); status.textContent = ""; status.className = "status";
+      dlg.showModal();
+      const first = [...form.querySelectorAll("input:not(.hp),textarea")].find(f => !f.value) || form.elements.message;
+      first.focus();
+    };
+    const close = () => dlg.open && dlg.close();
+    dlg.addEventListener("close", () => opener && opener.focus && opener.focus());
+    document.querySelectorAll('.say,#mail').forEach(b => b.addEventListener("click", open));
+    dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".x,.done")) close(); });
+    app.addEventListener("click", () => { app.href = mailto(); });
+    dlg.querySelector(".copy").addEventListener("click", async e => {
+      const b = e.currentTarget;
+      try { await navigator.clipboard.writeText(S.email); b.textContent = "copied"; } catch (err) { b.textContent = "select it to copy"; }
+      setTimeout(() => (b.textContent = "copy"), 2000);
+    });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = form.elements;
+      const bad = [f.name, f.email, f.message].filter(x => !x.value.trim() || !x.checkValidity());
+      [f.name, f.email, f.message].forEach(x => x.closest("label").classList.toggle("bad", bad.includes(x)));
+      if (bad.length) {
+        status.className = "status err";
+        status.textContent = bad[0] === f.email && f.email.value ? "That email doesn't look right." : "Fill in all three so I can write back.";
+        bad[0].focus(); return;
+      }
+      if (f._honey.value) return;
+      send.disabled = true; dlg.classList.add("busy"); status.className = "status"; status.textContent = "Sending…";
+      try {
+        const r = await fetch(S.formEndpoint, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(),
+            _subject: `Portfolio message from ${f.name.value.trim()}`, _replyto: f.email.value.trim(), _template: "box", _captcha: "false" })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+        form.reset(); try { sessionStorage.removeItem(KEY); } catch (err) {}
+        dlg.classList.add("away");
+        setTimeout(() => { dlg.classList.add("is-sent"); dlg.querySelector(".done").focus(); }, reduce ? 0 : 520);
+        status.textContent = "";
+      } catch (err) {
+        status.className = "status err";
+        status.innerHTML = `That didn't go through. Your message is still here, so try again, or <a href="${esc(mailto())}">send it from your mail app</a>.`;
+      } finally { send.disabled = false; dlg.classList.remove("busy"); }
     });
   }
   const els = $("#elsewhere");
@@ -251,7 +305,7 @@
   /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
      Line-heights are multiples of half a cell, so the lines after it stay in step. */
   const TEXT = "h1,h2,h3,.hero p,.bio p,.timeline li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
-  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.postcards,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
+  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.postcards,.pop,.write,.orb,.orb-label,.nav,.toc,.portrait"));
   const bands = [...document.querySelectorAll(".band")];
   // blocks whose top edge should sit on a grid line: containers take padding, framed boxes take margin
   const blocks = [...document.querySelectorAll(".about,.cards,.postcards,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
