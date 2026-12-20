@@ -193,7 +193,7 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
   body{line-height:24px}small,.label,.timeline span,.bio p,.pill{line-height:24px}.pill{line-height:24px}
   .band{padding:calc(var(--g)*2) var(--g)}.nav,.hero .copy,footer{padding-left:var(--g);padding-right:var(--g)}.hint{left:var(--g)}
   .hero{height:calc(var(--g)*24)}.hero p{font-size:16px;line-height:24px;margin-top:0}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
-  .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*10)}
+  .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*8)}
   .frame{width:100%;height:calc(var(--g)*16)}
   .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}

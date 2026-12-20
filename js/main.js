@@ -253,7 +253,7 @@
     root.style.setProperty("--cgap", gap);
     root.style.setProperty("--cn", two ? 2 : 1);
     root.style.setProperty("--cw", cw);
-    root.style.setProperty("--ch", Math.max(6, Math.round(cw * 0.6)));
+    root.style.setProperty("--ch", Math.max(5, Math.round(cw * 0.5)));
   };
 
   /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
