@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-case="trinetra">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,8 +79,8 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 .proto .scr img{transition:opacity .35s var(--ease)}
 .proto .scr img.out{opacity:0}
 .hs{position:absolute;border:0;background:transparent;border-radius:10px;cursor:pointer;padding:0}
-.proto.show .hs{box-shadow:0 0 0 2px var(--lime),0 0 0 6px rgba(198,239,90,.25);animation:pulse 1.8s var(--ease) infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 2px var(--lime),0 0 0 12px rgba(198,239,90,0)}}
+.proto.show .hs{box-shadow:0 0 0 2px var(--lime),0 0 0 6px color-mix(in srgb,var(--lime) 25%,transparent);animation:pulse 1.8s var(--ease) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--lime),0 0 0 12px color-mix(in srgb,var(--lime) 0%,transparent)}}
 .side{display:grid;gap:12px}
 .side h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:0}
 .side p{margin:0;font-size:15px}
@@ -116,6 +116,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 .tldr dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--g);margin:0}
 .tldr dt{font-weight:600;font-size:15px;margin:0 0 4px}.tldr dd{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 </style>
+<link rel="stylesheet" href="../css/case.css">
 </head>
 <body>
 <header class="nav"><b>mansi yadav</b><ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#about">About me</a></li><li><a href="../index.html#beyond">Beyond work</a></li><li><a href="../index.html#contact">Contact</a></li></ul></header>
@@ -123,7 +124,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <div class="wrap">
 <a class="back" href="../index.html#work">← all work</a>
 <h1>Trinetra, asking satellite images questions in plain language</h1>
-<p class="lede">A natural language interface that lets non-experts read satellite imagery, designed hand in hand with engineers for ISRO's challenge at Inter IIT Tech Meet 2025.</p>
+<p class="lede">A plain-language interface for reading satellite images, designed with engineers for ISRO's challenge at Inter IIT Tech Meet 2025.</p>
 <ul class="meta">
 <li><span class="k">Role</span>UX and interface designer</li>
 <li><span class="k">Year</span>2025</li>
@@ -145,8 +146,8 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="context">
 <span class="k">Context</span>
 <h2>Where this started</h2>
-<p>Every day, satellites capture more imagery of the Earth than anyone can look at. That imagery holds answers about crops, floods, ports and cities, but getting to them still takes GIS expertise, expensive software and often code. So the people who need those answers, like planners, officers and researchers, wait on a small pool of experts.</p>
-<p>At Inter IIT Tech Meet 2025, the Space Applications Centre (SAC) of ISRO asked teams to change that. The task was to build a working web platform where anyone could upload a satellite image and ask it questions in plain language. I was one of the few designers on a large team of engineers.</p>
+<p>Satellites capture more of the Earth each day than anyone can look at. The answers about crops, floods, ports and cities are in there, but <strong class="hl">getting to them still takes GIS expertise, expensive software and often code</strong>. So planners, officers and researchers wait on a small pool of experts.</p>
+<p>At Inter IIT Tech Meet 2025, the <strong class="hl">Space Applications Centre (SAC) of ISRO</strong> asked teams to change that: a working web platform where anyone can upload a satellite image and <strong class="hl">ask it questions in plain language</strong>. I was <strong class="hl">one of the few designers on a large team of engineers</strong>.</p>
 </section>
 
 <section class="sec" id="brief">
@@ -158,13 +159,13 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <div class="card"><span class="k">Grounding</span><b>Find it</b><p>Locate the objects a question asks about and draw boxes around them.</p></div>
 <div class="card"><span class="k">Visual Q&amp;A</span><b>Answer it</b><p>Yes or no, number, and attribute questions about what the image shows.</p></div>
 </div>
-<p>It also had to cope with large images (up to 2k by 2k), resolutions from 0.5 m to 10 m per pixel, and ideally other kinds of imagery such as radar (SAR) and infrared. Judges would test the interface directly, so ease of use and "no glitches" were part of the score.</p>
+<p>It also had to cope with large images (up to 2k by 2k), resolutions from 0.5 m to 10 m per pixel, and ideally other kinds of imagery such as radar (SAR) and infrared. Judges would test the interface directly, so <strong class="hl">ease of use and "no glitches" were part of the score</strong>.</p>
 </section>
 
 <section class="sec" id="tech">
 <span class="k">Working with the tech team</span>
-<h2>Designing inside what the model can do</h2>
-<p>A vision language model can't do everything a person might type, so the first job was to learn its limits before drawing anything. I sat with the engineers and worked through questions like these:</p>
+<h2>Designing within the model's limits</h2>
+<p>A vision language model can't do everything a person might type, so the first job was to <strong class="hl">learn its limits before drawing anything</strong>. I sat with the engineers and worked through questions like these:</p>
 <ul class="tick">
 <li>What can the model handle right now, and what happens with a raw image?</li>
 <li>How should a prompt be structured, and how complex can a question get?</li>
@@ -178,11 +179,11 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="users">
 <span class="k">Who it's for</span>
 <h2>From "anyone" to a few real jobs</h2>
-<p>"Non-expert users" is too broad to design for, so I mapped who actually depends on satellite imagery:</p>
+<p>"Non-expert users" is too broad to design for, so I mapped <strong class="hl">who actually depends on satellite imagery</strong>:</p>
 <div class="sectors" aria-label="Sectors mapped, with the four chosen highlighted">
 <span class="pick">Agriculture</span><span>Weather and climate</span><span>Forests and wildlife</span><span>Defence and coast guard</span><span class="pick">Ports and transport</span><span>Telecom</span><span class="pick">Energy and solar</span><span>Mining</span><span>Construction</span><span>Population and migration</span><span class="pick">Disaster and humanitarian aid</span><span>Researchers and students</span>
 </div>
-<p>Then, with the engineers, I matched those people against what the model could reliably answer. That gave us four use cases that would show the platform at its best:</p>
+<p>Then, with the engineers, I matched those people against what the model could reliably answer. That gave us <strong class="hl">four use cases</strong> that would show the platform at its best:</p>
 <div class="cards">
 <div class="card"><span class="k">01 · Optical</span><b>Agriculture</b><p>Count farms, map crops and vegetation, rate fertility, explain weak zones, and compare change over the years.</p></div>
 <div class="card"><span class="k">02 · Optical</span><b>Ports</b><p>Detect cargo ships, count occupied berths, read vessel orientation, and find and measure the largest warehouse.</p></div>
@@ -194,51 +195,31 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="evolution">
 <span class="k">Iterations</span>
 <h2>From a map to a workspace</h2>
-<p>My first version opened on a map, like Google Earth, where you could search a place, capture an area (minimum 100 m by 100 m) or upload an image. The next ones put the image, extracted information and a chat side by side. Testing these with the team showed that the map pulled attention away from the real task, which was asking questions about one image.</p>
+<p>My first version opened on a map, like Google Earth: search a place, capture an area (at least 100 m by 100 m) or upload an image. Later ones put the image, findings and a chat side by side. Testing with the team showed <strong class="hl">the map pulled attention away from the real task</strong>, which was asking questions about one image.</p>
 <div class="gal">
 <figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/v1-map.webp" alt="First version: a full-screen satellite map of central India with search, zoom, and buttons to upload an image or capture the map" width="1440" height="1024" loading="lazy"></div></div><figcaption>1. Map first: find a place, then capture it</figcaption></figure>
 <figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/v2-workspace.webp" alt="Second version: an airport image with three planes boxed, a layers list, and a chat column" width="1440" height="1024" loading="lazy"></div></div><figcaption>2. Image, layers and chat in three columns</figcaption></figure>
 <figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/v3-chat.webp" alt="Third version: chat on the left and a farm image with blue boxes on the right, with suggestion chips and category tags" width="1440" height="1024" loading="lazy"></div></div><figcaption>3. Chat leads, the image answers</figcaption></figure>
 </div>
-<p>The final design opens straight into a workspace with three parts: the chat on the left, the image on the right, and results and metadata below it. The map is still one click away.</p>
+<p>The final design <strong class="hl">opens straight into a workspace with three parts</strong>: the chat on the left, the image on the right, and results and metadata below it. The map is still one click away.</p>
 </section>
 
 <section class="sec" id="decisions">
 <span class="k">Design decisions</span>
 <h2>What made it work for non-experts</h2>
 
-<div class="dec">
-<div><h3>Every answer shows up on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. Each kind of finding becomes a tab in Results, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-1-count.webp" alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Suggested questions, so nobody faces a blank box</h3><p>Non-experts often don't know what they can ask. After each answer the chat offers next questions that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-2-crops.webp" alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Context you can trust</h3><p>A number means little without its scale. A metadata strip is always visible with the area covered, place name, image type (optical or SAR), resolution, corner coordinates and capture date.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/farm-4-change.webp" alt="Two dates of the same farmland side by side, a radar chart comparing them, and a metadata strip with area, place, image type, resolution, coordinates and date" width="1440" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Charts when numbers matter</h3><p>Some answers work better as visuals than as sentences. Farms are compared on a radar chart, change over the years appears as two images side by side, flood risk is a donut chart, and area measurements come with an accuracy figure so people know how far to trust them.</p></div>
-<figure class="br zoom" style="margin:0"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/flood-sar.webp" alt="A SAR radar image of a river and farmland after a flood, with a donut chart of crop risk: 38% severe, 42% moderate, 20% mild" width="1451" height="1024" loading="lazy"></div></figure>
-</div>
-
-<div class="dec">
-<div><h3>Every state, not just the happy path</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and the image stays visible, so people keep their bearings.</p></div>
-<div class="gal" style="margin:0;grid-template-columns:1fr 1fr;gap:12px">
-<figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/state-empty.webp" alt="Empty state with an illustration in the chat and a drop zone for the image" width="1440" height="1024" loading="lazy"></div></div><figcaption>Empty</figcaption></figure>
-<figure><div class="br zoom"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scr"><img src="../assets/trinetra/state-thinking.webp" alt="Thinking state: the question is sent and the chat shows Thinking" width="1440" height="1024" loading="lazy"></div></div><figcaption>Thinking</figcaption></figure>
-</div>
-</div>
+<div class="fx" data-frame="browser"><div class="fx-list">
+<div class="fx-i" data-src="../assets/trinetra/farm-1-count.webp" data-w="1440" data-h="1024" data-alt="Farm fields boxed in red, with a Farms tab of cropped previews in Results" data-pins='[[70, 0.31, "Farms boxed on the image"], [20, 0.76, "The answer: 27 farms"], [50, 0.72, "A Farms tab with cropped previews"]]'><h3>Answers drawn on the image</h3><p>Ask "How many farms are there in this area?" and the reply says 27 farms while the farms are boxed on the image. <strong class="hl">Each kind of finding becomes a tab in Results</strong>, with cropped previews, so findings from earlier in the conversation don't get lost.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-2-crops.webp" data-w="1440" data-h="1024" data-alt="Crops boxed in green, with suggestion chips for nutrient-deficit areas and fields that may need irrigation" data-pins='[[25, 0.855, "Next questions that fit the image"], [70, 0.31, "The answer drawn on the image"], [63, 0.72, "A new Crops tab beside Farms"]]'><h3>No blank box</h3><p><strong class="hl">Non-experts often don't know what they can ask</strong>. After each answer the chat <strong class="hl">offers next questions</strong> that fit the image and the model, such as Soil moisture or Fields that may need irrigation. This also kept questions inside what the model could answer well.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/farm-4-change.webp" data-w="1440" data-h="1024" data-alt="Two dates of the same farmland side by side, a radar chart comparing them, and a metadata strip" data-pins='[[60, 0.9, "Metadata: area, place, type, resolution, corners, date"], [70, 0.33, "The same place on two dates"]]'><h3>Context you can trust</h3><p><strong class="hl">A number means little without its scale</strong>. A metadata strip is always visible with the area covered, place name, image type (optical or SAR), resolution, corner coordinates and capture date.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/flood-sar.webp" data-w="1451" data-h="1024" data-alt="A SAR radar image after a flood, with a donut chart of crop risk" data-pins='[[20, 0.72, "Flood risk as a donut chart"], [70, 0.33, "A SAR image, named as one"], [60, 0.66, "Findings sorted into tabs"]]'><h3>Charts when numbers matter</h3><p><strong class="hl">Some answers work better as visuals than as sentences</strong>. Farms are compared on a radar chart, change over the years appears as two images side by side, flood risk is a donut chart, and area measurements come with an accuracy figure so people know how far to trust them.</p></div>
+<div class="fx-i" data-src="../assets/trinetra/state-empty.webp" data-w="1440" data-h="1024" data-alt="Empty state with an illustration in the chat and a drop zone for the image" data-pins='[[70, 0.31, "A drop zone instead of a blank canvas"], [12, 0.45, "The chat explains itself"]]'><h3>Empty and loading states</h3><p>An empty workspace explains itself with a drop zone and "Results will appear when you start prompting". While the model works, the chat says it is thinking and <strong class="hl">the image stays visible</strong>, so people keep their bearings.</p></div>
+</div></div>
 </section>
 
 <section class="sec" id="prototypes">
 <span class="k">Prototypes</span>
-<h2>Walk through two conversations</h2>
+<h2>Try two conversations</h2>
 <p>Each prototype follows one conversation, screen by screen, as designed. Tap the highlighted chat box to send the next question, or jump to any step.</p>
 <div class="proto" id="pFarm"></div>
 <div class="proto" id="pPort"></div>
@@ -256,7 +237,7 @@ figure.fig figcaption,.gal figcaption{font-size:14px;color:var(--soft);margin-to
 <section class="sec" id="reflection">
 <span class="k">Reflection</span>
 <h2>Looking back</h2>
-<p>The interface only felt simple because the design and the model were shaped together. Knowing what the model could and couldn't do decided which use cases we picked, which questions we suggested, and how each answer was shown.</p>
+<p>The interface only felt simple because <strong class="hl">the design and the model were shaped together</strong>. Knowing what the model could and couldn't do decided which use cases we picked, which questions we suggested, and how each answer was shown.</p>
 </section>
 
 </main>
@@ -327,5 +308,6 @@ Object.entries(FLOWS).forEach(([id,F])=>{
 });
 }
 </script>
+<script src="../js/case.js" defer></script>
 </body>
 </html>
