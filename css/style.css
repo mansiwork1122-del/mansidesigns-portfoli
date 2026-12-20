@@ -210,9 +210,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .fields label span{display:block;font:12px/20px var(--mono);color:var(--olive);text-transform:uppercase}
 .fields input,.fields textarea{display:block;width:100%;box-sizing:border-box;font:16px/24px var(--sans);color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);border:0;border-bottom:1.5px solid var(--line);padding:8px 0;border-radius:0;outline:0;transition:border-color .25s,background-size .35s var(--ease);
   background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px}
-.fields textarea{resize:vertical;min-height:calc(var(--g)*3);line-height:var(--g);background-image:linear-gradient(var(--lime),var(--lime)),repeating-linear-gradient(transparent 0 calc(var(--g) - 1px),var(--line) calc(var(--g) - 1px) var(--g));background-size:0 2px,100% 100%;background-position:0 100%,0 8px;background-attachment:local}
+.fields textarea{resize:vertical;min-height:calc(var(--g)*3);background-color:var(--card);padding:8px 10px;border:1px solid var(--line);border-bottom-width:1.5px}
 .fields input:focus,.fields textarea:focus{border-color:var(--ink);background-size:100% 2px}
-.fields textarea:focus{background-size:100% 2px,100% 100%}
 .fields textarea::placeholder{color:var(--soft);opacity:.8}
 .fields .bad span{color:#b23a1e}.fields .bad input,.fields .bad textarea{border-color:#b23a1e}
 :root[data-theme=dark] .fields .bad span{color:#ff8a6b}
