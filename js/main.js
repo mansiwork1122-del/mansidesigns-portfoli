@@ -79,52 +79,60 @@
   };
   if (tz) { layTags(); let tw = 0; new ResizeObserver(() => { if (tz.clientWidth !== tw) { tw = tz.clientWidth; layTags(); } }).observe(tz); if (document.fonts) document.fonts.ready.then(layTags); }
 
-  /* beyond work: postcards that turn over, with Mansi's stamp on both sides */
-  const pcs = $("#postcards"), pop = $("#pop");
-  if (pcs && pop) {
-    const im = (src, alt = "") => `<img src="${esc(base + src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-    const steam = `<svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M18 66c-8-10 8-16 0-28s6-18 2-30"/><path d="M38 66c-8-10 8-16 0-28s6-18 2-30"/></svg>`;
-    const backList = c => c.photos
-      ? `<div class="thumbs">${c.photos.map((ph, i) => `<button type="button" data-ph="${i}" aria-label="Open photo: ${esc(ph[1])}">${im(ph[0])}</button>`).join("")}</div>`
-      : `<ol>${c.items.map(([t, by]) => `<li>${esc(t)}${by ? ` <span>· ${esc(by)}</span>` : ""}</li>`).join("")}</ol>`;
-    const waves = `<svg class="waves" viewBox="0 0 70 36" preserveAspectRatio="none" aria-hidden="true">${[4, 13, 22, 31].map(y => `<path d="M0 ${y}q4.4-4 8.75 0t8.75 0 8.75 0 8.75 0 8.75 0 8.75 0 8.75 0 8.75 0"/>`).join("")}</svg>`;
-    pcs.innerHTML = S.postcards.map(c => `
-      <div class="pc ${c.id} rv" style="--r:${c.rot}deg" data-id="${c.id}">
-        <div class="pc-in">
-          <div class="face front" style="--pcbg:${c.bg}"><div class="sheet">
-            <div class="cap"><small>${esc(c.greet)}</small><b>${esc(c.title)}</b></div>
-            <div class="pmark" aria-hidden="true">${waves}<span class="inkstamp"></span></div>
-            <div class="pic">${c.front.map(f => im(f)).join("")}${c.id === "mundane" ? steam : ""}</div>
-          </div></div>
-          <div class="face pback" style="--pcbg:${c.bg}" aria-hidden="true"><div class="sheet">
-            <div class="msg"><h4>${esc(c.heading)}</h4>${backList(c)}</div>
-            <span class="rule"></span>
-            <div class="addr"><span class="postage">${im(c.postage)}</span>${waves}<span class="postmark"></span><i>To you,</i><i>from Mansi</i></div>
-          </div></div>
-        </div>
-        <button class="turn" type="button" aria-label="Turn over: ${esc(c.title)}">turn over ↻</button>
-      </div>`).join("");
-    const flip = card => {
-      const on = card.classList.toggle("flip");
-      card.querySelector(".pback").setAttribute("aria-hidden", !on);
-      card.querySelector(".front").setAttribute("aria-hidden", on);
-      card.querySelectorAll(".thumbs button").forEach(b => (b.tabIndex = on ? 0 : -1));
+  /* beyond work: a bookshelf. Hover lifts a spine; click pulls it out and it turns face-out in the middle of the shelf. */
+  const lib = $("#library");
+  if (lib && S.books) {
+    const B = S.books, half = Math.ceil(B.length / 2);
+    const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+    const spine = b => `<button type="button" class="bk t-${b.type}${b.split ? " split" : ""}${b.band ? " band" : ""}" data-id="${b.id}"
+        style="--bg:${b.bg};--fg:${b.fg};--h:${b.h}px;--w:${b.w}px${b.split ? `;--split:${b.split}` : ""}${b.band ? `;--band:${b.band}` : ""}"
+        aria-label="${esc(b.title)} by ${esc(b.by)}" aria-pressed="false">
+        <span class="sp"><span class="bt">${esc(b.short || b.title)}</span><span class="ba">${esc(b.by)}</span></span></button>`;
+    lib.innerHTML = `
+      <div class="shelf"><div class="track"><div class="row">
+        ${B.slice(0, half).map(spine).join("")}
+        <div class="face-out" aria-hidden="true"><div class="fo-in"><img alt="" decoding="async"></div></div>
+        ${B.slice(half).map(spine).join("")}
+      </div><div class="plank" aria-hidden="true"><i></i><i></i></div></div></div>
+      <div class="now"><div class="cap"><div aria-live="polite"><span class="label">off the shelf</span><h3></h3><p></p></div>
+        <img class="exlibris" src="${base}assets/beyond/stamp.png" alt="Stamp: This belongs to, Mansi" width="120" height="120"></div></div>`;
+    const fo = lib.querySelector(".face-out"), foIn = fo.querySelector(".fo-in"), img = fo.querySelector("img");
+    const stamp = lib.querySelector(".exlibris"), now = lib.querySelector(".now"), spines = [...lib.querySelectorAll(".bk")];
+    const prev = spines[half - 1]; if (prev) prev.classList.add("lean");
+    let cur = null, busy = 0;
+    const paint = b => {
+      img.src = base + "assets/beyond/books/" + b.id + ".webp";
+      now.querySelector("h3").textContent = b.title;
+      now.querySelector("p").innerHTML = `${esc(b.by)} <span class="st" aria-label="rated ${b.stars} out of 5">${stars(b.stars)}</span> <span class="fin">${esc(b.status || "finished")}</span>`;
     };
-    pcs.querySelectorAll(".thumbs button").forEach(b => (b.tabIndex = -1));
-    let last;
-    const close = () => { pop.classList.remove("on"); last && last.focus(); };
-    pcs.addEventListener("click", e => {
-      const card = e.target.closest(".pc"); if (!card) return;
-      const th = e.target.closest(".thumbs button");
-      if (th && card.classList.contains("flip")) {
-        const c = S.postcards.find(x => x.id === card.dataset.id), ph = c.photos[+th.dataset.ph]; last = th;
-        pop.innerHTML = `<figure class="lightbox" role="document">${im(ph[0], ph[1])}<p>${esc(ph[1])}</p><button class="x" aria-label="Close">×</button></figure>`;
-        pop.classList.add("on"); pop.querySelector(".x").focus(); return;
-      }
-      flip(card);
+    const pick = (id, first) => {
+      if (id === cur) return;
+      const b = B.find(x => x.id === id); if (!b) return;
+      spines.forEach(s => { const on = s.dataset.id === id; s.classList.toggle("out", on); s.setAttribute("aria-pressed", on); });
+      cur = id;
+      if (first || reduce) { paint(b); return; }
+      clearTimeout(busy);
+      foIn.classList.add("turn");
+      stamp.classList.remove("thunk"); void stamp.offsetWidth; setTimeout(() => stamp.classList.add("thunk"), 420);
+      busy = setTimeout(() => { paint(b); foIn.classList.remove("turn"); foIn.classList.add("back"); requestAnimationFrame(() => requestAnimationFrame(() => foIn.classList.remove("back"))); }, 260);
+      const sh2 = lib.querySelector(".shelf"); if (sh2.scrollWidth > sh2.clientWidth) sh2.scrollTo({ left: fo.offsetLeft + fo.offsetWidth / 2 - sh2.clientWidth / 2, behavior: "smooth" });
+    };
+    lib.addEventListener("click", e => { const s = e.target.closest(".bk"); if (s) pick(s.dataset.id); });
+    lib.addEventListener("keydown", e => {
+      const i = spines.indexOf(document.activeElement); if (i < 0) return;
+      const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? spines.length - 1 : -2;
+      if (j === -2) return; e.preventDefault(); spines[Math.max(0, Math.min(spines.length - 1, j))].focus();
     });
-    pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".x")) close(); });
-    addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("on")) close(); });
+    // face-out cover tilts a little toward the pointer
+    if (!reduce) {
+      fo.addEventListener("pointermove", e => { const r = fo.getBoundingClientRect(); fo.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg"); fo.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 10 + "deg"); });
+      fo.addEventListener("pointerleave", () => { fo.style.setProperty("--ry", "0deg"); fo.style.setProperty("--rx", "0deg"); });
+    }
+    pick(S.face || B[0].id, true);
+    // on narrow screens the shelf scrolls sideways: start with the face-out book in view
+    const sh = lib.querySelector(".shelf");
+    const centre = () => { if (sh.scrollWidth > sh.clientWidth) sh.scrollLeft = fo.offsetLeft + fo.offsetWidth / 2 - sh.clientWidth / 2; };
+    centre(); if (document.fonts) document.fonts.ready.then(centre);
   }
 
   /* contact: copy email */
@@ -251,10 +259,10 @@
   /* baselines: push each text block down so its first baseline rests on a horizontal grid line.
      Line-heights are multiples of half a cell, so the lines after it stay in step. */
   const TEXT = "h1,h2,h3,.hero p,.bio p,.timeline li,.card h3,.card p,.head .label,.contact p,.mail,.cs-head .lede,.cs-meta li,.cs-sec .k,.cs-sec p,.insight b,.insight p,.next .label,.next h2,.back";
-  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.postcards,.pop,.orb,.orb-label,.nav,.toc,.portrait"));
+  const texts = [...document.querySelectorAll(TEXT)].filter(e => !e.closest(".tagzone,.library,.orb,.orb-label,.nav,.toc,.portrait"));
   const bands = [...document.querySelectorAll(".band")];
   // blocks whose top edge should sit on a grid line: containers take padding, framed boxes take margin
-  const blocks = [...document.querySelectorAll(".about,.cards,.postcards,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
+  const blocks = [...document.querySelectorAll(".about,.cards,.library,.insights,.elsewhere,.cs-body,.cs-meta,.tagzone,.fig,.cs-hero")];
   blocks.forEach(e => { e.dataset.box = 1; e.dataset.prop = e.matches(".fig,.cs-hero") ? "marginTop" : "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e)[e.dataset.prop]) || 0; });
   texts.forEach(e => { e.dataset.prop = "paddingTop"; e.dataset.pt = parseFloat(getComputedStyle(e).paddingTop) || 0; });
   const pageY = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };

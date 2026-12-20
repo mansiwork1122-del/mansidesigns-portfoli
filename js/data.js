@@ -66,22 +66,24 @@ window.SITE = {
   tags: [["PEOPLE", "--pink"], ["PLACES", "--sky"], ["SYSTEMS THINKING", "--lime"], ["FIELD RESEARCH", "--lilac"],
          ["SERVICE DESIGN", "--peach"], ["MAPPING", "--lime"], ["ARCHITECTURE", "--sky"], ["PROTOTYPING", "--pink"]],
 
-  // Beyond work postcards. Front: picture + title. Back: what's written on it. Items marked sample: true are stand-ins.
-  postcards: [
-    { id: "library", title: "A peek at my personal library", greet: "Greetings from the bookshelf", bg: "#f0e4cc", rot: -5,
-      front: ["assets/beyond/book.webp"], postage: "assets/beyond/book.webp",
-      heading: "On the shelf",
-      items: [["Mother Mary Comes To Me", "Arundhati Roy"], ["Invisible Cities", "Italo Calvino", true], ["The Death and Life of Great American Cities", "Jane Jacobs", true], ["Seeing Like a State", "James C. Scott", true]] },
-    { id: "places", title: "Places in my camera roll", greet: "Wish you were here", bg: "#ece5cd", rot: 3.5,
-      front: ["assets/beyond/street.webp", "assets/beyond/ghat.jpg", "assets/beyond/gallery.jpg"], postage: "assets/beyond/ghat.jpg",
-      heading: "Tap a photo",
-      photos: [["assets/beyond/street.webp", "Arches, signboards and an auto-rickshaw in a hurry"], ["assets/beyond/ghat.jpg", "Cotton candy by the ghat"],
-               ["assets/beyond/bakery.jpg", "A bakery counter worth the detour"], ["assets/beyond/gallery.jpg", "At the gallery"],
-               ["assets/beyond/painting.webp", "A painted wall that stared back"], ["assets/beyond/mapping-wall.jpg", "Mapping day, sticky notes everywhere"]] },
-    { id: "mundane", title: "Recommendations for mundane life", greet: "Small things, lately", bg: "#f3e8d1", rot: -2.5,
-      front: ["assets/beyond/coffee.webp", "assets/beyond/buns.webp", "assets/beyond/curry.webp"], postage: "assets/beyond/coffee.webp",
-      heading: "Try these",
-      items: [["A slow cappuccino before research calls", "", true], ["Long walks with no map", "", true], ["A good 0.38 gel pen", "", true], ["Sketching floor plans of cafés", "", true]] }
+  // Beyond work: Mansi's bookshelf. Covers cropped from her reading list. h = spine height, w = spine width (px).
+  // status defaults to "finished". type: serif | caps (serif capitals) | bold (sans capitals) | mono. "face" is the book shown face-out at first.
+  face: "mother-mary",
+  books: [
+    { id: "sense-sensibility", title: "Sense and Sensibility", by: "Jane Austen", stars: 5, bg: "#bde3f4", fg: "#d81b7f", type: "serif", h: 254, w: 34 },
+    { id: "seven-husbands", title: "The Seven Husbands of Evelyn Hugo", by: "Taylor Jenkins Reid", stars: 4, bg: "#1e4f31", fg: "#ecc86a", type: "bold", h: 262, w: 46 },
+    { id: "women-without-men", title: "Women Without Men", by: "Shahrnush Parsipur", stars: 5, status: "currently reading", bg: "#2a2624", fg: "#f3eee8", type: "serif", h: 236, w: 34 },
+    { id: "yellowface", title: "Yellowface", by: "R.F. Kuang", stars: 4, bg: "#f6d20f", fg: "#161616", type: "bold", h: 240, w: 38 },
+    { id: "amrita-imroz", title: "Amrita and Imroz: In the Times of Love and Longing", short: "In the Times of Love and Longing", by: "Uma Trilok", stars: 4, bg: "#ede6d0", fg: "#7d2b2b", type: "serif", h: 222, w: 40 },
+    { id: "mountains-echoed", title: "And the Mountains Echoed", by: "Khaled Hosseini", stars: 5, bg: "#585b9e", fg: "#f4efff", type: "serif", h: 250, w: 42 },
+    { id: "broken-republic", title: "Broken Republic", by: "Arundhati Roy", stars: 3, status: "currently reading", bg: "#e9e4d7", fg: "#2b2b2b", type: "caps", h: 228, w: 36 },
+    { id: "katabasis", title: "Katabasis", by: "R.F. Kuang", stars: 5, bg: "#1c3a33", fg: "#dca848", type: "caps", h: 266, w: 48 },
+    { id: "pride-prejudice", title: "Pride and Prejudice", by: "Jane Austen", stars: 4, bg: "#d3dfc4", fg: "#a8503a", type: "caps", h: 248, w: 36 },
+    { id: "forty-rules", title: "The Forty Rules of Love", by: "Elif Shafak", stars: 3, bg: "#d42a52", fg: "#fff3c4", type: "serif", h: 250, w: 42 },
+    { id: "favourite-daughter", title: "Favourite Daughter", by: "Morgan Dick", stars: 4, bg: "#f4ecd4", fg: "#161616", band: "#2f9a5a", type: "bold", h: 228, w: 36 },
+    { id: "library", title: "What You Are Looking For Is in the Library", by: "Michiko Aoyama", stars: 4, bg: "#f2cfc6", fg: "#2b2b2b", type: "serif", h: 246, w: 42 },
+    { id: "silk-roads", title: "The Silk Roads", by: "Peter Frankopan", stars: 4, bg: "#2b3f8e", fg: "#f2e5c4", type: "caps", h: 270, w: 50 },
+    { id: "mother-mary", title: "Mother Mary Comes To Me", by: "Arundhati Roy", stars: 5, bg: "#d6201d", fg: "#fff", split: "#f3efe6", type: "serif", h: 244, w: 44 }
   ]
 };
 
