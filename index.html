@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ef5a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23161616'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -21,7 +21,7 @@
 <nav class="nav" aria-label="Main">
   <a class="me" href="#top">mansi yadav</a>
   <span class="links"><a href="#work">Work</a><a href="#about">About me</a><a href="#beyond">Beyond work</a><a href="#contact">Contact</a></span>
-  <a href="#contact" class="round say" aria-label="Write to me" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  <a href="#contact" class="round say" aria-label="Contact me"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
   <button class="round mode" id="mode" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
 </nav>
 
@@ -67,7 +67,7 @@
 <section class="band contact" id="contact" aria-labelledby="contact-h">
   <h2 id="contact-h">Let's <em>talk</em>.</h2>
   <p class="label" style="max-width:calc(var(--g)*12);font-size:16px;margin-top:20px">Open to product design and research roles, and to conversations about cities, services and messy systems.</p>
-  <button class="mail" id="mail" type="button" aria-haspopup="dialog"><span class="round" aria-hidden="true">↗</span><span class="addr"></span></button>
+  <button class="mail" id="mail" type="button"><span class="round" aria-hidden="true">↗</span><span class="addr"></span><span class="copied" aria-live="polite"></span></button>
   <ul class="elsewhere" id="elsewhere"></ul>
 </section>
 </main>
@@ -76,28 +76,7 @@
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ph"></div>
 
-<dialog class="write" id="write" aria-labelledby="write-h">
-  <form class="letter" id="letter" novalidate>
-    <button class="x" type="button" value="close" aria-label="Close">×</button>
-    <span class="stamp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-    <h2 id="write-h">Write to <em>me</em></h2>
-    <p class="to">to <span class="addr"></span> <button type="button" class="copy">copy</button></p>
-    <div class="fields">
-      <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
-      <label><span>Your email, so I can reply</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-      <label class="msg"><span>Message</span><textarea name="message" rows="5" required maxlength="5000" placeholder="Write your message"></textarea></label>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    </div>
-    <p class="status" role="status" aria-live="polite"></p>
-    <div class="acts">
-      <button class="send" type="submit"><span>Send</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-      <a class="app" href="#">or open in your mail app ↗</a>
-    </div>
-  </form>
-  <div class="sent" aria-live="polite"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--lime)"/><path d="M17 29l7 7 15-16" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Sent. <em>Thank you.</em></h2><p>I'll write back to you soon.</p><button type="button" class="done">Close</button></div>
-</dialog>
-
-<script src="js/data.js?v=20"></script>
-<script src="js/main.js?v=20"></script>
+<script src="js/data.js?v=18"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>
