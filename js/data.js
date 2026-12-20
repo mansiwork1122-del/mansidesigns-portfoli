@@ -3,6 +3,9 @@
 
 window.SITE = {
   email: "mansiwork1122@gmail.com",
+  // The write-to-me popup posts here (FormSubmit, no account needed). The first message ever sent
+  // triggers a one-time "activate" email to the address above; click it and later messages arrive normally.
+  formEndpoint: "https://formsubmit.co/ajax/mansiwork1122@gmail.com",
   links: [
     ["LinkedIn", "https://www.linkedin.com/in/mansi2003/"],
     ["Resume (PDF)", "assets/resume.pdf"]
