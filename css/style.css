@@ -58,7 +58,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero .copy{position:relative;pointer-events:none;padding:var(--g) calc(var(--g)*2) 0}
 .hero p{max-width:calc(var(--g)*24);color:var(--soft);font-size:19px;font-style:italic;line-height:var(--g);margin-top:calc(var(--g) - 12px)} /* lands two grid lines below the headline */
 /* the one word in the headline: Instrument Sans, the sans sibling of the serif around it */
-.px{font-family:var(--isans);font-style:italic;font-weight:500;font-size:.84em;letter-spacing:-.03em}
+.px{--sys:#4f7a12;font-family:"Bricolage Grotesque",var(--sans);font-style:normal;font-weight:800;font-size:.9em;letter-spacing:-.035em;
+  font-variation-settings:"wdth" 88,"opsz" 96;color:var(--sys);position:relative;display:inline-block;pointer-events:auto;cursor:default;white-space:nowrap;outline:none;isolation:isolate}
+:root[data-theme=dark] .px{--sys:var(--lime)}
+.px .ch{display:inline-block;transform:translateY(var(--ty,0)) rotate(var(--rt,0deg));font-variation-settings:"wdth" var(--wd,88),"wght" var(--wg,800),"opsz" 96;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),font-variation-settings .3s var(--ease),color .3s}
+/* a lime marker stroke under the word that draws in on hover */
+.px::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.2em;background:var(--lime);border-radius:.1em;z-index:-1;
+  transform:scaleX(.0);transform-origin:left;transition:transform .5s var(--ease)}
+.px:hover::after,.px:focus-visible::after,.px.pulse::after{transform:scaleX(1)}
+:root[data-theme=dark] .px::after{background:var(--olive);opacity:.6}
+.px.pulse .ch{animation:hop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-.14em) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.px .ch{transition:none}.px.pulse .ch{animation:none}}
 .hint{position:absolute;left:calc(var(--g)*2);bottom:calc(var(--g)/2);font:13px var(--mono);color:var(--soft)}
 .hint{display:flex;gap:16px;align-items:center;z-index:2}
 .hint button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 1px;cursor:pointer}

@@ -148,6 +148,37 @@
   const els = $("#elsewhere");
   if (els) els.innerHTML = S.links.map(([n, u]) => `<li><a href="${esc(u.startsWith("http") ? u : base + u)}">${esc(n)} ↗</a></li>`).join("");
 
+  /* "systems" in the headline: letters swell toward the cursor; a click scrambles them and they find their places again */
+  const sys = $("#sys");
+  if (sys) {
+    const word = sys.textContent;
+    sys.innerHTML = [...word].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+    const chs = [...sys.querySelectorAll(".ch")];
+    const rest = () => chs.forEach(c => { c.style.removeProperty("--wd"); c.style.removeProperty("--wg"); c.style.removeProperty("--ty"); c.style.removeProperty("--rt"); });
+    if (!reduce) sys.addEventListener("pointermove", e => {
+      chs.forEach(c => {
+        const r = c.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) / r.width, k = Math.max(0, 1 - d / 2.2);
+        c.style.setProperty("--wd", (88 + 12 * k).toFixed(1)); c.style.setProperty("--wg", (800 - 200 * (1 - k)).toFixed(0));
+        c.style.setProperty("--ty", (-0.08 * k).toFixed(3) + "em");
+      });
+    });
+    sys.addEventListener("pointerleave", rest);
+    const pulse = () => { sys.classList.remove("pulse"); void sys.offsetWidth; sys.classList.add("pulse"); setTimeout(() => sys.classList.remove("pulse"), 1400); };
+    const scramble = () => {
+      if (reduce) return pulse();
+      const pool = "systems".split(""), t0 = performance.now();
+      const step = t => {
+        const k = (t - t0) / 650;
+        chs.forEach((c, i) => { c.textContent = k * chs.length > i + 1 ? word[i] : pool[(Math.random() * pool.length) | 0]; c.style.setProperty("--rt", k < 1 ? ((Math.random() - .5) * 16).toFixed(1) + "deg" : "0deg"); });
+        if (k < 1) requestAnimationFrame(step); else { chs.forEach((c, i) => (c.textContent = word[i])); pulse(); }
+      };
+      requestAnimationFrame(step);
+    };
+    sys.addEventListener("click", scramble);
+    sys.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scramble(); } });
+    window.SYS_PULSE = pulse;
+  }
+
   /* connect the dots: a small game. Words float with the dots; drag (or tap, tap) from dot to dot to draw lines.
      Close a loop and it fills in: you've made a system. */
   const cv = $("#dots");
@@ -192,6 +223,7 @@
       if (loop && loop.length >= 3) {
         loops.push({ p: loop, t: performance.now() });
         const c = loop.reduce((s, p) => ({ x: s.x + p.bx / loop.length, y: s.y + p.by / loop.length }), { x: 0, y: 0 });
+        if (window.SYS_PULSE) window.SYS_PULSE();
         say(loops.length === 1 ? "you made a system" : LINES[(loops.length - 1) % LINES.length] + ` (${loops.length})`, c.x, c.y - 34);
       } else if (a.w && b.w) say(`${a.w} + ${b.w}`, (a.bx + b.bx) / 2, Math.min(a.by, b.by) - 34);
       update();
