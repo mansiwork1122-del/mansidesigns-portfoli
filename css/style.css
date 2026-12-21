@@ -58,14 +58,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero .copy{position:relative;pointer-events:none;padding:var(--g) calc(var(--g)*2) 0}
 .hero p{max-width:calc(var(--g)*24);color:var(--soft);font-size:19px;font-style:italic;line-height:var(--g);margin-top:calc(var(--g) - 12px)} /* lands two grid lines below the headline */
 /* the one word in the headline: Instrument Sans, the sans sibling of the serif around it */
-.px{--sys:#1f4bff;--pen:#e8352b;font-family:"Archivo",var(--sans);font-style:normal;font-weight:800;font-size:.8em;letter-spacing:-.01em;
+.px{--sys:#5a9410;--pen:#f39ac4;font-family:"Archivo",var(--sans);font-style:normal;font-weight:800;font-size:.8em;letter-spacing:-.01em;
   font-variation-settings:"wdth" 100;color:var(--sys);position:relative;display:inline-block;pointer-events:auto;cursor:default;white-space:nowrap;outline:none}
-:root[data-theme=dark] .px{--sys:#7f9bff;--pen:#ff6a5c}
+:root[data-theme=dark] .px{--sys:var(--lime);--pen:#f5b3d3}
 .px .ch{display:inline-block;transform:translateY(var(--ty,0)) rotate(var(--rt,0deg));font-variation-settings:"wdth" var(--wd,100),"wght" var(--wg,800);
   transition:transform .35s cubic-bezier(.3,1.6,.5,1),font-variation-settings .3s var(--ease)}
 /* a red-pen circle, like a marked answer sheet, drawn around the word on hover */
 .px .pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.px .pen path{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.px .pen path{fill:none;stroke:var(--pen);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .px .pen .loop{transition:stroke-dashoffset .7s cubic-bezier(.55,.1,.3,1)}
 .px .pen .tick{stroke-width:3;transition:stroke-dashoffset .25s ease-out}
 .px:hover .pen .loop,.px:focus-visible .pen .loop,.px.pulse .pen .loop{stroke-dashoffset:0}
