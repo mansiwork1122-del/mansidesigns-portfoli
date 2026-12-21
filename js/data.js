@@ -51,17 +51,9 @@ window.SITE = {
     }
   ],
 
-  // Named dots on the home screen. kind: Project | Milestone | Image. `project` links the dot.
-  dots: [
-    { word: "people", kind: "Project", text: "Teerth Saathi: running volunteers at Kumbh", project: "teerth-saathi" },
-    { word: "products", kind: "Project", text: "The mutual funds journey for iMobile", project: "imobile" },
-    { word: "systems", kind: "Project", text: "Mapping the gambling ecosystem of India", project: "gambling-ecosystem" },
-    { word: "maps", kind: "Project", text: "Trinetra: reading satellite imagery", project: "trinetra" },
-    { word: "places", kind: "Milestone", text: "Architecture school, where the interest in systems began", colour: "#f4efe3", art: "arch" },
-    { word: "cities", kind: "Image", text: "A sketch from a site visit", colour: "#ffd9bf", art: "arch" },
-    { word: "rituals", kind: "Image", text: "Ghats at dawn, field notes", colour: "#ffd3e2", art: "river" },
-    { word: "research", kind: "Milestone", text: "First field study, notebooks and all", colour: "#f4efe3", art: "network" }
-  ],
+  // Words that float with the dots on the home screen; visitors connect dots to find "systems".
+  dotWords: ["architecture", "communities", "services", "coffee", "walkable cities", "systems", "wicked problems",
+             "empathy", "urban design", "public spaces", "people", "maps", "field notes", "rituals", "streets", "play"],
 
   tags: [["PEOPLE", "--pink"], ["PLACES", "--sky"], ["SYSTEMS THINKING", "--lime"], ["FIELD RESEARCH", "--lilac"],
          ["SERVICE DESIGN", "--peach"], ["MAPPING", "--lime"], ["ARCHITECTURE", "--sky"], ["PROTOTYPING", "--pink"]],

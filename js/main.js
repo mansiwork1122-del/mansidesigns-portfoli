@@ -148,80 +148,127 @@
   const els = $("#elsewhere");
   if (els) els.innerHTML = S.links.map(([n, u]) => `<li><a href="${esc(u.startsWith("http") ? u : base + u)}">${esc(n)} ↗</a></li>`).join("");
 
-  /* connect the dots */
+  /* connect the dots: a small game. Words float with the dots; drag (or tap, tap) from dot to dot to draw lines.
+     Close a loop and it fills in: you've made a system. */
   const cv = $("#dots");
   if (cv) {
-    const cx = cv.getContext("2d"), orb = $("#orb"), orbl = $("#orbl");
-    let W = 0, H = 0, pts = [], m = { x: -999, y: -999 }, hot = null;
-    const snipData = d => {
-      const p = d.project && S.projects.find(x => x.slug === d.project);
-      return { k: d.kind, w: d.word, t: d.text, art: p ? (p.image ? `<img src="${esc(base + p.image)}" alt="">` : ART(p.art, p.colour, 1)) : (d.image ? `<img src="${esc(base + d.image)}" alt="">` : ART(d.art, d.colour, 3)), href: p ? `${base}work/${p.slug}.html` : null };
-    };
+    const cx = cv.getContext("2d"), hero = cv.closest(".hero"), hint = $("#hint"), toast = $("#toast");
+    let W = 0, H = 0, pts = [], edges = [], loops = [], m = { x: -999, y: -999 }, hot = null, from = null, dragging = false, downAt = null;
+    const R = 24; // grab radius
     const seed = () => {
       const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(), g = G();
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
-      const cols = Math.floor(W / g), rows = Math.floor(H / g), used = new Set(), n = W < 600 ? 14 : 28;
-      const top = Math.ceil(rows * (W < 600 ? 0.6 : 0.62));
-      pts = [];
+      const cols = Math.floor(W / g), rows = Math.floor(H / g), used = new Set(), n = W < 600 ? 14 : 26;
+      const top = Math.ceil(rows * (W < 600 ? 0.6 : 0.58));
+      const words = S.dotWords.slice().sort(() => Math.random() - .5);
+      pts = []; edges = []; loops = []; from = null; update();
       for (let i = 0; i < n; i++) {
         let c, rr, k, t = 0;
-        do { c = 1 + Math.floor(Math.random() * Math.max(1, cols - 2)); rr = top + Math.floor(Math.random() * Math.max(1, rows - top - 1)); k = c + "," + rr; t++; } while (used.has(k) && t < 60);
+        do { c = 1 + Math.floor(Math.random() * Math.max(1, cols - 2)); rr = top + Math.floor(Math.random() * Math.max(1, rows - top - 1)); k = c + "," + rr; t++; }
+        while ((used.has(k) || used.has(c + 1 + "," + rr) || used.has(c - 1 + "," + rr)) && t < 80);
         used.add(k);
-        pts.push({ x: c * g, y: rr * g, bx: c * g, by: rr * g, s: i < S.dots.length ? snipData(S.dots[i]) : null, ph: Math.random() * 6 });
+        pts.push({ i, x: c * g, y: rr * g, bx: c * g, by: rr * g, w: i < words.length ? words[i] : null, ph: Math.random() * 6, t: 0 });
       }
     };
-    // the preview grows out of the dot as a circle; it stays inside the hero, and the label sits beside it
-    const show = p => {
-      if (!p) { orb.classList.remove("on"); orbl.classList.remove("on"); return; }
-      const D = orb.offsetWidth, R = D / 2;
-      const cxp = Math.max(R + 8, Math.min(W - R - 8, p.bx)), cyp = Math.max(R + 8, Math.min(H - R - 8, p.by));
-      orb.classList.remove("on");
-      orb.style.transition = "none";
-      orb.innerHTML = p.s.art;
-      orb.style.left = cxp - R + "px"; orb.style.top = cyp - R + "px";
-      orb.style.transformOrigin = `${p.bx - (cxp - R)}px ${p.by - (cyp - R)}px`;
-      void orb.offsetWidth; orb.style.transition = ""; orb.classList.add("on");
-      orbl.innerHTML = `<span>${esc(p.s.k)}</span>${esc(p.s.t)}`;
-      const lw = orbl.offsetWidth;
-      let lx = cxp + R + 12, ly = cyp - 14;
-      if (lx + lw > W - 8) lx = cxp - R - 12 - lw;
-      if (lx < 8) { lx = Math.max(8, cxp - lw / 2); ly = cyp + R + 10 > H - 36 ? cyp - R - 38 : cyp + R + 10; }
-      orbl.style.left = lx + "px"; orbl.style.top = ly + "px"; orbl.classList.add("on");
+    const near = (x, y, skip) => { let best = null, bd = R; for (const p of pts) { if (p === skip) continue; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } } return best; };
+    const linked = (a, b) => edges.some(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+    // path from a to b through existing lines (breadth first), used to find the loop a new line closes
+    const path = (a, b) => {
+      const prev = new Map([[a, null]]), q = [a];
+      while (q.length) { const p = q.shift(); if (p === b) break;
+        for (const e of edges) { const o = e.a === p ? e.b : e.b === p ? e.a : null; if (o && !prev.has(o)) { prev.set(o, p); q.push(o); } } }
+      if (!prev.has(b)) return null; const out = []; for (let p = b; p; p = prev.get(p)) out.push(p); return out;
     };
+    const say = (txt, x, y) => {
+      toast.textContent = txt; toast.style.left = Math.max(70, Math.min(W - 70, x)) + "px"; toast.style.top = Math.max(30, y) + "px";
+      toast.classList.remove("on"); void toast.offsetWidth; toast.classList.add("on");
+    };
+    const LINES = ["you made a system", "a system appears", "loop closed: a system", "everything's connected", "that's a system"];
+    const connect = (a, b) => {
+      if (!a || !b || a === b || linked(a, b)) return;
+      const loop = path(a, b);
+      edges.push({ a, b, t: performance.now() });
+      a.t = b.t = performance.now();
+      if (loop && loop.length >= 3) {
+        loops.push({ p: loop, t: performance.now() });
+        const c = loop.reduce((s, p) => ({ x: s.x + p.bx / loop.length, y: s.y + p.by / loop.length }), { x: 0, y: 0 });
+        say(loops.length === 1 ? "you made a system" : LINES[(loops.length - 1) % LINES.length] + ` (${loops.length})`, c.x, c.y - 34);
+      } else if (a.w && b.w) say(`${a.w} + ${b.w}`, (a.bx + b.bx) / 2, Math.min(a.by, b.by) - 34);
+      update();
+    };
+    const update = () => {
+      if (!hint) return;
+      const fine = matchMedia("(hover:hover)").matches;
+      hint.querySelector(".msg").textContent = !edges.length ? (fine ? "drag from dot to dot to connect them" : "tap dots one after another to connect them")
+        : loops.length ? `${loops.length} ${loops.length === 1 ? "system" : "systems"} found, ${edges.length} ${edges.length === 1 ? "line" : "lines"}` : `${edges.length} ${edges.length === 1 ? "line" : "lines"}. close a loop to make a system`;
+      hint.querySelector("button").hidden = !edges.length;
+    };
+    const ease = k => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
     const draw = t => {
       cx.clearRect(0, 0, W, H);
-      const ink = css("--ink"), olive = css("--olive"), lime = css("--lime");
-      for (const p of pts) if (!reduce && p !== hot) { p.x = p.bx + Math.sin(t / 1400 + p.ph) * 3; p.y = p.by + Math.cos(t / 1600 + p.ph) * 3; }
+      const ink = css("--ink"), olive = css("--olive"), lime = css("--lime"), now = performance.now();
+      for (const p of pts) if (!reduce && p !== from && p !== hot) { p.x = p.bx + Math.sin(t / 1400 + p.ph) * 3; p.y = p.by + Math.cos(t / 1600 + p.ph) * 3; }
+      // filled loops
+      for (const L of loops) {
+        cx.globalAlpha = .38 * ease((now - L.t) / 600); cx.fillStyle = lime; cx.beginPath();
+        L.p.forEach((p, i) => (i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y))); cx.closePath(); cx.fill();
+      }
+      // faint web around the cursor
       cx.lineWidth = 1; cx.strokeStyle = ink;
       for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
         const a = pts[i], b = pts[j], da = Math.hypot(a.x - m.x, a.y - m.y), db = Math.hypot(b.x - m.x, b.y - m.y), d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (da < 180 && db < 180 && d < 200) { cx.globalAlpha = 0.5 * (1 - d / 200); cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+        if (da < 160 && db < 160 && d < 190) { cx.globalAlpha = 0.18 * (1 - d / 190); cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
       }
+      // the lines you've drawn, each growing from its first dot
+      cx.lineWidth = 1.6; cx.globalAlpha = 1;
+      for (const e of edges) { const k = reduce ? 1 : ease((now - e.t) / 380); cx.beginPath(); cx.moveTo(e.a.x, e.a.y); cx.lineTo(e.a.x + (e.b.x - e.a.x) * k, e.a.y + (e.b.y - e.a.y) * k); cx.stroke(); }
+      // the line you're pulling
+      if (from) {
+        const tgt = hot && hot !== from ? hot : m;
+        cx.setLineDash([5, 5]); cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(from.x, from.y); cx.lineTo(tgt.x, tgt.y); cx.stroke(); cx.setLineDash([]);
+      }
+      // dots and their words
+      cx.font = '13px "IBM Plex Mono", monospace';
       for (const p of pts) {
-        const d = Math.hypot(p.x - m.x, p.y - m.y), near = d < 180, on = p === hot;
-        if (near && !on) { cx.globalAlpha = 0.25; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(m.x, m.y); cx.stroke(); }
-        cx.globalAlpha = 1;
-        if (on) { cx.fillStyle = lime; cx.beginPath(); cx.arc(p.x, p.y, 10, 0, 7); cx.fill(); }
-        cx.fillStyle = p.s ? ink : olive; cx.beginPath(); cx.arc(p.x, p.y, on ? 4.5 : p.s ? (near ? 4.5 : 3.5) : 2.5, 0, 7); cx.fill();
-        if (p.s && (near || on)) { cx.font = '13px "IBM Plex Mono", monospace'; cx.fillStyle = ink; cx.fillText(p.s.w, p.x + 10, p.y - 8); }
+        const d = Math.hypot(p.x - m.x, p.y - m.y), close = d < 170, on = p === hot || p === from, deg = edges.filter(e => e.a === p || e.b === p).length;
+        const pop = reduce ? 0 : Math.max(0, 1 - (now - p.t) / 500);
+        if (on || pop) { cx.globalAlpha = on ? 1 : pop; cx.fillStyle = lime; cx.beginPath(); cx.arc(p.x, p.y, 11 + pop * 6, 0, 7); cx.fill(); }
+        cx.globalAlpha = 1; cx.fillStyle = deg || p.w ? ink : olive;
+        cx.beginPath(); cx.arc(p.x, p.y, on ? 5 : deg ? 4.5 : p.w ? (close ? 4.5 : 3.5) : 2.5, 0, 7); cx.fill();
+        if (p.w) {
+          const a = on || deg ? 1 : close ? Math.min(1, (170 - d) / 70) : 0;
+          if (a > 0) { cx.globalAlpha = a; cx.fillStyle = ink; const tw = cx.measureText(p.w).width, lx = p.x + 10 + tw > W - 6 ? p.x - 10 - tw : p.x + 10; cx.fillText(p.w, lx, p.y - 9); }
+        }
       }
       cx.globalAlpha = 1;
       requestAnimationFrame(draw);
     };
-    const pick = () => {
-      let best = null, bd = 22;
-      for (const p of pts) { if (!p.s) continue; const d = Math.hypot(p.bx - m.x, p.by - m.y); if (d < bd) { bd = d; best = p; } }
-      if (best !== hot) { hot = best; show(hot); cv.style.cursor = hot && hot.s.href ? "pointer" : "default"; }
-    };
-    const at = e => { const r = cv.getBoundingClientRect(); m = { x: e.clientX - r.left, y: e.clientY - r.top }; pick(); };
-    cv.addEventListener("pointermove", at);
-    cv.addEventListener("pointerdown", at);
-    cv.addEventListener("click", () => { if (hot && hot.s.href) location.href = hot.s.href; });
-    cv.addEventListener("pointerleave", () => { m = { x: -999, y: -999 }; hot = null; show(null); });
-    new ResizeObserver(() => { seed(); hot = null; show(null); }).observe(cv);
-    seed(); requestAnimationFrame(draw);
+    const pos = e => { const r = cv.getBoundingClientRect(); m = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    cv.addEventListener("pointermove", e => {
+      pos(e); hot = near(m.x, m.y, null);
+      cv.style.cursor = from ? "crosshair" : hot ? "grab" : "default";
+      if (downAt && from && Math.hypot(m.x - downAt.x, m.y - downAt.y) > 8) dragging = true;
+    });
+    cv.addEventListener("pointerdown", e => {
+      pos(e); const p = near(m.x, m.y, null); hot = p;
+      if (!p) { from = null; return; }
+      if (e.pointerType === "mouse") cv.setPointerCapture(e.pointerId);
+      downAt = { ...m };
+      if (from && from !== p) { connect(from, p); from = p; return; } // tap, tap chaining
+      from = p; dragging = false;
+    });
+    cv.addEventListener("pointerup", e => {
+      pos(e);
+      if (dragging && from) { const p = near(m.x, m.y, from); if (p) connect(from, p); from = null; }
+      dragging = false; downAt = null;
+    });
+    cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !dragging) { m = { x: -999, y: -999 }; hot = null; } });
+    addEventListener("keydown", e => { if (e.key === "Escape") from = null; });
+    if (hint) hint.querySelector("button").addEventListener("click", () => { edges = []; loops = []; from = null; for (const p of pts) p.t = 0; update(); });
+    let lastW = 0;
+    new ResizeObserver(() => { if (cv.clientWidth !== lastW) { lastW = cv.clientWidth; seed(); } }).observe(cv);
+    requestAnimationFrame(draw);
   }
-
 
   /* case study: reading progress + side index */
   const bar = $(".progress");

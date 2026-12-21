@@ -60,15 +60,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 /* the one word in the headline: Instrument Sans, the sans sibling of the serif around it */
 .px{font-family:var(--isans);font-style:italic;font-weight:500;font-size:.84em;letter-spacing:-.03em}
 .hint{position:absolute;left:calc(var(--g)*2);bottom:calc(var(--g)/2);font:13px var(--mono);color:var(--soft)}
-.orb{position:absolute;left:0;top:0;width:calc(var(--g)*5);height:calc(var(--g)*5);border-radius:50%;overflow:hidden;pointer-events:none;z-index:2;
-  transform:scale(.04);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .2s;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.14)}
-.orb.on{transform:scale(1);opacity:1}
-.orb svg,.orb img{width:100%;height:100%;object-fit:cover;display:block}
-.orb-label{position:absolute;left:0;top:0;z-index:3;pointer-events:none;max-width:calc(var(--g)*10);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 12px;
-  font-size:13px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(4px);transition:opacity .2s .15s,transform .3s .15s}
-.orb-label.on{opacity:1;transform:none}
-.orb-label span{font:11px var(--mono);color:var(--olive);text-transform:uppercase;margin-right:6px}
-:root[data-theme=dark] .orb{filter:saturate(.85) brightness(.92)}
+.hint{display:flex;gap:16px;align-items:center;z-index:2}
+.hint button{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 1px;cursor:pointer}
+.hint button:hover{border-color:var(--ink)}
+#dots{touch-action:pan-y}
+.toast{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform:translate(-50%,6px);opacity:0;white-space:nowrap;
+  font:12px/26px var(--mono);padding:0 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.toast.on{animation:toast 2.4s var(--ease) forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,6px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media(prefers-reduced-motion:reduce){.toast.on{animation:none;opacity:1}}
 
 /* work grid: card width in whole cells, set by main.js so the grid fills to the right margin */
 .cards{display:grid;grid-template-columns:repeat(var(--cn),calc(var(--g)*var(--cw)));gap:calc(var(--g)*2) calc(var(--g)*var(--cgap,1))}
@@ -186,7 +186,6 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
 
 @media(max-width:1240px){.about{grid-template-columns:calc(var(--g)*7) minmax(0,1fr)}.tagzone{grid-column:2}}
 @media(max-width:1000px){.about{grid-template-columns:minmax(0,1fr)}.tagzone{grid-column:auto}.frame{width:calc(var(--g)*7)}}
-.hint .coarse{display:none}@media(hover:none){.hint .fine{display:none}.hint .coarse{display:inline}}
 @media(max-width:900px){.nav{gap:calc(var(--g)/2)}.links{gap:calc(var(--g)/2)}.links a{font-size:14px}}
 @media(max-width:600px){.links a[href="#beyond"],.links a[href="#contact"]{display:none}}
 @media(max-width:600px){:root{--g:24px}
@@ -195,7 +194,7 @@ footer{padding:0 calc(var(--g)*2) var(--g);height:calc(var(--g)*2);display:flex;
   .hero{height:calc(var(--g)*24)}.hero p{font-size:16px;line-height:24px;margin-top:0}.bio p{margin-bottom:24px}.bio p:first-child{font-size:22px}h3{font-size:24px}
   .timeline li{padding-right:12px}.timeline{font-size:14px}.card .img{height:calc(var(--g)*8)}
   .frame{width:100%;height:calc(var(--g)*16)}
-  .orb{width:calc(var(--g)*6);height:calc(var(--g)*6)}.nav .me{font-size:22px}}
+  .nav .me{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 
 /* ---------- case study pages ---------- */
