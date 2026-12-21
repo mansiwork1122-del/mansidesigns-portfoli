@@ -152,13 +152,29 @@
   const sys = $("#sys");
   if (sys) {
     const word = sys.textContent;
-    sys.innerHTML = [...word].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+    sys.innerHTML = [...word].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join("") +
+      `<svg class="pen" aria-hidden="true"><path class="loop" pathLength="1"/><path class="tick" pathLength="1"/></svg>`;
+    // hand-drawn loop that overshoots its start, then a quick tick, like a teacher's red pen on an answer sheet
+    const pen = () => {
+      const W = sys.offsetWidth, H = sys.offsetHeight, svg = sys.querySelector(".pen");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const cx0 = W / 2, cy0 = H * .54, rx = W / 2 + H * .32, ry = H * .62, tilt = -.06, pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const t = -1.9 + (i / 64) * Math.PI * 2.25, grow = 1 + .07 * i / 64, wob = 1 + .025 * Math.sin(t * 3 + 1);
+        const x = Math.cos(t) * rx * grow * wob, y = Math.sin(t) * ry * grow * wob;
+        pts.push([cx0 + x * Math.cos(tilt) - y * Math.sin(tilt), cy0 + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+      }
+      svg.querySelector(".loop").setAttribute("d", "M" + pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L"));
+      const tx = cx0 + rx * .98, ty = cy0 - ry * .95, u = H * .22;
+      svg.querySelector(".tick").setAttribute("d", `M${tx} ${ty} l${u * .5} ${u * .6} l${u * 1.1} ${-u * 1.4}`);
+    };
+    pen(); if (document.fonts) document.fonts.ready.then(pen); addEventListener("resize", pen);
     const chs = [...sys.querySelectorAll(".ch")];
     const rest = () => chs.forEach(c => { c.style.removeProperty("--wd"); c.style.removeProperty("--wg"); c.style.removeProperty("--ty"); c.style.removeProperty("--rt"); });
     if (!reduce) sys.addEventListener("pointermove", e => {
       chs.forEach(c => {
         const r = c.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) / r.width, k = Math.max(0, 1 - d / 2.2);
-        c.style.setProperty("--wd", (88 + 12 * k).toFixed(1)); c.style.setProperty("--wg", (800 - 200 * (1 - k)).toFixed(0));
+        c.style.setProperty("--wd", (100 + 18 * k).toFixed(1)); c.style.setProperty("--wg", (800 + 100 * k).toFixed(0));
         c.style.setProperty("--ty", (-0.08 * k).toFixed(3) + "em");
       });
     });
